@@ -1,0 +1,13 @@
+{
+    "id": "18",
+    "english": "Dave",
+    "description": "Dave has a minimalist design based on a classical depiction of a ghost or \"spectre\". It resembles a floating person in a long white robe, with long cylindrical sleeves and a golden chain hanging from its legs. Its face consists of a black screen with glowing yellow circles for eyes. In battle, Dave's main ability is to disrupt the opponent's movement systems, making them easy targets for oncoming attacks.\nDave's name is a reference to Dave Spector, a well-known TV personality in Japan. Its name was changed to Specter in the English version of Medarot 2 Core.",
+    "name": "Dave",
+    "japanese": "デーヴ",
+    "gender": "M",
+    "model_number": "SPC-0",
+    "motif": "Spectre",
+    "designer": "Rin Horuma",
+    "game_appearances": "Medarot 2, Medarot R, Medarot 4,  Medarot 2 Core, Medarot S",
+    "other_appearances": "None"
+}

@@ -1,0 +1,13 @@
+{
+    "id": "14",
+    "english": "Charlie Bear",
+    "description": "Charlie Bear has a similar appearance to its predecessor Betty Bear, resembling a stuffed teddy bear with a zipper on its chest and a tag on its left ear (absent in its Medarot 2 Core sprite). Its head and limbs are larger than Betty Bear's, and its attack power and armor durability have been significantly improved. It specializes in gravity-based attacks, and can use its anti-gravity abilities to float just above the ground.\nIts name was misread and changed to Churlybear in the English language releases.",
+    "name": "Charlie Bear",
+    "japanese": "チャーリーベア",
+    "gender": "M",
+    "model_number": "BER-1",
+    "motif": "Bear",
+    "designer": "Rin Horuma",
+    "game_appearances": "Medarot 2, Medarot R, Medarot 2 Core",
+    "other_appearances": "Medarot (anime)"
+}

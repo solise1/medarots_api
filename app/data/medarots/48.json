@@ -1,0 +1,15 @@
+{
+    "id": "48",
+    "english": "Bayonet",
+    "description": "Bayonet, like Metabee before it, is based on a rhinoceros beetle; its head has a single horn that splits in two at the end. Unlike its predecessors, its armor is mostly dark brown with brown and white accents. The arms also lack visible hands.\nCompared to Metabee, Bayonet's parts have greater armor, but its attack power is reduced to compensate. The two are otherwise identical in function: a missile launcher in the head provides a strong and accurate attack, its right arm's rifle is very fast, and its left arm's gatling gun is slower but very powerful.",
+    "name": "Bayonet",
+    "japanese": "ベイアニット",
+    "gender": "M",
+    "model_number": "KBT-2",
+    "motif": "Rhino beetle",
+    "designer": "Rin Horuma",
+    "game_appearances": "Medarot 2, Medarot R, Medarot 2 Core,  Medarot 9 (DLC), Medarot S",
+    "other_appearances": "Medarot (anime), Medarot Damashii (anime), Medarot R (manga), Medarot OCG",
+    "anime_model_number": "KBT-11220",
+    "rpg_model_number": "KBT-2"
+}

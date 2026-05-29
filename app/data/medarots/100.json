@@ -1,0 +1,13 @@
+{
+    "id": "100",
+    "english": "Pururun Jelly",
+    "description": "In appearance, Pururun Jelly is a cross between a jellyfish and a military installation. The head is short and wide like a radome (though it does not possess the Scan action). The arms are similarly-shaped but with a number of short \"tentacles\" around the edge and a single, longer tentacle that acts as an arm. Its base has four \"legs\" with large wheels on the end.\nPururun Jelly's role in Robottle is a straightforward missile blaster. All three of its attacking Parts use Missile attacks, meaning that no matter what all of its attacks are sure to hit, and all of them can cause a Chain Reaction. This is mediated somewhat by the fact that its Leg Parts, while Tank, have very low propulsion. Its Right Arm Intermissile is fastest but the weakest among all three. The Left Arm Guidemissile is stronger, but in-turn slower. The Head Part, Missile Base, is the strongest and fastest but only has six uses. All of this makes Pururun Jelly a very real threat if allowed to persist for too long on the battlefield, meaning that it should be directly below the lead Medarot in terms of priority.",
+    "name": "Pururun Jelly",
+    "japanese": "プルルンゼリー",
+    "gender": "M",
+    "model_number": "JEL-0",
+    "motif": "Jellyfish",
+    "designer": "Rin Horuma",
+    "game_appearances": "Medarot 2, Medarot R, Medarot AX,  Medarot 2 Core, Medarot S",
+    "other_appearances": "Medarot (anime)"
+}

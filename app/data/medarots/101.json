@@ -1,0 +1,13 @@
+{
+    "id": "101",
+    "english": "Darkness Mage",
+    "description": "Darkness Mage magician-type medarot themed after a magician.",
+    "name": "Darkness Mage",
+    "japanese": "ダークネスメイジ",
+    "gender": "M",
+    "model_number": "MAG-0",
+    "motif": "Magician",
+    "designer": "Rin Horuma",
+    "game_appearances": "Medarot 2, Medarot R, Medarot 2 Core, Medarot S",
+    "other_appearances": "None"
+}
