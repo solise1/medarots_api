@@ -9,10 +9,6 @@ engine = create_engine(sqlite_url, connect_args=connect_args)
 def create_db_and_tables():
     SQLModel.metadata.create_all(engine)
 
-def load_data():
-    # TODO
-    "app/data/medarots"
-
 # Ensures a single session per request
 def get_session():
     with Session(engine) as session:

@@ -12,14 +12,14 @@ def get_medarot(name: str, session: Session) -> Medarot | None:
     return find_medabot_by_name(name.capitalize(), session)
 
 
-def create_medarot(medarot: MedarotCreate, session: Session) -> Medarot:
-    db_medarot = Medarot.model_validate(medarot)
+def create_medarot(medarot_create: MedarotCreate, session: Session) -> Medarot:
+    medarot = Medarot.model_validate(medarot_create)
 
-    session.add(db_medarot)
+    session.add(medarot)
     session.commit()
-    session.refresh(db_medarot)
+    session.refresh(medarot)
 
-    return db_medarot
+    return medarot
 
 
 def update_medarot(name: str, medarot_update: MedarotUpdate, session: Session) -> Medarot | None:
