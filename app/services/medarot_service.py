@@ -9,7 +9,7 @@ def get_medarots(session: Session, offset: int, limit: int) -> Sequence[Medarot]
 
 
 def get_medarot(name: str, session: Session) -> Medarot | None:
-    return find_medabot_by_name(name, session)
+    return find_medabot_by_name(name.capitalize(), session)
 
 
 def create_medarot(medarot: MedarotCreate, session: Session) -> Medarot:
@@ -22,25 +22,38 @@ def create_medarot(medarot: MedarotCreate, session: Session) -> Medarot:
     return db_medarot
 
 
-def update_medarot(name: str, medarot: MedarotUpdate, session: Session) -> Medarot | None:
-    db_medarot = get_medarot(name, session)
-    if db_medarot is None:
+def update_medarot(name: str, medarot_update: MedarotUpdate, session: Session) -> Medarot | None:
+    medarot = find_medabot_by_name(name.capitalize(), session)
+
+    if medarot is None:
         return
 
-    data = medarot.model_dump(exclude_unset=True)
-    db_medarot.sqlmodel_update(data)
+    update_data = medarot_update.model_dump(exclude_unset=True)
+    for field, value in update_data.items():
+        setattr(medarot, field, value)
 
-    session.add(db_medarot)
+    session.add(medarot)
     session.commit()
-    session.refresh(db_medarot)
+    session.refresh(medarot)
 
-    return db_medarot
+    return medarot
+
+
+def delete_medarot(id: int, session: Session) -> bool:
+    medarot = session.get(Medarot, id)
+
+    if medarot:
+        session.delete(medarot)
+        session.commit()
+        return True
+
+    return False
 
 
 def find_medabot_by_name(name: str, session: Session) -> Medarot | None:
     statement = select(Medarot).filter(or_(
-        Medarot.name == name.capitalize(),
-        Medarot.english == name.capitalize(),
+        Medarot.name == name,
+        Medarot.english == name,
         Medarot.japanese == name,
     ))
-    return session.exec(statement).first() # type: ignore
+    return session.exec(statement).first()

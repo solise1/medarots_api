@@ -39,5 +39,15 @@ class MedarotCreate(MedarotBase):
     other_appearances: str
 
 
-class MedarotUpdate(MedarotCreate):
-    pass
+class MedarotUpdate(SQLModel):
+    name: str | None = None
+    english: str | None = None
+    japanese: str | None = None
+    gender: str | None = None
+    motif: str | None = None
+    model_number: str | None = None
+    designer: str | None = None
+    description: str | None = None
+    anime_model_number: str | None = None
+    game_appearances: str | None = None
+    other_appearances: str | None = None

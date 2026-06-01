@@ -30,13 +30,19 @@ async def read_medarot(name: str, session: SessionDep) -> Medarot:
 
 
 @router.post("/medarots/")
-def create_medarot(medarot: MedarotCreate, session: SessionDep) -> Medarot:
+async def create_medarot(medarot: MedarotCreate, session: SessionDep) -> Medarot:
     return medarot_service.create_medarot(medarot, session)
 
 
 @router.patch("/medabots/{name}")
-def update_medarot(name: str, medarot: MedarotUpdate, session: SessionDep) -> Medarot:
-    medarot = medarot_service.update_medarot(name, medarot, session)
+async def update_medarot(name: str, medarot_update: MedarotUpdate, session: SessionDep) -> Medarot:
+    medarot = medarot_service.update_medarot(name, medarot_update, session)
     if medarot is None:
         raise HTTPException(status_code=404, detail="Medarot not found")
     return medarot
+
+
+@router.delete("/medabots/{id}", status_code=204)
+async def delete_medarot(id: int, session: SessionDep) -> None:
+    if not medarot_service.delete_medarot(id, session):
+        raise HTTPException(status_code=404, detail="Medarot not found")
