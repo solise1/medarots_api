@@ -15,7 +15,6 @@ app = FastAPI(lifespan=lifespan)
 
 app.include_router(medarots.router)
 
-# TODO change root obvs lol
 @app.get("/")
 def read_root():
-    return {"Hello": "Medafighters"}
+    return {"status": "ok"}
