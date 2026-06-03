@@ -1,0 +1,73 @@
+{
+    "head": {
+        "medarot_id": "43",
+        "english": "Antenna",
+        "gender": "M",
+        "name": "Antenna",
+        "japanese": "アンテナ",
+        "part_number": "KWG-11",
+        "attribute": "Grappling",
+        "stats": {
+            "skill": "Support",
+            "armor": "50",
+            "success": "18",
+            "power": "42",
+            "uses": "5",
+            "action": "Scan"
+        }
+    },
+    "right_arm": {
+        "medarot_id": "43",
+        "name": "Chanbara Sword",
+        "japanese": "チャンバラソード",
+        "english": "Sword",
+        "part_number": "KWG-12",
+        "gender": "M",
+        "attribute": "Grappling",
+        "stats": {
+            "skill": "Strike",
+            "armor": "20",
+            "success": "32",
+            "power": "22",
+            "charge": "3",
+            "radiation": "4",
+            "action": "Sword"
+        }
+    },
+    "left_arm": {
+        "medarot_id": "43",
+        "name": "Picopeco Hammer",
+        "japanese": "ピコペコハンマー",
+        "english": "Pipo Hammer",
+        "part_number": "KWG-13",
+        "gender": "M",
+        "attribute": "Grappling",
+        "stats": {
+            "skill": "Berserk",
+            "armor": "20",
+            "success": "11",
+            "power": "39@",
+            "charge": "4",
+            "radiation": "5",
+            "action": "Hammer"
+        }
+    },
+    "legs": {
+        "medarot_id": "43",
+        "name": "Tatacker",
+        "japanese": "タタッカー",
+        "english": "Tatacker",
+        "part_number": "KWG-14",
+        "gender": "M",
+        "attribute": "Grappling",
+        "stats": {
+            "armor": "45",
+            "propulsion": "28",
+            "evasion": "32",
+            "defense": "36",
+            "proximity": "22",
+            "remoteness": "9",
+            "leg_type": "Bipedal"
+        }
+    }
+}

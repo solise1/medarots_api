@@ -6,7 +6,7 @@ from sqlmodel import Field, SQLModel
 class SQLModelBase(SQLModel):
     @declared_attr.directive
     @classmethod
-    def __tablename__(cls) -> str: # type: ignore
+    def __tablename__(cls) -> str:
         return to_snake(cls.__name__)
 
 

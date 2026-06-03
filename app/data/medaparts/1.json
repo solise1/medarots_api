@@ -1,0 +1,73 @@
+{
+    "head": {
+        "medarot_id": "1",
+        "english": "Psycho Missile",
+        "gender": "M",
+        "name": "Psycho-Missile",
+        "japanese": "サイコミサイル",
+        "part_number": "BAT-11",
+        "attribute": "Anti-Air",
+        "stats": {
+            "skill": "Shoot",
+            "armor": "35",
+            "success": "21",
+            "power": "8@",
+            "uses": "8",
+            "action": "Anti-Air"
+        }
+    },
+    "right_arm": {
+        "medarot_id": "1",
+        "name": "Erect-Missile",
+        "japanese": "エレクトミサイル",
+        "english": "Electo Missile",
+        "part_number": "BAT-12",
+        "gender": "M",
+        "attribute": "Anti-Air",
+        "stats": {
+            "skill": "Shoot",
+            "armor": "30",
+            "success": "28",
+            "power": "3@",
+            "charge": "14",
+            "radiation": "8",
+            "action": "Anti-Air"
+        }
+    },
+    "left_arm": {
+        "medarot_id": "1",
+        "name": "Magne-Missile",
+        "japanese": "マグネミサイル",
+        "english": "Sonic Missile",
+        "part_number": "BAT-13",
+        "gender": "M",
+        "attribute": "Anti-Air",
+        "stats": {
+            "skill": "Shoot",
+            "armor": "30",
+            "success": "14",
+            "power": "5@",
+            "charge": "18",
+            "radiation": "10",
+            "action": "Anti-Air"
+        }
+    },
+    "legs": {
+        "medarot_id": "1",
+        "name": "Grave",
+        "japanese": "グレイブ",
+        "english": "Grave",
+        "part_number": "BAT-14",
+        "gender": "M",
+        "attribute": "Anti-Air",
+        "stats": {
+            "armor": "25",
+            "propulsion": "67",
+            "evasion": "48",
+            "defense": "10",
+            "proximity": "39",
+            "remoteness": "16",
+            "leg_type": "Flying"
+        }
+    }
+}

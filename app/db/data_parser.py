@@ -26,10 +26,10 @@ def load_medaparts():
         for filename in os.listdir(path):
             with open(f'{path}/{filename}') as f:
                 data = json.load(f)
-                head = MedapartHead(**parse_part_data(data, "head")) # pyright: ignore[reportArgumentType]
-                right_arm = MedapartArm(**parse_part_data(data, "right_arm")) # pyright: ignore[reportArgumentType]
-                left_arm = MedapartArm(**parse_part_data(data, "left_arm")) # pyright: ignore[reportArgumentType]
-                legs = MedapartLegs(**parse_part_data(data, "legs")) # pyright: ignore[reportArgumentType]
+                head = MedapartHead(**parse_part_data(data, "head")) # ty:ignore[invalid-argument-type]
+                right_arm = MedapartArm(**parse_part_data(data, "right_arm")) # ty:ignore[invalid-argument-type]
+                left_arm = MedapartArm(**parse_part_data(data, "left_arm")) # ty:ignore[invalid-argument-type]
+                legs = MedapartLegs(**parse_part_data(data, "legs")) # ty:ignore[invalid-argument-type]
 
                 session.add(head)
                 session.add(right_arm)

@@ -1,0 +1,73 @@
+{
+    "head": {
+        "medarot_id": "44",
+        "english": "Missile",
+        "gender": "M",
+        "name": "Missile",
+        "japanese": "ミサイル",
+        "part_number": "KBT-11",
+        "attribute": "Shoot",
+        "stats": {
+            "skill": "Shoot",
+            "armor": "35",
+            "success": "24",
+            "power": "32@",
+            "uses": "4",
+            "action": "Missile"
+        }
+    },
+    "right_arm": {
+        "medarot_id": "44",
+        "name": "Revolver",
+        "japanese": "リボルバー",
+        "english": "Revolver",
+        "part_number": "KBT-12",
+        "gender": "M",
+        "attribute": "Shoot",
+        "stats": {
+            "skill": "Shoot",
+            "armor": "30",
+            "success": "36",
+            "power": "19",
+            "charge": "4",
+            "radiation": "3",
+            "action": "Rifle"
+        }
+    },
+    "left_arm": {
+        "medarot_id": "44",
+        "name": "Submachinegun",
+        "japanese": "サブマシンガン",
+        "english": "Submachingun",
+        "part_number": "KBT-13",
+        "gender": "M",
+        "attribute": "Shoot",
+        "stats": {
+            "skill": "Shoot",
+            "armor": "30",
+            "success": "10",
+            "power": "36",
+            "charge": "5",
+            "radiation": "4",
+            "action": "Gatling"
+        }
+    },
+    "legs": {
+        "medarot_id": "44",
+        "name": "Ochitsuker",
+        "japanese": "オチツカー",
+        "english": "Ochitsuka",
+        "part_number": "KBT-14",
+        "gender": "M",
+        "attribute": "Shoot",
+        "stats": {
+            "armor": "45",
+            "propulsion": "43",
+            "evasion": "17",
+            "defense": "42",
+            "proximity": "10",
+            "remoteness": "21",
+            "leg_type": "Bipedal"
+        }
+    }
+}
