@@ -1,22 +1,19 @@
 from contextlib import asynccontextmanager
-from typing import Annotated
 
-from fastapi import Depends, FastAPI
+from fastapi import FastAPI
 
-from app.db.session import create_db_and_tables
+from app.db.session import engine
 from app.routers import medarots
-from app.auth import validate_write_key
 
 @asynccontextmanager
-async def lifespan(app: FastAPI):
-    create_db_and_tables()
+async def lifespan(_app: FastAPI):
     yield
+    await engine.dispose()
 
 app = FastAPI(lifespan=lifespan)
 
-# TODO: replace get_user call with an actual api key validation
 app.include_router(medarots.router)
 
 @app.get("/")
-def read_root(_: Annotated[bool, Depends(validate_write_key)]):
+def read_root():
     return {"status": "ok"}

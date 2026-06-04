@@ -2,12 +2,12 @@ from pydantic.alias_generators import to_snake
 from sqlalchemy.orm import declared_attr
 from sqlmodel import Field, SQLModel
 
-# Implements snake_case
+# Implements snake_case and adds module prefix
 class SQLModelBase(SQLModel):
     @declared_attr.directive
     @classmethod
     def __tablename__(cls) -> str:
-        return to_snake(cls.__name__)
+        return "core2_" + to_snake(cls.__name__)
 
 
 class MedapartBase(SQLModelBase):
@@ -20,7 +20,7 @@ class MedapartBase(SQLModelBase):
     attribute: str  = Field(index=True)
     armor: int
 
-    medarot_id: int = Field(foreign_key="medarot.id")
+    medarot_id: int = Field(foreign_key="medarot.model_number")
 
 
 class MedapartWeapon(MedapartBase):

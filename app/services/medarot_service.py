@@ -1,29 +1,33 @@
 from typing import Sequence
 
-from sqlmodel import Session, or_, select
+from sqlmodel.ext.asyncio.session import AsyncSession
+from sqlmodel import or_, select
 
 from app.models.medarot import Medarot, MedarotCreate, MedarotUpdate
 
-def get_medarots(session: Session, offset: int, limit: int) -> Sequence[Medarot]:
-    return session.exec(select(Medarot).offset(offset).limit(limit)).all()
+async def get_medarots(session: AsyncSession, offset: int, limit: int) -> Sequence[Medarot]:
+    statement = select(Medarot).offset(offset).limit(limit)
+    result = await session.exec(statement)
+    return result.all()
 
 
-def get_medarot(name: str, session: Session) -> Medarot | None:
-    return find_medabot_by_name(name.capitalize(), session)
+async def get_medarot(model_number: str, session: AsyncSession) -> Medarot | None:
+    medarot = await session.get(Medarot, model_number)
+    return medarot
 
 
-def create_medarot(medarot_create: MedarotCreate, session: Session) -> Medarot:
+async def create_medarot(medarot_create: MedarotCreate, session: AsyncSession) -> Medarot:
     medarot = Medarot.model_validate(medarot_create)
 
     session.add(medarot)
-    session.commit()
-    session.refresh(medarot)
+    await session.commit()
+    await session.refresh(medarot)
 
     return medarot
 
 
-def update_medarot(name: str, medarot_update: MedarotUpdate, session: Session) -> Medarot | None:
-    medarot = find_medabot_by_name(name.capitalize(), session)
+async def update_medarot(model_number: str, medarot_update: MedarotUpdate, session: AsyncSession) -> Medarot | None:
+    medarot = await session.get(Medarot, model_number)
 
     if medarot is None:
         return
@@ -33,27 +37,28 @@ def update_medarot(name: str, medarot_update: MedarotUpdate, session: Session) -
         setattr(medarot, field, value)
 
     session.add(medarot)
-    session.commit()
-    session.refresh(medarot)
+    await session.commit()
+    await session.refresh(medarot)
 
     return medarot
 
 
-def delete_medarot(id: int, session: Session) -> bool:
-    medarot = session.get(Medarot, id)
+async def delete_medarot(model_number: str, session: AsyncSession) -> bool:
+    medarot = await session.get(Medarot, model_number)
 
     if medarot:
-        session.delete(medarot)
-        session.commit()
+        await session.delete(medarot)
+        await session.commit()
         return True
 
     return False
 
 
-def find_medabot_by_name(name: str, session: Session) -> Medarot | None:
+# TODO: Replace for more flexible querying of any indexed files
+async def find_medabot_by_name(name: str, session: AsyncSession) -> Medarot | None:
     statement = select(Medarot).filter(or_(
         Medarot.name == name,
         Medarot.english == name,
         Medarot.japanese == name,
     ))
-    return session.exec(statement).first()
+    return (await session.exec(statement)).one()

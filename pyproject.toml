@@ -1,0 +1,3 @@
+[tool.fastapi]
+root = ["./app"]
+entrypoint = "app.main:app"
