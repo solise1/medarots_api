@@ -11,8 +11,6 @@ class MedarotBase(SQLModel):
     motif: str
 
 
-# Need to repeat most fields to pass options, also including motif and designer
-# because not doing it might be more confusing as the rest of the spec is complete
 class Medarot(MedarotBase, table=True):
     model_number: str = Field(index=True, primary_key=True)
 
@@ -26,7 +24,11 @@ class Medarot(MedarotBase, table=True):
     game_appearances: str | None = Field(default=None)
     other_appearances: str | None = Field(default=None)
 
-    designer_id: str | None = Field(foreign_key="designer.id", nullable=True)
+    medarot2core_number: int | None = Field(
+        default=None, sa_column_kwargs={"unique": True}
+    )
+
+    designer_id: int | None = Field(foreign_key="designer.id", nullable=True)
 
 
 class MedarotList(MedarotBase):
@@ -65,11 +67,10 @@ class MedarotCreate(MedarotBase):
                     "gender": "M",
                     "model_number": "BAT-1",
                     "motif": "Bat",
-                    "designer": "Rin Horuma",
+                    "designer_id": 1,
                     "game_appearances": "Medarot 2, Medarot R, Medarot 4, Metabee Shot, Medarot 2 Core, Medarot DS, Medarot 7,  Medarot Dual, Medarot 8, Medarot 9, Medarot Girls Mission, Medarot S",
                     "other_appearances": "Medarot (anime), Medarot Damashii,  Medarot 2 (manga), Medarot OCG,  Medarot DS promo cards",
                     "anime_model_number": "BAT-2120",
-                    "rpg_model_number": "BAT-1"
                 }
             ]
         }
@@ -83,6 +84,7 @@ class MedarotUpdate(MedarotCreate):
     gender: str | None = None
     motif: str | None = None
     model_number: str | None = None
+    designer_id: int | None = None
 
     model_config = {  # ty:ignore[invalid-assignment]
         "json_schema_extra": {
@@ -95,16 +97,12 @@ class MedarotUpdate(MedarotCreate):
                     "gender": "M",
                     "model_number": "BAT-1",
                     "motif": "Bat",
-                    "designer": "Rin Horuma",
+                    "designer_id": 1,
                     "game_appearances": "Medarot 2, Medarot R, Medarot 4, Metabee Shot, Medarot 2 Core, Medarot DS, Medarot 7,  Medarot Dual, Medarot 8, Medarot 9, Medarot Girls Mission, Medarot S",
                     "other_appearances": "Medarot (anime), Medarot Damashii,  Medarot 2 (manga), Medarot OCG,  Medarot DS promo cards",
                     "anime_model_number": "BAT-2120",
-                    "rpg_model_number": "BAT-1"
                 },
-                {
-                    "english": "Noctobat",
-                    "japanese": "ゴーフバレット"
-                }
+                {"english": "Noctobat", "japanese": "ゴーフバレット"},
             ]
         }
     }
