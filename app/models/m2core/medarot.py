@@ -11,25 +11,12 @@ class Medarot(SQLModel, table=True):
 class MedarotRead(MedarotBase):
     model_number: str
 
-    model_config = {  # ty:ignore[invalid-assignment]
-        "json_schema_extra": {
-            "examples": [
-                {
-                    "model_number": "BAT-1",
-                    "male": True,
-                    "name": "Gaufbullet",
-                    "japanese": "ゴーフバレット",
-                    "english": "Noctobat",
-                    "motif": "Bat",
-                    "description": "Unlike its predeccesor, CoffinBat, Gaufbullet attacks using anti-air missiles. Its arm parts are missile carriers and it has manipulator hands on its legs parts. Aside from that, Gaufbullet is a rather weak Medarot, but if wisely used it can be a threatening anti-air attacker.",
-                }
-            ]
-        }
-    }
 
-
-class MedarotCreateFromMedarotId(SQLModel):
+class MedarotCreateBase(SQLModel):
     model_number: str
+
+
+class MedarotCreateFromMedarotId(MedarotCreateBase):
     medarot_id: int
 
     model_config = {  # ty:ignore[invalid-assignment]
@@ -44,8 +31,7 @@ class MedarotCreateFromMedarotId(SQLModel):
     }
 
 
-class MedarotCreateFromName(SQLModel):
-    model_number: str
+class MedarotCreateFromName(MedarotCreateBase):
     name: str
 
     model_config = {  # ty:ignore[invalid-assignment]
@@ -60,8 +46,7 @@ class MedarotCreateFromName(SQLModel):
     }
 
 
-class MedarotCreateFromJapanese(SQLModel):
-    model_number: str
+class MedarotCreateFromJapanese(MedarotCreateBase):
     japanese: str
 
     model_config = {  # ty:ignore[invalid-assignment]
@@ -76,8 +61,7 @@ class MedarotCreateFromJapanese(SQLModel):
     }
 
 
-class MedarotCreateFromEnglish(SQLModel):
-    model_number: str
+class MedarotCreateFromEnglish(MedarotCreateBase):
     english: str
 
     model_config = {  # ty:ignore[invalid-assignment]

@@ -1,24 +1,24 @@
 from sqlmodel import Field
 
-from .base import Base
+from app.models.medapart import MedapartBase
+
+from .base_table import Base
 
 
-class MedapartBase(Base):
+class Medapart(Base):
     id: int | None = Field(default=None, primary_key=True)
-    name: str = Field(index=True)
-    english: str = Field(index=True)
-    japanese: str = Field(index=True)
-    gender: str = Field(default="M", index=True)
+
     part_number: str | None = Field(default=None)
-    attribute: str = Field(index=True)  # TODO: extract this into attribute.py
     armor: int
 
-    action_id: int = Field(foreign_key="m2core_action.model_number")
-    attribute_id: int = Field(foreign_key="m2core_attribute.model_number")
-    medarot_id: int = Field(foreign_key="medarot.id")
+    action_id: int = Field(foreign_key="m2core_action.id")
+    attribute_id: int = Field(foreign_key="m2core_attribute.id")
+    medarot_id: int = Field(foreign_key="m2core_medarot.id")
+
+    medapart_id: int = Field(foreign_key="medapart.id")
 
 
-class MedapartWeapon(MedapartBase):
+class MedapartWeapon(Medapart):
     skill: str
     success: int
     power: int
@@ -37,10 +37,12 @@ class MedapartArm(MedapartWeapon, table=True):
     left: bool
 
 
-class MedapartLegs(MedapartBase, table=True):
+class MedapartLegs(Medapart, table=True):
     propulsion: int
     evasion: int
     defense: int
     proximity: int
     remoteness: int
     leg_type: str
+
+class MedapartRead(MedapartBase):

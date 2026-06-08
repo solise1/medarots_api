@@ -1,6 +1,6 @@
 from sqlmodel import Field
 
-from .base import Base
+from .base_table import Base
 
 
 class Action(Base, table=True):
