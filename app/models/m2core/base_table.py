@@ -12,4 +12,4 @@ class Base(SQLModel):
     @declared_attr.directive
     @classmethod
     def __tablename__(cls) -> str:
-        return "medarot2core_" + to_snake(cls.__name__)
+        return "m2core_" + to_snake(cls.__name__)

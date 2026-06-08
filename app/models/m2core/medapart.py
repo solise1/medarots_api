@@ -13,9 +13,9 @@ class MedapartBase(Base):
     attribute: str = Field(index=True)  # TODO: extract this into attribute.py
     armor: int
 
-    medarot2core_id: int = Field()
-
-    medarot_id: int = Field(foreign_key="medarot.model_number")
+    action_id: int = Field(foreign_key="m2core_action.model_number")
+    attribute_id: int = Field(foreign_key="m2core_attribute.model_number")
+    medarot_id: int = Field(foreign_key="medarot.id")
 
 
 class MedapartWeapon(MedapartBase):

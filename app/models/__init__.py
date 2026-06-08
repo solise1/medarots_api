@@ -1,4 +1,17 @@
-from .designer import Designer  # noqa: F401
-from .medarot import Medarot  # noqa: F401
-from .medarot2core.medapart import MedapartArm, MedapartHead, MedapartLegs  # noqa: F401
-# TODO: after organizing everything else, import here medals, actions, etc
+# ruff: noqa
+
+"""
+Global list of tables to facilitate migrations. Ruff
+is disabled at the file-level to keep things tidier.
+"""
+
+from .designer import Designer
+from .medal import Medal
+from .medapart import Medapart
+from .medarot import Medarot
+
+from .m2core.action import Action
+from .m2core.attribute import Attribute
+from .m2core.medal import Medal
+from .m2core.medapart import MedapartArm, MedapartHead, MedapartLegs
+from .m2core.medarot import Medarot

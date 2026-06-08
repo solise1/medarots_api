@@ -1,106 +1,58 @@
 from sqlmodel import Field, SQLModel
 
 
-class MedarotBase(SQLModel):
-    model_number: str
+class Medarot(SQLModel, table=True):
+    """
+    This table contains the data that's shared by Medarots across different games and the Anime.
+    """
 
-    name: str
-    english: str
-    japanese: str
-    gender: str
-    motif: str
-
-
-class Medarot(MedarotBase, table=True):
-    model_number: str = Field(index=True, primary_key=True)
+    id: int | None = Field(default=None, primary_key=True)
 
     name: str = Field(index=True)
-    english: str = Field(index=True)
     japanese: str = Field(index=True)
-    gender: str = Field(default="M", index=True)
-    motif: str
-    description: str = Field(default="")
-    anime_model_number: str | None = Field(default=None)
-    game_appearances: str | None = Field(default=None)
-    other_appearances: str | None = Field(default=None)
+    english: str | None = Field(index=True, default=None)
 
-    medarot2core_number: int | None = Field(
-        default=None, sa_column_kwargs={"unique": True}
-    )
+    male: bool = Field(default=True, index=True)
+    motif: str
+    description: str | None = Field(default=None)
 
     designer_id: int | None = Field(foreign_key="designer.id", nullable=True)
 
 
-class MedarotList(MedarotBase):
-    model_config = {  # ty:ignore[invalid-assignment]
-        "json_schema_extra": {
-            "examples": [
-                {
-                    "name": "Gaufbullet",
-                    "english": "Noctobat",
-                    "japanese": "ゴーフバレット",
-                    "gender": "M",
-                    "motif": "Bat",
-                    "model_number": "BAT-1",
-                }
-            ]
-        }
-    }
+class MedarotBase(SQLModel):
+    name: str
+    japanese: str
+    english: str | None
+    male: bool
+    motif: str
+    description: str | None
 
 
 class MedarotCreate(MedarotBase):
-    description: str | None = None
-    anime_model_number: str | None = None
-    game_appearances: str | None = None
-    other_appearances: str | None = None
-
-    designer_id: int | None
-
-    model_config = {  # ty:ignore[invalid-assignment]
-        "json_schema_extra": {
-            "examples": [
-                {
-                    "english": "Noctobat",
-                    "description": "Unlike its predeccesor, CoffinBat, Gaufbullet attacks using anti-air missiles. Its arm parts are missile carriers and it has manipulator hands on its legs parts. Aside from that, Gaufbullet is a rather weak Medarot, but if wisely used it can be a threatening anti-air attacker.",
-                    "name": "Gaufbullet",
-                    "japanese": "ゴーフバレット",
-                    "gender": "M",
-                    "model_number": "BAT-1",
-                    "motif": "Bat",
-                    "designer_id": 1,
-                    "game_appearances": "Medarot 2, Medarot R, Medarot 4, Metabee Shot, Medarot 2 Core, Medarot DS, Medarot 7,  Medarot Dual, Medarot 8, Medarot 9, Medarot Girls Mission, Medarot S",
-                    "other_appearances": "Medarot (anime), Medarot Damashii,  Medarot 2 (manga), Medarot OCG,  Medarot DS promo cards",
-                    "anime_model_number": "BAT-2120",
-                }
-            ]
-        }
-    }
+    pass
 
 
-class MedarotUpdate(MedarotCreate):
+class MedarotUpdate(MedarotBase):
     name: str | None = None
-    english: str | None = None
     japanese: str | None = None
-    gender: str | None = None
+    english: str | None = None
+    male: bool | None = None
     motif: str | None = None
-    model_number: str | None = None
+    description: str | None
+
     designer_id: int | None = None
 
     model_config = {  # ty:ignore[invalid-assignment]
         "json_schema_extra": {
             "examples": [
                 {
-                    "english": "Noctobat",
-                    "description": "Unlike its predeccesor, CoffinBat, Gaufbullet attacks using anti-air missiles. Its arm parts are missile carriers and it has manipulator hands on its legs parts. Aside from that, Gaufbullet is a rather weak Medarot, but if wisely used it can be a threatening anti-air attacker.",
                     "name": "Gaufbullet",
                     "japanese": "ゴーフバレット",
-                    "gender": "M",
-                    "model_number": "BAT-1",
+                    "english": "Noctobat",
+                    "male": True,
                     "motif": "Bat",
+                    "description": "Unlike its predeccesor, CoffinBat, Gaufbullet attacks using anti-air missiles. Its arm parts are missile carriers and it has manipulator hands on its legs parts. Aside from that, Gaufbullet is a rather weak Medarot, but if wisely used it can be a threatening anti-air attacker.",
                     "designer_id": 1,
-                    "game_appearances": "Medarot 2, Medarot R, Medarot 4, Metabee Shot, Medarot 2 Core, Medarot DS, Medarot 7,  Medarot Dual, Medarot 8, Medarot 9, Medarot Girls Mission, Medarot S",
-                    "other_appearances": "Medarot (anime), Medarot Damashii,  Medarot 2 (manga), Medarot OCG,  Medarot DS promo cards",
-                    "anime_model_number": "BAT-2120",
                 },
                 {"english": "Noctobat", "japanese": "ゴーフバレット"},
             ]
