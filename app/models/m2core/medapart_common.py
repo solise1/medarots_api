@@ -19,6 +19,6 @@ class MedapartWeapon(Medapart):
     success: int
     power: int
     pierce: bool
-    # Remember to make just one call to actions with both action_id and aim_id
+
+    skill_id: int = Field(foreign_key="m2core_skill.id")
     action_id: int = Field(foreign_key="m2core_action.id")
-    aim_id: int = Field(foreign_key="m2core_action.id")

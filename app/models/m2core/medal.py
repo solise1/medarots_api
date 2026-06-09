@@ -8,3 +8,6 @@ class Medal(Base, table=True):
     # TODO: add starting stats and check what else to map here
     # Will probably need a json to store starting stats for Nae's medals (as they
     # can be picked up at multiple points in the game and that determines the stats)
+    aim_id: int = Field(foreign_key="m2core_action.id")
+    attribute_id: int | None = Field(foreign_key="m2core_attribute.id", nullable=True)
+    compatibility_bonus: int

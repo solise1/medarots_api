@@ -3,7 +3,11 @@ from .medapart_arm import Medapart2CoreBase as Arm
 from .medapart_head import Medapart2CoreBase as Head
 from .medapart_legs import Medapart2CoreBase as Legs
 
-example_action_data = {}
+example_action_data = {
+    "name": "Sword",
+    "japanese": "ソード",
+    "description": "Physical attack with no added effects.",
+}
 
 example_attribute_data = {}
 
@@ -12,7 +16,7 @@ example_head_data = {
     "attribute_id": 1,
     "medapart_id": 1,
     "action_id": 1,
-    "aim_id": 1,
+    "skill_id": 1,
     "male": True,
     "part_number": "BAT-11",
     "armor": 35,
@@ -27,7 +31,7 @@ example_right_arm_data = {
     "attribute_id": 1,
     "medapart_id": 1,
     "action_id": 1,
-    "aim_id": 1,
+    "skill_id": 1,
     "male": True,
     "part_number": "BAT-12",
     "armor": 30,
@@ -44,7 +48,7 @@ example_left_arm_data = {
     "attribute_id": 1,
     "medapart_id": 1,
     "action_id": 1,
-    "aim_id": 1,
+    "skill_id": 1,
     "male": True,
     "part_number": "BAT-13",
     "armor": 30,

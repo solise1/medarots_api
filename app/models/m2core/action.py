@@ -5,8 +5,11 @@ from .base_table import Base
 
 class Action(Base, table=True):
     """
-    Actions refer to the type of action Medaparts do,
-    such as shooting, striking, defending, etc.
+    All Arms and Heads have an Action, which may or may not add a secondary effect. Secondary
+    effects can be active (such as Anti-Air giving a huge boost against Flying Medarots), passive
+    (such as CancelBomb, which makes the Medarot immune to Missile or Napalm attacks) or both
+    (like Break Form, which can be used actively to remove the opponent's traps and passively
+    makes the Medarot immune to Traps).
     """
 
     id: int | None = Field(default=None, primary_key=True)
@@ -14,4 +17,5 @@ class Action(Base, table=True):
     english: str = Field(index=True)
     japanese: str = Field(index=True)
     description: str
-    # Missing kind (ex: Shoot, Aim Shot, etc)
+    active_effect: str | None = Field(default=None)
+    passive_effect: str | None = Field(default=None)

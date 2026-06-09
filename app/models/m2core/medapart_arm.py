@@ -24,7 +24,7 @@ class Medapart2CoreBase(BaseModel):
     pierce: bool
 
     action_id: int
-    aim_id: int
+    skill_id: int
     attribute_id: int
 
     medarot_2core_id: int
