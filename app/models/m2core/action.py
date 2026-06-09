@@ -10,7 +10,8 @@ class Action(Base, table=True):
     """
 
     id: int | None = Field(default=None, primary_key=True)
+    name: str = Field(index=True)
     english: str = Field(index=True)
     japanese: str = Field(index=True)
     description: str
-    # TODO: check if I'm missing anything else here
+    # Missing kind (ex: Shoot, Aim Shot, etc)

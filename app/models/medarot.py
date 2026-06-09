@@ -1,9 +1,12 @@
+from pydantic import BaseModel, ConfigDict
 from sqlmodel import Field, SQLModel
+
+from .examples import example_medarot_data
 
 
 class Medarot(SQLModel, table=True):
     """
-    This table contains the data that's shared by Medarots across different games and the Anime.
+    Contains data shared by Medarots across different games and the Anime.
     """
 
     id: int | None = Field(default=None, primary_key=True)
@@ -19,17 +22,22 @@ class Medarot(SQLModel, table=True):
     designer_id: int | None = Field(foreign_key="designer.id", nullable=True)
 
 
-class MedarotBase(SQLModel):
+class MedarotBase(BaseModel):
     name: str
     japanese: str
     english: str | None
     male: bool
     motif: str
     description: str | None
+    designer_id: int | None
+
+
+class MedarotRead(MedarotBase):
+    id: int
 
 
 class MedarotCreate(MedarotBase):
-    pass
+    model_config = ConfigDict(json_schema_extra={"examples": [example_medarot_data]})
 
 
 class MedarotUpdate(MedarotBase):
@@ -42,19 +50,4 @@ class MedarotUpdate(MedarotBase):
 
     designer_id: int | None = None
 
-    model_config = {  # ty:ignore[invalid-assignment]
-        "json_schema_extra": {
-            "examples": [
-                {
-                    "name": "Gaufbullet",
-                    "japanese": "ゴーフバレット",
-                    "english": "Noctobat",
-                    "male": True,
-                    "motif": "Bat",
-                    "description": "Unlike its predeccesor, CoffinBat, Gaufbullet attacks using anti-air missiles. Its arm parts are missile carriers and it has manipulator hands on its legs parts. Aside from that, Gaufbullet is a rather weak Medarot, but if wisely used it can be a threatening anti-air attacker.",
-                    "designer_id": 1,
-                },
-                {"english": "Noctobat", "japanese": "ゴーフバレット"},
-            ]
-        }
-    }
+    model_config = ConfigDict(json_schema_extra={"examples": [example_medarot_data]})

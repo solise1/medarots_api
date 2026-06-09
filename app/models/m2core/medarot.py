@@ -1,3 +1,4 @@
+from pydantic import BaseModel, ConfigDict
 from sqlmodel import Field, SQLModel
 
 from app.models.medarot import MedarotBase
@@ -9,18 +10,22 @@ class Medarot(SQLModel, table=True):
 
 
 class MedarotRead(MedarotBase):
+    """
+    Inherits from MedarotBase because the response will include all info from the base table.
+    """
+
     model_number: str
 
 
-class MedarotCreateBase(SQLModel):
+class MedarotCreateBase(BaseModel):
     model_number: str
 
 
 class MedarotCreateFromMedarotId(MedarotCreateBase):
     medarot_id: int
 
-    model_config = {  # ty:ignore[invalid-assignment]
-        "json_schema_extra": {
+    model_config = ConfigDict(
+        json_schema_extra={
             "examples": [
                 {
                     "model_number": "BAT-1",
@@ -28,14 +33,14 @@ class MedarotCreateFromMedarotId(MedarotCreateBase):
                 },
             ]
         }
-    }
+    )
 
 
 class MedarotCreateFromName(MedarotCreateBase):
     name: str
 
-    model_config = {  # ty:ignore[invalid-assignment]
-        "json_schema_extra": {
+    model_config = ConfigDict(
+        json_schema_extra={
             "examples": [
                 {
                     "model_number": "BAT-1",
@@ -43,14 +48,14 @@ class MedarotCreateFromName(MedarotCreateBase):
                 },
             ]
         }
-    }
+    )
 
 
 class MedarotCreateFromJapanese(MedarotCreateBase):
     japanese: str
 
-    model_config = {  # ty:ignore[invalid-assignment]
-        "json_schema_extra": {
+    model_config = ConfigDict(
+        json_schema_extra={
             "examples": [
                 {
                     "model_number": "BAT-1",
@@ -58,14 +63,14 @@ class MedarotCreateFromJapanese(MedarotCreateBase):
                 },
             ]
         }
-    }
+    )
 
 
 class MedarotCreateFromEnglish(MedarotCreateBase):
     english: str
 
-    model_config = {  # ty:ignore[invalid-assignment]
-        "json_schema_extra": {
+    model_config = ConfigDict(
+        json_schema_extra={
             "examples": [
                 {
                     "model_number": "BAT-1",
@@ -73,7 +78,7 @@ class MedarotCreateFromEnglish(MedarotCreateBase):
                 },
             ]
         }
-    }
+    )
 
 
 MedarotCreate = (
@@ -84,15 +89,15 @@ MedarotCreate = (
 )
 
 
-class MedarotUpdate(SQLModel):
+class MedarotUpdate(BaseModel):
     model_number: str
 
-    model_config = {  # ty:ignore[invalid-assignment]
-        "json_schema_extra": {
+    model_config = ConfigDict(
+        json_schema_extra={
             "examples": [
                 {
                     "model_number": "BAT-1",
                 },
             ]
         }
-    }
+    )
