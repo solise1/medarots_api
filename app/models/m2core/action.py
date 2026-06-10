@@ -1,8 +1,6 @@
-from pydantic import BaseModel, ConfigDict
 from sqlmodel import Field
 
 from app.models.m2core.base_table import Base
-from app.models.m2core.examples import example_action_data
 
 
 class Action(Base, table=True):
@@ -21,24 +19,3 @@ class Action(Base, table=True):
     description: str
     active_effect: str | None = Field(default=None)
     passive_effect: str | None = Field(default=None)
-
-
-class _M2CoreActionBase(BaseModel):
-    name: str
-    english: str
-    japanese: str
-    description: str
-    active_effect: str | None
-    passive_effect: str | None
-
-
-class M2CoreActionBaseCreate(_M2CoreActionBase):
-    model_config = ConfigDict(json_schema_extra={"examples": [example_action_data]})
-
-
-class M2CoreActionBaseUpdate(BaseModel):
-    name: str | None = None
-    english: str | None = None
-    japanese: str | None = None
-
-    model_config = ConfigDict(json_schema_extra={"examples": [example_action_data]})

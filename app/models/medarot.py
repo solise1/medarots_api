@@ -1,7 +1,4 @@
-from pydantic import BaseModel, ConfigDict
 from sqlmodel import Field, SQLModel
-
-from .examples import example_medarot_data
 
 
 class Medarot(SQLModel, table=True):
@@ -20,34 +17,3 @@ class Medarot(SQLModel, table=True):
     description: str | None = Field(default=None)
 
     designer_id: int | None = Field(foreign_key="designer.id", nullable=True)
-
-
-class MedarotBase(BaseModel):
-    name: str
-    japanese: str
-    english: str | None
-    male: bool
-    motif: str
-    description: str | None
-    designer_id: int | None
-
-
-class MedarotRead(MedarotBase):
-    id: int
-
-
-class MedarotCreate(MedarotBase):
-    model_config = ConfigDict(json_schema_extra={"examples": [example_medarot_data]})
-
-
-class MedarotUpdate(MedarotBase):
-    name: str | None = None
-    japanese: str | None = None
-    english: str | None = None
-    male: bool | None = None
-    motif: str | None = None
-    description: str | None
-
-    designer_id: int | None = None
-
-    model_config = ConfigDict(json_schema_extra={"examples": [example_medarot_data]})
