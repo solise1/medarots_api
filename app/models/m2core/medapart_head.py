@@ -57,7 +57,7 @@ class M2CoreHeadCreate(_M2CoreHeadBase):
     model_config = ConfigDict(json_schema_extra={"examples": [example_head_data]})
 
 
-class M2CoreHeadUpdate(_M2CoreHeadBase):
+class M2CoreHeadUpdate(BaseModel):
     part_number: str | None = None
 
     armor: int | None = None

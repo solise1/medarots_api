@@ -33,7 +33,7 @@ class MedapartArm(Base, table=True):
     action_id: int = Field(foreign_key="m2core_action.id")
 
 
-class _M2CoreArm(BaseModel):
+class _M2CoreArmBase(BaseModel):
     part_number: str
     armor: int
 
@@ -53,17 +53,17 @@ class _M2CoreArm(BaseModel):
     action_id: int
 
 
-class M2CoreArmRead(_M2CoreArm, GeneralMedapartBase):
-    id: int = Field(default=None, primary_key=True)
+class M2CoreArmRead(_M2CoreArmBase, GeneralMedapartBase):
+    id: int
 
 
-class M2CoreArmCreate(_M2CoreArm):
+class M2CoreArmCreate(_M2CoreArmBase):
     model_config = ConfigDict(
         json_schema_extra={"examples": [example_left_arm_data, example_right_arm_data]}
     )
 
 
-class M2CoreArmUpdate(_M2CoreArm):
+class M2CoreArmUpdate(BaseModel):
     part_number: str | None = None
     armor: int | None = None
 

@@ -2,8 +2,7 @@ from pydantic import BaseModel, ConfigDict
 from sqlmodel import Field
 
 from app.models.leg_type import LegTypeBase
-
-from .base_table import Base
+from app.models.m2core.base_table import Base
 
 
 class LegType(Base, table=True):

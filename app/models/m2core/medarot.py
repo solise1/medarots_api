@@ -1,15 +1,16 @@
 from pydantic import BaseModel, ConfigDict
-from sqlmodel import Field, SQLModel
+from sqlmodel import Field
 
+from app.models.m2core.base_table import Base
 from app.models.medarot import MedarotBase
 
 
-class Medarot(SQLModel, table=True):
+class Medarot(Base, table=True):
     model_number: str = Field(primary_key=True)
     medarot_id: int | None = Field(foreign_key="medarot.id", nullable=False)
 
 
-class MedarotRead(MedarotBase):
+class M2CoreMedarotRead(MedarotBase):
     """
     Inherits from MedarotBase because the response will include all info from the base table.
     """
@@ -17,11 +18,11 @@ class MedarotRead(MedarotBase):
     model_number: str
 
 
-class MedarotCreateBase(BaseModel):
+class _M2CoreMedarotCreateBase(BaseModel):
     model_number: str
 
 
-class MedarotCreateFromMedarotId(MedarotCreateBase):
+class _M2CoreMedarotCreateFromMedarotId(_M2CoreMedarotCreateBase):
     medarot_id: int
 
     model_config = ConfigDict(
@@ -36,7 +37,7 @@ class MedarotCreateFromMedarotId(MedarotCreateBase):
     )
 
 
-class MedarotCreateFromName(MedarotCreateBase):
+class _M2CoreMedarotCreateFromName(_M2CoreMedarotCreateBase):
     name: str
 
     model_config = ConfigDict(
@@ -51,7 +52,7 @@ class MedarotCreateFromName(MedarotCreateBase):
     )
 
 
-class MedarotCreateFromJapanese(MedarotCreateBase):
+class _M2CoreMedarotCreateFromJapanese(_M2CoreMedarotCreateBase):
     japanese: str
 
     model_config = ConfigDict(
@@ -66,7 +67,7 @@ class MedarotCreateFromJapanese(MedarotCreateBase):
     )
 
 
-class MedarotCreateFromEnglish(MedarotCreateBase):
+class _M2CoreMedarotCreateFromEnglish(_M2CoreMedarotCreateBase):
     english: str
 
     model_config = ConfigDict(
@@ -81,15 +82,15 @@ class MedarotCreateFromEnglish(MedarotCreateBase):
     )
 
 
-MedarotCreate = (
-    MedarotCreateFromMedarotId
-    | MedarotCreateFromName
-    | MedarotCreateFromJapanese
-    | MedarotCreateFromEnglish
+M2CoreMedarotCreate = (
+    _M2CoreMedarotCreateFromMedarotId
+    | _M2CoreMedarotCreateFromName
+    | _M2CoreMedarotCreateFromJapanese
+    | _M2CoreMedarotCreateFromEnglish
 )
 
 
-class MedarotUpdate(BaseModel):
+class M2CoreMedarotUpdate(BaseModel):
     model_number: str
 
     model_config = ConfigDict(

@@ -54,7 +54,7 @@ class M2CoreLegsCreate(_M2CoreLegsBase):
     model_config = ConfigDict(json_schema_extra={"examples": [example_legs_data]})
 
 
-class M2CoreLegsUpdate(_M2CoreLegsBase):
+class M2CoreLegsUpdate(BaseModel):
     part_number: str | None = None
     armor: int | None = None
 

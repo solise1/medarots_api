@@ -1,7 +1,8 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from sqlmodel import Field
 
-from .base_table import Base
+from app.models.m2core.base_table import Base
+from app.models.m2core.examples import example_attribute_data
 
 
 class Attribute(Base, table=True):
@@ -16,7 +17,19 @@ class Attribute(Base, table=True):
     japanese: str = Field(index=True)
 
 
-class AttributeBase(BaseModel):
+class _M2CoreAttributeBase(BaseModel):
     name: str
     english: str
     japanese: str
+
+
+class M2CoreAttributeBaseCreate(_M2CoreAttributeBase):
+    model_config = ConfigDict(json_schema_extra={"examples": [example_attribute_data]})
+
+
+class M2CoreAttributeBaseUpdate(BaseModel):
+    name: str | None = None
+    english: str | None = None
+    japanese: str | None = None
+
+    model_config = ConfigDict(json_schema_extra={"examples": [example_attribute_data]})

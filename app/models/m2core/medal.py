@@ -1,6 +1,6 @@
 from sqlmodel import Field
 
-from .base_table import Base
+from app.models.m2core.base_table import Base
 
 
 class Medal(Base, table=True):

@@ -1,15 +1,26 @@
-# from .medal import
-from app.models.m2core.medapart_arm import M2CoreArmCreate as Arm
-from app.models.m2core.medapart_head import M2CoreHeadCreate as Head
-from app.models.m2core.medapart_legs import M2CoreLegsCreate as Legs
-
 example_action_data = {
     "name": "Sword",
     "japanese": "ソード",
+    "english": "Sword",
     "description": "Physical attack with no added effects.",
+    "active_effect": None,
+    "passive_effect": None,
 }
 
-example_attribute_data = {}
+example_attribute_data = {
+    "name": "Fight",
+    "japanese": "かくとう",
+    "english": "Grapple",
+}
+
+example_skill_data = {
+    "name": "Strike",
+    "japanese": "なぐる",
+    "english": "Strike",
+    "description": "User becomes unable to defend during cooldown, but may still dodge.",
+    "proximity": True,
+    "attack": True,
+}
 
 example_head_data = {
     "part_number": "BAT-11",
@@ -70,10 +81,3 @@ example_legs_data = {
     "medapart_id": 1,
     "leg_type_id": 1,
 }
-
-
-def validate_all_examples():
-    Head.model_validate(example_head_data)
-    Arm.model_validate(example_right_arm_data)
-    Arm.model_validate(example_left_arm_data)
-    Legs.model_validate(example_legs_data)
