@@ -36,8 +36,15 @@ class M2CoreArmDetail(_M2CoreArmBase, GeneralMedapartBase):
     id: int
 
 
-class M2CoreArmCreate(_M2CoreArmBase):
+class _M2CoreArmCreateFromMedapartId(_M2CoreArmBase):
     medapart_id: int
+
+
+class _M2CoreArmCreateFromName(_M2CoreArmBase):
+    name: str = Field(examples=["Elect-Missile"])
+
+
+M2CoreArmCreate = _M2CoreArmCreateFromMedapartId | _M2CoreArmCreateFromName
 
 
 class M2CoreArmUpdate(BaseModel):

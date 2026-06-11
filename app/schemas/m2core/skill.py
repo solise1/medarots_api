@@ -13,17 +13,26 @@ class _M2CoreSkillBase(BaseModel):
 
 class M2CoreSkillRead(_M2CoreSkillBase):
     id: int
+    skill_id: int
 
 
 class M2CoreSkillDetail(_M2CoreSkillBase, SkillBase):
     id: int
 
 
-class M2CoreSkillBaseCreate(_M2CoreSkillBase):
-    pass
+class _M2CoreSkillCreateFromSkillId(_M2CoreSkillBase):
+    skill_id: int
 
 
-class M2CoreSkillBaseUpdate(_M2CoreSkillBase):
+class _M2CoreSkillCreateFromName(_M2CoreSkillBase):
+    name: str = Field(examples=["Strike"])
+
+
+M2CoreSkillCreate = _M2CoreSkillCreateFromSkillId | _M2CoreSkillCreateFromName
+
+
+class M2CoreSkillUpdate(_M2CoreSkillBase):
     description: str | None = None
     proximity: bool | None = None
     attack: bool | None = None
+    skill_id: int | None = None

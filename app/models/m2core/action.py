@@ -13,9 +13,9 @@ class Action(Base, table=True):
     """
 
     id: int | None = Field(default=None, primary_key=True)
-    name: str = Field(index=True)
-    english: str = Field(index=True)
-    japanese: str = Field(index=True)
+
     description: str
     active_effect: str | None = Field(default=None)
     passive_effect: str | None = Field(default=None)
+
+    action_id: int = Field(foreign_key="action.id")

@@ -34,8 +34,15 @@ class M2CoreHeadDetail(_M2CoreHeadBase, GeneralMedapartBase):
     id: int
 
 
-class M2CoreHeadCreate(_M2CoreHeadBase):
+class _M2CoreHeadCreateFromMedapartId(_M2CoreHeadBase):
     medapart_id: int
+
+
+class _M2CoreHeadCreateFromName(_M2CoreHeadBase):
+    name: str = Field(examples=["Elect-Missile"])
+
+
+M2CoreHeadCreate = _M2CoreHeadCreateFromMedapartId | _M2CoreHeadCreateFromName
 
 
 class M2CoreHeadUpdate(_M2CoreHeadBase):

@@ -32,8 +32,15 @@ class M2CoreLegsDetail(_M2CoreLegsBase, GeneralMedapartBase):
     id: int
 
 
-class M2CoreLegsCreate(_M2CoreLegsBase):
+class _M2CoreLegsCreateFromMedapartId(_M2CoreLegsBase):
     medapart_id: int
+
+
+class _M2CoreLegsCreateFromName(_M2CoreLegsBase):
+    name: str = Field(examples=["Elect-Missile"])
+
+
+M2CoreLegsCreate = _M2CoreLegsCreateFromMedapartId | _M2CoreLegsCreateFromName
 
 
 class M2CoreLegsUpdate(_M2CoreLegsBase):

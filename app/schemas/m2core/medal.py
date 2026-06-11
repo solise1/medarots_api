@@ -19,8 +19,15 @@ class M2CoreMedalDetail(_M2CoreMedalBase, MedalBase):
     id: int
 
 
-class M2CoreMedalCreate(_M2CoreMedalBase):
+class _M2CoreMedalCreateFromMedalId(_M2CoreMedalBase):
     medal_id: int
+
+
+class _M2CoreMedalCreateFromName(_M2CoreMedalBase):
+    name: str = Field(examples=["Kraken"])
+
+
+M2CoreMedalCreate = _M2CoreMedalCreateFromMedalId | _M2CoreMedalCreateFromName
 
 
 class M2CoreMedalUpdate(_M2CoreMedalBase):

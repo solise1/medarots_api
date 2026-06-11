@@ -24,20 +24,7 @@ class _M2CoreMedarotCreateFromName(_M2CoreMedarotBase):
     name: str = Field(examples=["Gaufbullet"])
 
 
-class _M2CoreMedarotCreateFromJapanese(_M2CoreMedarotBase):
-    japanese: str = Field(examples=["ゴーフバレット"])
-
-
-class _M2CoreMedarotCreateFromEnglish(_M2CoreMedarotBase):
-    english: str = Field(examples=["Noctobat"])
-
-
-M2CoreMedarotCreate = (
-    _M2CoreMedarotCreateFromMedarotId
-    | _M2CoreMedarotCreateFromName
-    | _M2CoreMedarotCreateFromJapanese
-    | _M2CoreMedarotCreateFromEnglish
-)
+M2CoreMedarotCreate = _M2CoreMedarotCreateFromMedarotId | _M2CoreMedarotCreateFromName
 
 
 class M2CoreMedarotUpdate(_M2CoreMedarotBase):

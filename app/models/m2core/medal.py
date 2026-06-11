@@ -20,6 +20,6 @@ class Medal(Base, table=True):
 
     compatibility_bonus: int = Field(default=0)
 
-    attribute_id: int | None = Field(foreign_key="m2core_attribute.id", nullable=True)
+    attribute_id: int | None = Field(foreign_key="attribute.id", nullable=True)
     skill_id: int = Field(foreign_key="m2core_skill.id")
     medal_id: int = Field(foreign_key="medal.id", nullable=False)

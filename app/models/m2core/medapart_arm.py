@@ -21,7 +21,7 @@ class MedapartArm(Base, table=True):
     left: bool
 
     # General FK
-    attribute_id: int = Field(foreign_key="m2core_attribute.id")
+    attribute_id: int = Field(foreign_key="attribute.id")
     medarot_id: int = Field(foreign_key="m2core_medarot.id")
     medapart_id: int = Field(foreign_key="medapart.id")
 
