@@ -1,9 +1,11 @@
-from sqlmodel import Field
+from sqlalchemy import ForeignKey, String
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.models.m2core.base_table import Base
+from app.models.action import Action
+from app.models.base_model import BaseModel
 
 
-class Action(Base, table=True):
+class M2CoreAction(BaseModel):
     """
     All Arms and Heads have an Action, which may or may not add a secondary effect. Secondary
     effects can be active (such as Anti-Air giving a huge boost against Flying Medarots), passive
@@ -12,10 +14,24 @@ class Action(Base, table=True):
     makes the Medarot immune to Traps).
     """
 
-    id: int | None = Field(default=None, primary_key=True)
+    __tablename__ = "m2core_action"
 
-    description: str
-    active_effect: str | None = Field(default=None)
-    passive_effect: str | None = Field(default=None)
+    id: Mapped[int] = mapped_column(primary_key=True)
 
-    action_id: int = Field(foreign_key="action.id")
+    description: Mapped[str] = mapped_column(String(60), nullable=False)
+    active_effect: Mapped[str | None] = mapped_column(String(60), nullable=True)
+    passive_effect: Mapped[str | None] = mapped_column(String(60), nullable=True)
+
+    action_id: Mapped[int] = mapped_column(ForeignKey("action.id"))
+
+    action: Mapped[Action] = relationship(back_populates="m2core_action")
+
+    def __repl__(self) -> str:
+        fields = {
+            "id": self.id,
+            "description": self.description,
+            "active_effect": self.active_effect,
+            "passive_effect": self.passive_effect,
+            "action_id": self.action_id,
+        }
+        return self._repr(**fields)

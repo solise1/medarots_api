@@ -1,30 +1,47 @@
-from sqlmodel import Field
+from sqlalchemy import ForeignKey, String
+from sqlalchemy.orm import Mapped, mapped_column
 
-from app.models.m2core.base_table import Base
+from app.models.base_model import BaseModel
 
 
-class MedapartArm(Base, table=True):
-    id: int | None = Field(default=None, primary_key=True)
+class M2CoreArm(BaseModel):
+    __tablename__ = "m2core_arm"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
 
     # General Part fields
-    part_number: str
-    armor: int
+    part_number: Mapped[str] = mapped_column(String(6), nullable=False, unique=True)
+    armor: Mapped[int]
 
     # General Weapon fields
-    power: int
-    pierce: bool
-    success: int
+    power: Mapped[int]
+    pierce: Mapped[bool]
+    success: Mapped[int]
 
     # Arm fields
-    charge: int
-    radiation: int
-    left: bool
+    charge: Mapped[int]
+    radiation: Mapped[int]
+    left: Mapped[bool]
 
     # General FK
-    attribute_id: int = Field(foreign_key="attribute.id")
-    medarot_id: int = Field(foreign_key="m2core_medarot.id")
-    medapart_id: int = Field(foreign_key="medapart.id")
+    m2core_attribute_id: Mapped[int] = mapped_column(ForeignKey("m2core_attribute.id"))
+    m2core_medarot_id: Mapped[int] = mapped_column(ForeignKey("m2core_medarot.id"))
+    medapart_id: Mapped[int] = mapped_column(ForeignKey("medapart.id"))
 
     # Weapon specific FK
-    skill_id: int = Field(foreign_key="m2core_skill.id")
-    action_id: int = Field(foreign_key="m2core_action.id")
+    m2core_skill_id: Mapped[int] = mapped_column(ForeignKey("m2core_skill.id"))
+    m2core_action_id: Mapped[int] = mapped_column(ForeignKey("m2core_action.id"))
+
+    # Missing relations here
+
+    def __repl__(self) -> str:
+        fields = {
+            "id": self.id,
+            "part_number": self.part_number,
+            "m2core_attribute_id": self.m2core_attribute_id,
+            "m2core_medarot_id": self.m2core_medarot_id,
+            "m2core_skill_id": self.m2core_skill_id,
+            "m2core_action_id": self.m2core_action_id,
+            "medapart_id": self.medapart_id,
+        }
+        return self._repr(**fields)

@@ -1,19 +1,52 @@
-from sqlmodel import Field, SQLModel
+from __future__ import annotations
+
+from typing import List
+
+from sqlalchemy import Boolean, ForeignKey, Integer, String, Text
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from app.models.base_model import BaseModel
+from app.models.designer import Designer
+from app.models.m2core.medarot import M2CoreMedarot
+from app.models.medapart import Medapart
 
 
-class Medarot(SQLModel, table=True):
+class Medarot(BaseModel):
     """
     Contains data shared by Medarots across different games and the Anime.
     """
 
-    id: int | None = Field(default=None, primary_key=True)
+    __tablename__ = "medarot"
 
-    name: str = Field(index=True)
-    japanese: str = Field(index=True)
-    english: str | None = Field(index=True, default=None)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
 
-    male: bool = Field(default=True, index=True)
-    motif: str
-    description: str | None = Field(default=None)
+    name: Mapped[str] = mapped_column(
+        String(30), unique=True, nullable=False, index=True
+    )
+    japanese: Mapped[str] = mapped_column(
+        String(30), unique=True, nullable=False, index=True
+    )
+    english: Mapped[str | None] = mapped_column(
+        String(30), unique=True, nullable=True, index=True
+    )
 
-    designer_id: int | None = Field(foreign_key="designer.id", nullable=True)
+    male: Mapped[bool] = mapped_column(Boolean, nullable=False, index=True)
+    motif: Mapped[str] = mapped_column(String(30))
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+    designer_id: Mapped[int | None] = mapped_column(
+        ForeignKey("designer.id"), nullable=True
+    )
+
+    designer: Mapped[Designer] = relationship(back_populates="medarots")
+    medaparts: Mapped[List["Medapart"]] = relationship(back_populates="medarot")
+    m2core_medarot: Mapped[M2CoreMedarot] = relationship(back_populates="medarot")
+
+    def __repl__(self) -> str:
+        fields = {
+            "id": self.id,
+            "name": self.name,
+            "japanese": self.japanese,
+            "english": self.english,
+        }
+        return self._repr(**fields)

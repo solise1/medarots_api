@@ -1,9 +1,24 @@
-from sqlmodel import Field
+from sqlalchemy import ForeignKey, String
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.models.m2core.base_table import Base
+from app.models.base_model import BaseModel
+from app.models.leg_type import LegType
 
 
-class LegType(Base, table=True):
-    id: int | None = Field(default=None, primary_key=True)
-    description: str
-    leg_type_id: int = Field(foreign_key="leg_type.id")
+class M2CoreLegType(BaseModel):
+    __tablename__ = "m2core_leg_type"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    description: Mapped[str] = mapped_column(String(60), nullable=False)
+
+    leg_type_id: Mapped[int] = mapped_column(ForeignKey("leg_type.id"))
+
+    leg_type: Mapped[LegType] = relationship(back_populates="m2core_leg_type")
+
+    def __repl__(self) -> str:
+        fields = {
+            "id": self.id,
+            "description": self.description,
+            "leg_type_id": self.leg_type_id,
+        }
+        return self._repr(**fields)

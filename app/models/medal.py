@@ -1,13 +1,30 @@
-from sqlmodel import Field, SQLModel
+from sqlalchemy import String
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from app.models.base_model import BaseModel
+from app.models.m2core.medal import M2CoreMedal
 
 
-class Medal(SQLModel, table=True):
+class Medal(BaseModel):
     """
     Contains data shared by Medals across different games and the Anime.
     """
 
-    id: int | None = Field(default=None, primary_key=True)
+    __tablename__ = "medal"
 
-    name: str = Field(index=True)
-    japanese: str = Field(index=True)
-    english: str | None = Field(index=True, default=None)
+    id: Mapped[int] = mapped_column(primary_key=True)
+
+    name: Mapped[str] = mapped_column(String(30), index=True)
+    japanese: Mapped[str] = mapped_column(String(30), index=True)
+    english: Mapped[str | None] = mapped_column(String(30), index=True, nullable=True)
+
+    medal: Mapped[M2CoreMedal] = relationship(back_populates="m2core_medal")
+
+    def __repl__(self) -> str:
+        fields = {
+            "id": self.id,
+            "name": self.name,
+            "japanese": self.japanese,
+            "english": self.english,
+        }
+        return self._repr(**fields)

@@ -1,16 +1,35 @@
-from sqlmodel import Field, SQLModel
+from sqlalchemy import Boolean, ForeignKey, String
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from app.models.base_model import BaseModel
+from app.models.medarot import Medarot
 
 
-class Medapart(SQLModel, table=True):
+class Medapart(BaseModel):
     """
     Contains data shared by Medaparts across different games and the Anime.
     """
 
-    id: int | None = Field(default=None, primary_key=True)
+    __tablename__ = "medapart"
 
-    name: str = Field(index=True)
-    japanese: str = Field(index=True)
-    english: str | None = Field(index=True, default=None)
-    male: bool | None = None
+    id: Mapped[int] = mapped_column(primary_key=True)
 
-    medarot_id: int = Field(foreign_key="medarot.id")
+    name: Mapped[str] = mapped_column(String(30), index=True)
+    japanese: Mapped[str] = mapped_column(String(30), index=True)
+    english: Mapped[str] = mapped_column(String(30), index=True)
+    male: Mapped[bool] = mapped_column(Boolean, nullable=False, index=True)
+
+    medarot_id: Mapped[int] = mapped_column(ForeignKey("medarot.id"), nullable=False)
+
+    medarot: Mapped[Medarot] = relationship(back_populates="medaparts")
+
+    # Add m2core medaparts with a polymorphic relationship, prolly using a type column here
+
+    def __repl__(self) -> str:
+        fields = {
+            "id": self.id,
+            "name": self.name,
+            "japanese": self.japanese,
+            "english": self.english,
+        }
+        return self._repr(**fields)

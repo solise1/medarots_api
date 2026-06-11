@@ -1,26 +1,42 @@
-from sqlmodel import Field
+from sqlalchemy import ForeignKey, String
+from sqlalchemy.orm import Mapped, mapped_column
 
-from app.models.m2core.base_table import Base
+from app.models.base_model import BaseModel
 
 
-class MedapartLegs(Base, table=True):
-    id: int | None = Field(default=None, primary_key=True)
+class M2CoreLegs(BaseModel):
+    __tablename__ = "m2core_legs"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
 
     # General Part fields
-    part_number: str | None = Field(default=None)
-    armor: int
+    part_number: Mapped[str] = mapped_column(String(6), nullable=False, unique=True)
+    armor: Mapped[int]
 
     # Leg specific Fields
-    propulsion: int
-    evasion: int
-    defense: int
-    proximity: int
-    remoteness: int
+    propulsion: Mapped[int]
+    evasion: Mapped[int]
+    defense: Mapped[int]
+    proximity: Mapped[int]
+    remoteness: Mapped[int]
 
     # General FK
-    attribute_id: int = Field(foreign_key="attribute.id")
-    medarot_id: int = Field(foreign_key="m2core_medarot.id")
-    medapart_id: int = Field(foreign_key="medapart.id")
+    m2core_attribute_id: Mapped[int] = mapped_column(ForeignKey("m2core_attribute.id"))
+    m2core_medarot_id: Mapped[int] = mapped_column(ForeignKey("m2core_medarot.id"))
+    medapart_id: Mapped[int] = mapped_column(ForeignKey("medapart.id"))
 
     # Leg specific FK
-    leg_type_id: int = Field(foreign_key="m2core_leg_type.id")
+    m2core_leg_type_id: Mapped[int] = mapped_column(ForeignKey("m2core_leg_type.id"))
+
+    # Missing relations here
+
+    def __repl__(self) -> str:
+        fields = {
+            "id": self.id,
+            "part_number": self.part_number,
+            "m2core_attribute_id": self.m2core_attribute_id,
+            "m2core_medarot_id": self.m2core_medarot_id,
+            "m2core_leg_type_id": self.m2core_leg_type_id,
+            "medapart_id": self.medapart_id,
+        }
+        return self._repr(**fields)
