@@ -1,11 +1,10 @@
 from typing import Any, Dict
 
+from sqlalchemy.orm import DeclarativeBase
 from sqlalchemy.orm.exc import DetachedInstanceError
 
-from app.db.session import Base as _Base
 
-
-class BaseModel(_Base):
+class BaseModel(DeclarativeBase):
     """
     BaseModel snippet from https://stackoverflow.com/a/55749579
 

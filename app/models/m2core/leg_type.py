@@ -1,8 +1,13 @@
+from typing import TYPE_CHECKING, List
+
 from sqlalchemy import ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base_model import BaseModel
-from app.models.leg_type import LegType
+
+if TYPE_CHECKING:
+    from app.models.leg_type import LegType
+    from app.models.m2core.medapart_legs import M2CoreLegs
 
 
 class M2CoreLegType(BaseModel):
@@ -14,6 +19,10 @@ class M2CoreLegType(BaseModel):
     leg_type_id: Mapped[int] = mapped_column(ForeignKey("leg_type.id"))
 
     leg_type: Mapped[LegType] = relationship(back_populates="m2core_leg_type")
+
+    m2core_legs: Mapped[List[M2CoreLegs]] = relationship(
+        back_populates="m2core_leg_type"
+    )
 
     def __repl__(self) -> str:
         fields = {

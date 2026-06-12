@@ -1,8 +1,12 @@
+from typing import TYPE_CHECKING
+
 from sqlalchemy import Boolean, ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base_model import BaseModel
-from app.models.medarot import Medarot
+
+if TYPE_CHECKING:
+    from app.models.medarot import Medarot
 
 
 class Medapart(BaseModel):
@@ -25,7 +29,7 @@ class Medapart(BaseModel):
 
     type: Mapped[str]
 
-    __mapper_args__ = {"polymorphic_on": type}
+    __mapper_args__ = {"polymorphic_on": "type"}
 
     def __repl__(self) -> str:
         fields = {

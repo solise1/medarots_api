@@ -1,11 +1,13 @@
 from textwrap import shorten
-from typing import List
+from typing import TYPE_CHECKING, List
 
 from sqlalchemy import String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base_model import BaseModel
-from app.models.medarot import Medarot
+
+if TYPE_CHECKING:
+    from app.models.medarot import Medarot
 
 
 class Designer(BaseModel):
@@ -21,7 +23,7 @@ class Designer(BaseModel):
     japanese: Mapped[str | None] = mapped_column(String(30), nullable=True)
     bio: Mapped[str | None] = mapped_column(Text, nullable=True)
 
-    medarots: Mapped[List["Medarot"]] = relationship(back_populates="designer")
+    medarots: Mapped[List[Medarot]] = relationship(back_populates="designer")
 
     def __repl__(self) -> str:
         bio = (

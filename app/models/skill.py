@@ -1,16 +1,20 @@
+from typing import TYPE_CHECKING
+
 from sqlalchemy import String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base_model import BaseModel
-from app.models.m2core.skill import M2CoreSkill
+
+if TYPE_CHECKING:
+    from app.models.m2core.skill import M2CoreSkill
 
 
-class Skill(BaseModel, table=True):
+class Skill(BaseModel):
     """
     Skills refer to the stat the Medapart uses to do an action.
     """
 
-    __table_name__ = "skill"
+    __tablename__ = "skill"
 
     id: Mapped[int] = mapped_column(primary_key=True)
 

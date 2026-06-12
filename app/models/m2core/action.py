@@ -1,8 +1,14 @@
+from typing import TYPE_CHECKING, List
+
 from sqlalchemy import ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.models.action import Action
 from app.models.base_model import BaseModel
+
+if TYPE_CHECKING:
+    from app.models.action import Action
+    from app.models.m2core.medapart_arm import M2CoreArm
+    from app.models.m2core.medapart_head import M2CoreHead
 
 
 class M2CoreAction(BaseModel):
@@ -25,6 +31,11 @@ class M2CoreAction(BaseModel):
     action_id: Mapped[int] = mapped_column(ForeignKey("action.id"))
 
     action: Mapped[Action] = relationship(back_populates="m2core_action")
+
+    m2core_arms: Mapped[List[M2CoreArm]] = relationship(back_populates="m2core_action")
+    m2core_heads: Mapped[List[M2CoreHead]] = relationship(
+        back_populates="m2core_action"
+    )
 
     def __repl__(self) -> str:
         fields = {

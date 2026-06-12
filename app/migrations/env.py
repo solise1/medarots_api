@@ -5,19 +5,21 @@ from alembic import context
 from sqlalchemy import pool
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
-from sqlmodel import SQLModel
 
 import app.models  # noqa: F401
 import app.models.m2core  # noqa: F401
-from app.db.session import db_url
+from app.config import get_settings
+from app.models.base_model import BaseModel
 
 config = context.config
-config.set_main_option("sqlalchemy.url", db_url)
+config.set_main_option("sqlalchemy.url", get_settings().db_url)
+
 
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-target_metadata = SQLModel.metadata
+
+target_metadata = BaseModel.metadata
 
 
 def run_migrations_offline() -> None:

@@ -1,7 +1,12 @@
+from typing import TYPE_CHECKING
+
 from sqlalchemy import String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base_model import BaseModel
+
+if TYPE_CHECKING:
+    from app.models.m2core.action import M2CoreAction
 
 
 class Action(BaseModel):
@@ -17,7 +22,7 @@ class Action(BaseModel):
     japanese: Mapped[str] = mapped_column(String(30), index=True)
     english: Mapped[str] = mapped_column(String(30), index=True)
 
-    # Missing M2Core relations here
+    m2core_action: Mapped[M2CoreAction] = relationship(back_populates="action")
 
     def __repl__(self) -> str:
         fields = {

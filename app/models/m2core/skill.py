@@ -1,8 +1,15 @@
+from typing import TYPE_CHECKING, List
+
 from sqlalchemy import Boolean, ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base_model import BaseModel
-from app.models.skill import Skill
+from app.models.m2core.medapart_arm import M2CoreArm
+from app.models.m2core.medapart_head import M2CoreHead
+
+if TYPE_CHECKING:
+    from app.models.m2core.medal import M2CoreMedal
+    from app.models.skill import Skill
 
 
 class M2CoreSkill(BaseModel):
@@ -23,6 +30,12 @@ class M2CoreSkill(BaseModel):
     skill_id: Mapped[int] = mapped_column(ForeignKey("skill.id"), nullable=False)
 
     skill: Mapped[Skill] = relationship(back_populates="m2core_skill")
+
+    m2core_medals: Mapped[List[M2CoreMedal]] = relationship(
+        back_populates="m2core_skill"
+    )
+    m2core_arms: Mapped[List[M2CoreArm]] = relationship(back_populates="m2core_skill")
+    m2core_heads: Mapped[List[M2CoreHead]] = relationship(back_populates="m2core_skill")
 
     def __repl__(self) -> str:
         fields = {

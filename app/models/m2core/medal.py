@@ -1,10 +1,14 @@
+from typing import TYPE_CHECKING
+
 from sqlalchemy import ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.models.attribute import Attribute
 from app.models.base_model import BaseModel
-from app.models.m2core.skill import M2CoreSkill
-from app.models.medal import Medal
+
+if TYPE_CHECKING:
+    from app.models.attribute import Attribute
+    from app.models.m2core.skill import M2CoreSkill
+    from app.models.medal import Medal
 
 
 class M2CoreMedal(BaseModel):
@@ -33,7 +37,8 @@ class M2CoreMedal(BaseModel):
     medal_id: Mapped[int] = mapped_column(ForeignKey("medal.id"))
 
     attribute: Mapped[Attribute] = relationship(back_populates="m2core_medal")
-    m2core_skill: Mapped[M2CoreSkill] = relationship(back_populates="m2core_medal")
+    m2core_skill: Mapped[M2CoreSkill] = relationship(back_populates="m2core_medals")
+
     medal: Mapped[Medal] = relationship(back_populates="m2core_medal")
 
     def __repl__(self) -> str:

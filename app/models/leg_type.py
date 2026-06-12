@@ -1,7 +1,12 @@
+from typing import TYPE_CHECKING
+
 from sqlalchemy import String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base_model import BaseModel
+
+if TYPE_CHECKING:
+    from app.models.m2core.leg_type import M2CoreLegType
 
 
 class LegType(BaseModel):
@@ -13,7 +18,7 @@ class LegType(BaseModel):
     japanese: Mapped[str] = mapped_column(String(30), index=True)
     english: Mapped[str | None] = mapped_column(String(30), index=True, nullable=True)
 
-    # Missing relations here
+    m2core_leg_type: Mapped[M2CoreLegType] = relationship(back_populates="leg_type")
 
     def __repl__(self) -> str:
         fields = {

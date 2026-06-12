@@ -1,27 +1,19 @@
-from sqlalchemy import create_engine
-from sqlalchemy.orm import DeclarativeBase, sessionmaker
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-SQLALCHEMY_DATABASE_URL = "sqlite:///app/db/database.db"
+from app.config import get_settings
 
-engine = create_engine(
-    SQLALCHEMY_DATABASE_URL,
-    connect_args={"check_same_thread": False},
+engine = create_async_engine(
+    get_settings().db_url, connect_args={"check_same_thread": False}, echo=True
+)
+
+AsyncSessionLocal = async_sessionmaker(
+    engine,
+    class_=AsyncSession,
+    expire_on_commit=False,
 )
 
 
-class Base(DeclarativeBase):
-    pass
-
-
-# from sqlalchemy.ext.asyncio import create_async_engine
-# from sqlmodel import SQLModel
-# from sqlmodel.ext.asyncio.session import AsyncSession
-
-# db_url = "sqlite+aiosqlite:///app/db/database.db"
-
-# engine = create_async_engine(db_url, connect_args={"check_same_thread": False}, echo=True)
-
-# # Ensures a single session per request
-# async def get_session():
-#     async with AsyncSession(engine) as session:
-#         yield session
+# Ensures a single session per request
+async def get_session():
+    async with AsyncSessionLocal() as session:
+        yield session

@@ -1,12 +1,14 @@
-from typing import List
+from typing import TYPE_CHECKING, List
 
 from sqlalchemy import Boolean, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base_model import BaseModel
-from app.models.designer import Designer
-from app.models.m2core.medarot import M2CoreMedarot
-from app.models.medapart import Medapart
+
+if TYPE_CHECKING:
+    from app.models.designer import Designer
+    from app.models.m2core.medarot import M2CoreMedarot
+    from app.models.medapart import Medapart
 
 
 class Medarot(BaseModel):
