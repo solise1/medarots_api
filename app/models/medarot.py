@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 from typing import List
 
 from sqlalchemy import Boolean, ForeignKey, Integer, String, Text
@@ -39,7 +37,7 @@ class Medarot(BaseModel):
     )
 
     designer: Mapped[Designer] = relationship(back_populates="medarots")
-    medaparts: Mapped[List["Medapart"]] = relationship(back_populates="medarot")
+    medaparts: Mapped[List[Medapart]] = relationship(back_populates="medarot")
     m2core_medarot: Mapped[M2CoreMedarot] = relationship(back_populates="medarot")
 
     def __repl__(self) -> str:

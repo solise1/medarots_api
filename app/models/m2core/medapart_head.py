@@ -1,7 +1,12 @@
 from sqlalchemy import ForeignKey, String
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from app.models.attribute import Attribute
 from app.models.base_model import BaseModel
+from app.models.m2core.action import M2CoreAction
+from app.models.m2core.medarot import M2CoreMedarot
+from app.models.m2core.skill import M2CoreSkill
+from app.models.medapart import Medapart
 
 
 class M2CoreHead(BaseModel):
@@ -22,21 +27,28 @@ class M2CoreHead(BaseModel):
     uses: Mapped[int]
 
     # General FK
-    m2core_attribute_id: Mapped[int] = mapped_column(ForeignKey("m2core_attribute.id"))
     m2core_medarot_id: Mapped[int] = mapped_column(ForeignKey("m2core_medarot.id"))
+    attribute_id: Mapped[int] = mapped_column(ForeignKey("attribute.id"))
     medapart_id: Mapped[int] = mapped_column(ForeignKey("medapart.id"))
 
     # Weapon specific FK
     m2core_skill_id: Mapped[int] = mapped_column(ForeignKey("m2core_skill.id"))
     m2core_action_id: Mapped[int] = mapped_column(ForeignKey("m2core_action.id"))
 
-    # Missing relations here
+    # Relations
+    m2core_skill: Mapped[M2CoreSkill] = relationship(back_populates="m2core_arm")
+    m2core_action: Mapped[M2CoreAction] = relationship(back_populates="m2core_arm")
+    attribute: Mapped[Attribute] = relationship(back_populates="m2core_arm")
+    m2core_medarot: Mapped[M2CoreMedarot] = relationship(back_populates="m2core_arm")
+    medapart: Mapped[Medapart] = relationship(back_populates="m2core_arm")
+
+    __mapper_args__ = {"polymorphic_identity": "head"}
 
     def __repl__(self) -> str:
         fields = {
             "id": self.id,
             "part_number": self.part_number,
-            "m2core_attribute_id": self.m2core_attribute_id,
+            "attribute_id": self.attribute_id,
             "m2core_medarot_id": self.m2core_medarot_id,
             "m2core_skill_id": self.m2core_skill_id,
             "m2core_action_id": self.m2core_action_id,

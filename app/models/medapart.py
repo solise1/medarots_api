@@ -23,7 +23,9 @@ class Medapart(BaseModel):
 
     medarot: Mapped[Medarot] = relationship(back_populates="medaparts")
 
-    # Add m2core medaparts with a polymorphic relationship, prolly using a type column here
+    type: Mapped[str]
+
+    __mapper_args__ = {"polymorphic_on": type}
 
     def __repl__(self) -> str:
         fields = {
