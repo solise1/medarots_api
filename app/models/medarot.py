@@ -18,7 +18,7 @@ class Medarot(BaseModel):
 
     __tablename__ = "medarot"
 
-    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    id: Mapped[int] = mapped_column(primary_key=True)
 
     name: Mapped[str] = mapped_column(
         String(30), unique=True, nullable=False, index=True

@@ -1,8 +1,10 @@
-from sqlmodel import Field
+from sqlalchemy.orm import Mapped, mapped_column
 
-from .base_table import Base
+from app.models.base_model import BaseModel
 
 
-class Medarot(Base):
-    id: int | None = Field(default=None, primary_key=True)
-    model_number: str = Field(index=True)
+class Medarot(BaseModel):
+    __tablename__ = "anime_medarot"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    model_number: Mapped[str] = mapped_column(index=True)

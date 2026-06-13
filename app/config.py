@@ -6,7 +6,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 def default_db_url():
     path = Path(__file__).resolve().parent / "db" / "database.db"
-    return f"sqlite+aiosqlite:///{path}"
+    return f"sqlite+aiosqlite:////{path}"
 
 
 class Settings(BaseSettings):
