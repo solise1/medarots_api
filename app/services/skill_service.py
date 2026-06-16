@@ -16,9 +16,7 @@ async def get_skill(session: AsyncSession, id: int) -> Skill | None:
     return await session.get(Skill, id)
 
 
-async def create_skill(
-    session: AsyncSession, skill_create: SkillCreate
-) -> Skill | None:
+async def create_skill(session: AsyncSession, skill_create: SkillCreate) -> Skill:
     skill = Skill(**skill_create.model_dump())
 
     session.add(skill)

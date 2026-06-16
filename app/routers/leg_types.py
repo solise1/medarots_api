@@ -1,0 +1,63 @@
+from typing import Annotated, Sequence
+
+from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.auth import validate_write_key
+from app.db.session import get_session
+from app.models.leg_type import LegType
+from app.schemas.leg_type import LegTypeCreate, LegTypeRead, LegTypeUpdate
+from app.services import leg_type_service
+
+router = APIRouter(prefix="/api/v1", tags=["leg_types"])
+SessionDep = Annotated[AsyncSession, Depends(get_session)]
+ValidateWriteKey = Annotated[bool, Depends(validate_write_key)]
+
+
+@router.get("/leg_types/", response_model=list[LegTypeRead])
+async def read_leg_types(
+    session: SessionDep,
+    offset: int = 0,
+    limit: Annotated[int, Query(le=120)] = 10,
+) -> Sequence[LegType]:
+    return await leg_type_service.get_leg_types(session, offset, limit)
+
+
+@router.get("/leg_types/{id}", response_model=LegTypeRead)
+async def read_leg_type(id: int, session: SessionDep) -> LegType:
+    leg_type = await leg_type_service.get_leg_type(session, id)
+
+    if leg_type is None:
+        raise HTTPException(status_code=404, detail="LegType not found")
+
+    return leg_type
+
+
+@router.post("/leg_types/", response_model=LegTypeRead)
+async def create_leg_type(
+    leg_type_create: LegTypeCreate, session: SessionDep, _: ValidateWriteKey
+) -> LegType:
+    return await leg_type_service.create_leg_type(session, leg_type_create)
+
+
+@router.patch("/leg_types/{id}", response_model=LegTypeRead)
+async def update_leg_type(
+    id: int,
+    leg_type_update: LegTypeUpdate,
+    session: SessionDep,
+    _: ValidateWriteKey,
+) -> LegType:
+    leg_type = await leg_type_service.update_leg_type(session, id, leg_type_update)
+
+    if leg_type is None:
+        raise HTTPException(status_code=404, detail="LegType not found")
+
+    return leg_type
+
+
+@router.delete("/leg_types/{id}", status_code=204)
+async def delete_leg_type(id: int, session: SessionDep, _: ValidateWriteKey) -> None:
+    success = await leg_type_service.delete_leg_type(session, id)
+
+    if not success:
+        raise HTTPException(status_code=404, detail="LegType not found")

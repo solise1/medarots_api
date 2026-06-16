@@ -47,7 +47,7 @@ async def update_action(
     return action
 
 
-async def delete_session(session: AsyncSession, id: int) -> bool:
+async def delete_action(session: AsyncSession, id: int) -> bool:
     action = await session.get(Action, id)
 
     if action is None:
