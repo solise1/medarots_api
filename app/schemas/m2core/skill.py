@@ -16,8 +16,9 @@ class M2CoreSkillRead(_M2CoreSkillBase):
     skill_id: int
 
 
-class M2CoreSkillDetail(_M2CoreSkillBase, SkillBase):
-    id: int
+class M2CoreSkillDetail(BaseModel):
+    m2core_skill_data: M2CoreSkillRead
+    general_skill_data: SkillBase
 
 
 class _M2CoreSkillCreateFromSkillId(_M2CoreSkillBase):

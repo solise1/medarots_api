@@ -29,6 +29,6 @@ class _M2CoreLegTypeCreateFromName(_M2CoreLegTypeBase):
 M2CoreLegTypeCreate = _M2CoreLegTypeCreateFromLegTypeId | _M2CoreLegTypeCreateFromName
 
 
-class LegTypeUpdate(_M2CoreLegTypeBase):
+class M2CoreLegTypeUpdate(_M2CoreLegTypeBase):
     description: str | None = None
     leg_type_id: int | None = None
