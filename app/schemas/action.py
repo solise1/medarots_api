@@ -10,15 +10,15 @@ class ActionBase(BaseModel):
     )
 
 
-class M2CoreActionRead(ActionBase):
+class ActionRead(ActionBase):
     id: int
 
 
-class M2CoreActionCreate(ActionBase):
+class ActionCreate(ActionBase):
     pass
 
 
-class M2CoreActionUpdate(ActionBase):
+class ActionUpdate(ActionBase):
     name: str | None = None
     japanese: str | None = None
     english: str | None = None

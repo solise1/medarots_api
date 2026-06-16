@@ -1,21 +1,59 @@
-from pydantic import BaseModel, Field
+from typing import Sequence
+
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.models.skill import Skill
+from app.schemas.skill import SkillCreate, SkillUpdate
 
 
-class SkillBase(BaseModel):
-    name: str = Field(title="Name", examples=["Strike"])
-    english: str = Field(title="Official English translation", examples=["Strike"])
-    japanese: str = Field(examples=["なぐる"])
+async def get_skills(session: AsyncSession, offset: int, limit: int) -> Sequence[Skill]:
+    statement = select(Skill).offset(offset).limit(limit)
+    return (await session.scalars(statement)).all()
 
 
-class SkillRead(SkillBase):
-    id: int
+async def get_skill(session: AsyncSession, id: int) -> Skill | None:
+    return await session.get(Skill, id)
 
 
-class SkillCreate(SkillBase):
-    pass
+async def create_skill(
+    session: AsyncSession, skill_create: SkillCreate
+) -> Skill | None:
+    skill = Skill(**skill_create.model_dump())
+
+    session.add(skill)
+    await session.commit()
+    await session.refresh(skill)
+
+    return skill
 
 
-class SkillUpdate(SkillBase):
-    name: str | None = None
-    japanese: str | None = None
-    english: str | None = None
+async def update_skill(
+    session: AsyncSession, id: int, skill_update: SkillUpdate
+) -> Skill | None:
+    skill = await session.get(Skill, id)
+
+    if skill is None:
+        return
+
+    update_data = skill_update.model_dump(exclude_unset=True)
+    for field, value in update_data.items():
+        setattr(skill, field, value)
+
+    session.add(skill)
+    await session.commit()
+    await session.refresh(skill)
+
+    return skill
+
+
+async def delete_skill(session: AsyncSession, id: int) -> bool:
+    skill = await session.get(Skill, id)
+
+    if skill is None:
+        return False
+
+    await session.delete(skill)
+    await session.commit()
+
+    return True

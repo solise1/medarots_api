@@ -1,24 +1,61 @@
-from pydantic import BaseModel, Field
+from typing import Sequence
+
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.models.attribute import Attribute
+from app.schemas.attribute import AttributeCreate, AttributeUpdate
 
 
-class AttributeBase(BaseModel):
-    name: str = Field(examples=["Fight"])
-    japanese: str = Field(examples=["かくとう"])
-    english: str = Field(
-        title="Official English translation",
-        examples=["Grapple"],
-    )
+async def get_attributes(
+    session: AsyncSession, offset: int, limit: int
+) -> Sequence[Attribute]:
+    statement = select(Attribute).offset(offset).limit(limit)
+    return (await session.scalars(statement)).all()
 
 
-class M2CoreAttributeRead(AttributeBase):
-    id: int
+async def get_attribute(session: AsyncSession, id: int) -> Attribute | None:
+    return await session.get(Attribute, id)
 
 
-class M2CoreAttributeCreate(AttributeBase):
-    pass
+async def create_attribute(
+    session: AsyncSession, attribute_create: AttributeCreate
+) -> Attribute:
+    attribute = Attribute(**attribute_create.model_dump())
+
+    session.add(attribute)
+    await session.commit()
+    await session.refresh(attribute)
+
+    return attribute
 
 
-class M2CoreAttributeUpdate(AttributeBase):
-    name: str | None = None
-    japanese: str | None = None
-    english: str | None = None
+async def update_attribute(
+    session: AsyncSession, id: int, attribute_update: AttributeUpdate
+) -> Attribute | None:
+    attribute = await session.get(Attribute, id)
+
+    if attribute is None:
+        return
+
+    update_data = attribute_update.model_dump(exclude_unset=True)
+    for field, value in update_data.items():
+        setattr(attribute, field, value)
+
+    session.add(attribute)
+    await session.commit()
+    await session.refresh(attribute)
+
+    return attribute
+
+
+async def delete_attribute(session: AsyncSession, id: int) -> bool:
+    attribute = await session.get(Attribute, id)
+
+    if attribute is None:
+        return False
+
+    await session.delete(attribute)
+    await session.commit()
+
+    return True

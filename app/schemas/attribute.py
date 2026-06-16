@@ -10,15 +10,15 @@ class AttributeBase(BaseModel):
     )
 
 
-class M2CoreAttributeRead(AttributeBase):
+class AttributeRead(AttributeBase):
     id: int
 
 
-class M2CoreAttributeCreate(AttributeBase):
+class AttributeCreate(AttributeBase):
     pass
 
 
-class M2CoreAttributeUpdate(AttributeBase):
+class AttributeUpdate(AttributeBase):
     name: str | None = None
     japanese: str | None = None
     english: str | None = None

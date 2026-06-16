@@ -1,29 +1,61 @@
-from pydantic import BaseModel, Field
+from typing import Sequence
+
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.models.medapart import Medapart
+from app.schemas.medapart import MedapartCreate, MedapartUpdate
 
 
-class MedapartBase(BaseModel):
-    name: str = Field(examples=["Elect-Missile"])
-    japanese: str = Field(examples=["エレクトミサイル"])
-    english: str | None = Field(
-        title="Official English translation",
-        description="This field is optional because most games haven't been officially translated.",
-        examples=["Electo Missile"],
-    )
-    male: bool
-    medarot_id: int
+async def get_medaparts(
+    session: AsyncSession, offset: int, limit: int
+) -> Sequence[Medapart]:
+    statement = select(Medapart).offset(offset).limit(limit)
+    return (await session.scalars(statement)).all()
 
 
-class MedapartRead(MedapartBase):
-    id: int
+async def get_medapart(session: AsyncSession, id: int) -> Medapart | None:
+    return await session.get(Medapart, id)
 
 
-class MedapartCreate(MedapartBase):
-    pass
+async def create_medapart(
+    session: AsyncSession, medapart_create: MedapartCreate
+) -> Medapart:
+    medapart = Medapart(**medapart_create.model_dump())
+
+    session.add(medapart)
+    await session.commit()
+    await session.refresh(medapart)
+
+    return medapart
 
 
-class MedapartUpdate(MedapartBase):
-    name: str | None = None
-    japanese: str | None = None
-    english: str | None = None
-    male: bool | None = None
-    medarot_id: int | None = None
+async def update_medapart(
+    session: AsyncSession, id: int, medapart_update: MedapartUpdate
+) -> Medapart | None:
+    medapart = await session.get(Medapart, id)
+
+    if medapart is None:
+        return
+
+    update_data = medapart_update.model_dump(exclude_unset=True)
+    for field, value in update_data.items():
+        setattr(medapart, field, value)
+
+    session.add(medapart)
+    await session.commit()
+    await session.refresh(medapart)
+
+    return medapart
+
+
+async def delete_medapart(session: AsyncSession, id: int) -> bool:
+    medapart = await session.get(Medapart, id)
+
+    if medapart is None:
+        return False
+
+    await session.delete(medapart)
+    await session.commit()
+
+    return True

@@ -1,24 +1,59 @@
-from pydantic import BaseModel, Field
+from typing import Sequence
+
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.models.action import Action
+from app.schemas.action import ActionCreate, ActionUpdate
 
 
-class ActionBase(BaseModel):
-    name: str = Field(examples=["Sword"])
-    japanese: str = Field(examples=["ソード"])
-    english: str = Field(
-        title="Official English translation",
-        examples=["Sword"],
-    )
+async def get_actions(
+    session: AsyncSession, offset: int, limit: int
+) -> Sequence[Action]:
+    statement = select(Action).offset(offset).limit(limit)
+    return (await session.scalars(statement)).all()
 
 
-class M2CoreActionRead(ActionBase):
-    id: int
+async def get_action(session: AsyncSession, id: int) -> Action | None:
+    return await session.get(Action, id)
 
 
-class M2CoreActionCreate(ActionBase):
-    pass
+async def create_action(session: AsyncSession, action_create: ActionCreate) -> Action:
+    action = Action(**action_create.model_dump())
+
+    session.add(action)
+    await session.commit()
+    await session.refresh(action)
+
+    return action
 
 
-class M2CoreActionUpdate(ActionBase):
-    name: str | None = None
-    japanese: str | None = None
-    english: str | None = None
+async def update_action(
+    session: AsyncSession, id: int, action_update: ActionUpdate
+) -> Action | None:
+    action = await session.get(Action, id)
+
+    if action is None:
+        return
+
+    update_data = action_update.model_dump()
+    for field, value in update_data:
+        setattr(action, field, value)
+
+    session.add(action)
+    await session.commit()
+    await session.refresh(action)
+
+    return action
+
+
+async def delete_session(session: AsyncSession, id: int) -> bool:
+    action = await session.get(Action, id)
+
+    if action is None:
+        return False
+
+    await session.delete(action)
+    await session.commit()
+
+    return True

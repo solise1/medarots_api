@@ -14,12 +14,12 @@ async def get_medarots(
     return (await session.scalars(statement)).all()
 
 
-async def get_medarot(id: int, session: AsyncSession) -> Medarot | None:
+async def get_medarot(session: AsyncSession, id: int) -> Medarot | None:
     return await session.get(Medarot, id)
 
 
 async def create_medarot(
-    medarot_create: MedarotCreate, session: AsyncSession
+    session: AsyncSession, medarot_create: MedarotCreate
 ) -> Medarot:
     medarot = Medarot(**medarot_create.model_dump())
 
@@ -31,7 +31,7 @@ async def create_medarot(
 
 
 async def update_medarot(
-    id: int, medarot_update: MedarotUpdate, session: AsyncSession
+    session: AsyncSession, id: int, medarot_update: MedarotUpdate
 ) -> Medarot | None:
     medarot = await session.get(Medarot, id)
 
@@ -49,12 +49,13 @@ async def update_medarot(
     return medarot
 
 
-async def delete_medarot(id: int, session: AsyncSession) -> bool:
+async def delete_medarot(session: AsyncSession, id: int) -> bool:
     medarot = await session.get(Medarot, id)
 
-    if medarot:
-        await session.delete(medarot)
-        await session.commit()
-        return True
+    if medarot is None:
+        return False
 
-    return False
+    await session.delete(medarot)
+    await session.commit()
+
+    return True
