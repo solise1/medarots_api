@@ -1,108 +1,52 @@
-from sqlmodel import Field, SQLModel
+from typing import TYPE_CHECKING, List
+
+from sqlalchemy import Boolean, ForeignKey, Integer, String, Text
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from app.models.base_model import BaseModel
+
+if TYPE_CHECKING:
+    from app.models.designer import Designer
+    from app.models.m2core.medarot import M2CoreMedarot
+    from app.models.medapart import Medapart
 
 
-class MedarotBase(SQLModel):
-    model_number: str
+class Medarot(BaseModel):
+    """
+    Contains data shared by Medarots across different games and the Anime.
+    """
 
-    name: str
-    english: str
-    japanese: str
-    gender: str
-    motif: str
+    __tablename__ = "medarot"
 
+    id: Mapped[int] = mapped_column(primary_key=True)
 
-class Medarot(MedarotBase, table=True):
-    model_number: str = Field(index=True, primary_key=True)
-
-    name: str = Field(index=True)
-    english: str = Field(index=True)
-    japanese: str = Field(index=True)
-    gender: str = Field(default="M", index=True)
-    motif: str
-    description: str = Field(default="")
-    anime_model_number: str | None = Field(default=None)
-    game_appearances: str | None = Field(default=None)
-    other_appearances: str | None = Field(default=None)
-
-    medarot2core_number: int | None = Field(
-        default=None, sa_column_kwargs={"unique": True}
+    name: Mapped[str] = mapped_column(
+        String(30), unique=True, nullable=False, index=True
+    )
+    japanese: Mapped[str] = mapped_column(
+        String(30), unique=True, nullable=False, index=True
+    )
+    english: Mapped[str | None] = mapped_column(
+        String(30), unique=True, nullable=True, index=True
     )
 
-    designer_id: int | None = Field(foreign_key="designer.id", nullable=True)
+    male: Mapped[bool] = mapped_column(Boolean, nullable=False, index=True)
+    motif: Mapped[str] = mapped_column(String(30))
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
 
+    designer_id: Mapped[int | None] = mapped_column(
+        ForeignKey("designer.id"), nullable=True
+    )
 
-class MedarotList(MedarotBase):
-    model_config = {  # ty:ignore[invalid-assignment]
-        "json_schema_extra": {
-            "examples": [
-                {
-                    "name": "Gaufbullet",
-                    "english": "Noctobat",
-                    "japanese": "ゴーフバレット",
-                    "gender": "M",
-                    "motif": "Bat",
-                    "model_number": "BAT-1",
-                }
-            ]
+    designer: Mapped[Designer] = relationship(back_populates="medarots")
+    medaparts: Mapped[List[Medapart]] = relationship(back_populates="medarot")
+    m2core_medarot: Mapped[M2CoreMedarot] = relationship(back_populates="medarot")
+
+    def __repl__(self) -> str:
+        fields = {
+            "id": self.id,
+            "name": self.name,
+            "japanese": self.japanese,
+            "english": self.english,
         }
-    }
-
-
-class MedarotCreate(MedarotBase):
-    description: str | None = None
-    anime_model_number: str | None = None
-    game_appearances: str | None = None
-    other_appearances: str | None = None
-
-    designer_id: int | None
-
-    model_config = {  # ty:ignore[invalid-assignment]
-        "json_schema_extra": {
-            "examples": [
-                {
-                    "english": "Noctobat",
-                    "description": "Unlike its predeccesor, CoffinBat, Gaufbullet attacks using anti-air missiles. Its arm parts are missile carriers and it has manipulator hands on its legs parts. Aside from that, Gaufbullet is a rather weak Medarot, but if wisely used it can be a threatening anti-air attacker.",
-                    "name": "Gaufbullet",
-                    "japanese": "ゴーフバレット",
-                    "gender": "M",
-                    "model_number": "BAT-1",
-                    "motif": "Bat",
-                    "designer_id": 1,
-                    "game_appearances": "Medarot 2, Medarot R, Medarot 4, Metabee Shot, Medarot 2 Core, Medarot DS, Medarot 7,  Medarot Dual, Medarot 8, Medarot 9, Medarot Girls Mission, Medarot S",
-                    "other_appearances": "Medarot (anime), Medarot Damashii,  Medarot 2 (manga), Medarot OCG,  Medarot DS promo cards",
-                    "anime_model_number": "BAT-2120",
-                }
-            ]
-        }
-    }
-
-
-class MedarotUpdate(MedarotCreate):
-    name: str | None = None
-    english: str | None = None
-    japanese: str | None = None
-    gender: str | None = None
-    motif: str | None = None
-    model_number: str | None = None
-    designer_id: int | None = None
-
-    model_config = {  # ty:ignore[invalid-assignment]
-        "json_schema_extra": {
-            "examples": [
-                {
-                    "english": "Noctobat",
-                    "description": "Unlike its predeccesor, CoffinBat, Gaufbullet attacks using anti-air missiles. Its arm parts are missile carriers and it has manipulator hands on its legs parts. Aside from that, Gaufbullet is a rather weak Medarot, but if wisely used it can be a threatening anti-air attacker.",
-                    "name": "Gaufbullet",
-                    "japanese": "ゴーフバレット",
-                    "gender": "M",
-                    "model_number": "BAT-1",
-                    "motif": "Bat",
-                    "designer_id": 1,
-                    "game_appearances": "Medarot 2, Medarot R, Medarot 4, Metabee Shot, Medarot 2 Core, Medarot DS, Medarot 7,  Medarot Dual, Medarot 8, Medarot 9, Medarot Girls Mission, Medarot S",
-                    "other_appearances": "Medarot (anime), Medarot Damashii,  Medarot 2 (manga), Medarot OCG,  Medarot DS promo cards",
-                    "anime_model_number": "BAT-2120",
-                },
-                {"english": "Noctobat", "japanese": "ゴーフバレット"},
-            ]
-        }
-    }
+        return self._repr(**fields)

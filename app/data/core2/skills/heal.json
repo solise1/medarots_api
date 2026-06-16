@@ -1,0 +1,5 @@
+{
+  "description": "Heals allies and removes enemy traps.",
+  "proximity": true,
+  "attack": false
+}

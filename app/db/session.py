@@ -1,12 +1,19 @@
-from sqlalchemy.ext.asyncio import create_async_engine
-from sqlmodel import SQLModel
-from sqlmodel.ext.asyncio.session import AsyncSession
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-db_url = "sqlite+aiosqlite:///app/db/database.db"
+from app.config import get_settings
 
-engine = create_async_engine(db_url, connect_args={"check_same_thread": False}, echo=True)
+engine = create_async_engine(
+    get_settings().db_url, connect_args={"check_same_thread": False}, echo=True
+)
+
+AsyncSessionLocal = async_sessionmaker(
+    engine,
+    class_=AsyncSession,
+    expire_on_commit=False,
+)
+
 
 # Ensures a single session per request
 async def get_session():
-    async with AsyncSession(engine) as session:
+    async with AsyncSessionLocal() as session:
         yield session

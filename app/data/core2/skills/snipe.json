@@ -1,0 +1,5 @@
+{
+  "description": "User can defend but can't dodge during cooldown.",
+  "proximity": false,
+  "attack": true
+}
