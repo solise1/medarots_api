@@ -16,8 +16,8 @@ class M2CoreMedalRead(_M2CoreMedalBase):
 
 
 class M2CoreMedalDetail(BaseModel):
-    m2core_action_data: M2CoreMedalDetail
-    general_action_data: MedalBase
+    m2core_medal_data: M2CoreMedalRead
+    general_medal_data: MedalBase
 
 
 class M2CoreMedalCreate(_M2CoreMedalBase):

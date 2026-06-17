@@ -1,0 +1,103 @@
+from typing import Annotated, Sequence
+
+from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.auth import validate_write_key
+from app.db.session import get_session
+from app.models.m2core.medapart_legs import M2CoreLegs
+from app.schemas.m2core.medapart_legs import (
+    M2CoreLegsCreate,
+    M2CoreLegsDetail,
+    M2CoreLegsRead,
+    M2CoreLegsUpdate,
+)
+from app.schemas.medapart import MedapartBase
+from app.services.m2core import medapart_legs_service
+from app.services.m2core.internal_dependencies import DependencyNotFoundError
+
+router = APIRouter(prefix="/api/v1/m2core", tags=["m2core_medapart_legs"])
+SessionDep = Annotated[AsyncSession, Depends(get_session)]
+ValidateWriteKey = Annotated[bool, Depends(validate_write_key)]
+
+
+# Helpers
+async def read_legs_detail(id: int, session: SessionDep) -> M2CoreLegsDetail | None:
+    legs = await medapart_legs_service.get_legs_with_detail(session, id)
+
+    if legs is None:
+        return
+
+    m2core = M2CoreLegsRead.model_validate(legs)
+    general = MedapartBase.model_validate(legs.medapart)
+
+    return M2CoreLegsDetail(m2core_legs_data=m2core, general_medapart_data=general)
+
+
+async def read_legs_lean(id: int, session: SessionDep) -> M2CoreLegsRead | None:
+    legs = await medapart_legs_service.get_legs(session, id)
+
+    if legs is None:
+        return
+
+    return M2CoreLegsRead.model_validate(legs)
+
+
+# Endpoints
+@router.get("/medaparts/legs/", response_model=list[M2CoreLegsRead])
+async def read_many_legs(
+    session: SessionDep,
+    offset: int = 0,
+    limit: Annotated[int, Query(le=120)] = 10,
+) -> Sequence[M2CoreLegs]:
+    return await medapart_legs_service.get_many_legs(session, offset, limit)
+
+
+@router.get("/medaparts/legs/{id}")
+async def read_legs(
+    id: int, session: SessionDep, detail: bool = False
+) -> M2CoreLegsRead | M2CoreLegsDetail:
+    if detail:
+        legs = await read_legs_detail(id, session)
+    else:
+        legs = await read_legs_lean(id, session)
+
+    if legs is None:
+        raise HTTPException(status_code=404, detail="M2CoreLegs not found")
+
+    return legs
+
+
+@router.post("/medaparts/legs/", response_model=M2CoreLegsRead)
+async def create_legs(
+    legs_create: M2CoreLegsCreate, session: SessionDep, _: ValidateWriteKey
+) -> M2CoreLegs:
+    try:
+        return await medapart_legs_service.create_legs(session, legs_create)
+    except DependencyNotFoundError:
+        raise HTTPException(
+            status_code=404, detail="Medarot not found with the id or name provided"
+        )
+
+
+@router.patch("/medapart/legs/{id}", response_model=M2CoreLegsRead)
+async def update_legs(
+    id: int,
+    legs_update: M2CoreLegsUpdate,
+    session: SessionDep,
+    _: ValidateWriteKey,
+) -> M2CoreLegs:
+    legs = await medapart_legs_service.update_legs(session, id, legs_update)
+
+    if legs is None:
+        raise HTTPException(status_code=404, detail="M2CoreLegs not found")
+
+    return legs
+
+
+@router.delete("/medaparts/legs/{id}", status_code=204)
+async def delete_legs(id: int, session: SessionDep, _: ValidateWriteKey) -> None:
+    success = await medapart_legs_service.delete_legs(session, id)
+
+    if not success:
+        raise HTTPException(status_code=404, detail="M2CoreLegs not found")

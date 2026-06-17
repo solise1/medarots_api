@@ -12,7 +12,7 @@ from app.services.m2core.internal_dependencies import (
 )
 
 
-async def get_legss(
+async def get_many_legs(
     session: AsyncSession, offset: int, limit: int
 ) -> Sequence[M2CoreLegs]:
     statement = select(M2CoreLegs).offset(offset).limit(limit)

@@ -1,0 +1,103 @@
+from typing import Annotated, Sequence
+
+from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.auth import validate_write_key
+from app.db.session import get_session
+from app.models.m2core.medapart_arm import M2CoreArm
+from app.schemas.m2core.medapart_arm import (
+    M2CoreArmCreate,
+    M2CoreArmDetail,
+    M2CoreArmRead,
+    M2CoreArmUpdate,
+)
+from app.schemas.medapart import MedapartBase
+from app.services.m2core import medapart_arm_service
+from app.services.m2core.internal_dependencies import DependencyNotFoundError
+
+router = APIRouter(prefix="/api/v1/m2core", tags=["m2core_medapart_arms"])
+SessionDep = Annotated[AsyncSession, Depends(get_session)]
+ValidateWriteKey = Annotated[bool, Depends(validate_write_key)]
+
+
+# Helpers
+async def read_arm_detail(id: int, session: SessionDep) -> M2CoreArmDetail | None:
+    arm = await medapart_arm_service.get_arm_with_detail(session, id)
+
+    if arm is None:
+        return
+
+    m2core = M2CoreArmRead.model_validate(arm)
+    general = MedapartBase.model_validate(arm.medapart)
+
+    return M2CoreArmDetail(m2core_arm_data=m2core, general_medapart_data=general)
+
+
+async def read_arm_lean(id: int, session: SessionDep) -> M2CoreArmRead | None:
+    arm = await medapart_arm_service.get_arm(session, id)
+
+    if arm is None:
+        return
+
+    return M2CoreArmRead.model_validate(arm)
+
+
+# Endpoints
+@router.get("/medaparts/arms/", response_model=list[M2CoreArmRead])
+async def read_arms(
+    session: SessionDep,
+    offset: int = 0,
+    limit: Annotated[int, Query(le=120)] = 10,
+) -> Sequence[M2CoreArm]:
+    return await medapart_arm_service.get_arms(session, offset, limit)
+
+
+@router.get("/medaparts/arms/{id}")
+async def read_arm(
+    id: int, session: SessionDep, detail: bool = False
+) -> M2CoreArmRead | M2CoreArmDetail:
+    if detail:
+        arm = await read_arm_detail(id, session)
+    else:
+        arm = await read_arm_lean(id, session)
+
+    if arm is None:
+        raise HTTPException(status_code=404, detail="M2CoreArm not found")
+
+    return arm
+
+
+@router.post("/medaparts/arms/", response_model=M2CoreArmRead)
+async def create_arm(
+    arm_create: M2CoreArmCreate, session: SessionDep, _: ValidateWriteKey
+) -> M2CoreArm:
+    try:
+        return await medapart_arm_service.create_arm(session, arm_create)
+    except DependencyNotFoundError:
+        raise HTTPException(
+            status_code=404, detail="Medarot not found with the id or name provided"
+        )
+
+
+@router.patch("/medapart/arms/{id}", response_model=M2CoreArmRead)
+async def update_arm(
+    id: int,
+    arm_update: M2CoreArmUpdate,
+    session: SessionDep,
+    _: ValidateWriteKey,
+) -> M2CoreArm:
+    arm = await medapart_arm_service.update_arm(session, id, arm_update)
+
+    if arm is None:
+        raise HTTPException(status_code=404, detail="M2CoreArm not found")
+
+    return arm
+
+
+@router.delete("/medaparts/arms/{id}", status_code=204)
+async def delete_arm(id: int, session: SessionDep, _: ValidateWriteKey) -> None:
+    success = await medapart_arm_service.delete_arm(session, id)
+
+    if not success:
+        raise HTTPException(status_code=404, detail="M2CoreArm not found")

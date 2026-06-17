@@ -1,0 +1,105 @@
+from typing import Annotated, Sequence
+
+from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.auth import validate_write_key
+from app.db.session import get_session
+from app.models.m2core.medarot import M2CoreMedarot
+from app.schemas.m2core.medarot import (
+    M2CoreMedarotCreate,
+    M2CoreMedarotDetail,
+    M2CoreMedarotRead,
+    M2CoreMedarotUpdate,
+)
+from app.schemas.medarot import MedarotBase
+from app.services.m2core import medarot_service
+from app.services.m2core.internal_dependencies import DependencyNotFoundError
+
+router = APIRouter(prefix="/api/v1/m2core", tags=["m2core_medarots"])
+SessionDep = Annotated[AsyncSession, Depends(get_session)]
+ValidateWriteKey = Annotated[bool, Depends(validate_write_key)]
+
+
+# Helpers
+async def read_medarot_detail(
+    id: int, session: SessionDep
+) -> M2CoreMedarotDetail | None:
+    medarot = await medarot_service.get_medarot_with_detail(session, id)
+
+    if medarot is None:
+        return
+
+    m2core = M2CoreMedarotRead.model_validate(medarot)
+    general = MedarotBase.model_validate(medarot.medarot)
+
+    return M2CoreMedarotDetail(m2core_medarot_data=m2core, general_medarot_data=general)
+
+
+async def read_medarot_lean(id: int, session: SessionDep) -> M2CoreMedarotRead | None:
+    medarot = await medarot_service.get_medarot(session, id)
+
+    if medarot is None:
+        return
+
+    return M2CoreMedarotRead.model_validate(medarot)
+
+
+# Endpoints
+@router.get("/medarots/", response_model=list[M2CoreMedarotRead])
+async def read_medarots(
+    session: SessionDep,
+    offset: int = 0,
+    limit: Annotated[int, Query(le=120)] = 10,
+) -> Sequence[M2CoreMedarot]:
+    return await medarot_service.get_medarots(session, offset, limit)
+
+
+@router.get("/medarots/{id}")
+async def read_medarot(
+    id: int, session: SessionDep, detail: bool = False
+) -> M2CoreMedarotRead | M2CoreMedarotDetail:
+    if detail:
+        medarot = await read_medarot_detail(id, session)
+    else:
+        medarot = await read_medarot_lean(id, session)
+
+    if medarot is None:
+        raise HTTPException(status_code=404, detail="M2CoreMedarot not found")
+
+    return medarot
+
+
+@router.post("/medarots/", response_model=M2CoreMedarotRead)
+async def create_medarot(
+    medarot_create: M2CoreMedarotCreate, session: SessionDep, _: ValidateWriteKey
+) -> M2CoreMedarot:
+    try:
+        return await medarot_service.create_medarot(session, medarot_create)
+    except DependencyNotFoundError:
+        raise HTTPException(
+            status_code=404, detail="Medarot not found with the id or name provided"
+        )
+
+
+@router.patch("/medarots/{id}", response_model=M2CoreMedarotRead)
+async def update_medarot(
+    id: int,
+    medarot_update: M2CoreMedarotUpdate,
+    session: SessionDep,
+    _: ValidateWriteKey,
+) -> M2CoreMedarot:
+    medarot = await medarot_service.update_medarot(session, id, medarot_update)
+
+    if medarot is None:
+        raise HTTPException(status_code=404, detail="M2CoreMedarot not found")
+
+    return medarot
+
+
+@router.delete("/medarots/{id}", status_code=204)
+async def delete_medarot(id: int, session: SessionDep, _: ValidateWriteKey) -> None:
+    success = await medarot_service.delete_medarot(session, id)
+
+    if not success:
+        raise HTTPException(status_code=404, detail="M2CoreMedarot not found")
