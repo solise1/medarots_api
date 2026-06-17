@@ -16,7 +16,7 @@ class M2CoreLegType(BaseModel):
     id: Mapped[int] = mapped_column(primary_key=True)
     description: Mapped[str] = mapped_column(String(60), nullable=False)
 
-    leg_type_id: Mapped[int] = mapped_column(ForeignKey("leg_type.id"))
+    leg_type_id: Mapped[int] = mapped_column(ForeignKey("leg_type.id"), unique=True)
 
     leg_type: Mapped[LegType] = relationship(back_populates="m2core_leg_type")
 

@@ -18,7 +18,7 @@ class M2CoreMedarot(BaseModel):
     id: Mapped[int] = mapped_column(primary_key=True)
     model_number: Mapped[str] = mapped_column(String(5), nullable=False, unique=True)
 
-    medarot_id: Mapped[int] = mapped_column(ForeignKey("medarot.id"))
+    medarot_id: Mapped[int] = mapped_column(ForeignKey("medarot.id"), unique=True)
 
     medarot: Mapped[Medarot] = relationship(back_populates="m2core_medarot")
     m2core_head: Mapped[M2CoreHead] = relationship(back_populates="m2core_medarot")

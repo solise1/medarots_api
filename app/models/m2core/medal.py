@@ -34,7 +34,7 @@ class M2CoreMedal(BaseModel):
         ForeignKey("attribute.id"), nullable=True
     )
     m2core_skill_id: Mapped[int] = mapped_column(ForeignKey("m2core_skill.id"))
-    medal_id: Mapped[int] = mapped_column(ForeignKey("medal.id"))
+    medal_id: Mapped[int] = mapped_column(ForeignKey("medal.id"), unique=True)
 
     attribute: Mapped[Attribute] = relationship(back_populates="m2core_medal")
     m2core_skill: Mapped[M2CoreSkill] = relationship(back_populates="m2core_medals")

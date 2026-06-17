@@ -27,7 +27,7 @@ class M2CoreSkill(BaseModel):
     proximity: Mapped[bool] = mapped_column(Boolean, index=True)
     attack: Mapped[bool] = mapped_column(Boolean, index=True)
 
-    skill_id: Mapped[int] = mapped_column(ForeignKey("skill.id"), nullable=False)
+    skill_id: Mapped[int] = mapped_column(ForeignKey("skill.id"), unique=True)
 
     skill: Mapped[Skill] = relationship(back_populates="m2core_skill")
 

@@ -31,7 +31,7 @@ class M2CoreArm(BaseModel):
 
     m2core_medarot_id: Mapped[int] = mapped_column(ForeignKey("m2core_medarot.id"))
     attribute_id: Mapped[int] = mapped_column(ForeignKey("attribute.id"))
-    medapart_id: Mapped[int] = mapped_column(ForeignKey("medapart.id"))
+    medapart_id: Mapped[int] = mapped_column(ForeignKey("medapart.id"), unique=True)
     m2core_skill_id: Mapped[int] = mapped_column(ForeignKey("m2core_skill.id"))
     m2core_action_id: Mapped[int] = mapped_column(ForeignKey("m2core_action.id"))
 

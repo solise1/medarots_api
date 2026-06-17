@@ -28,7 +28,7 @@ class M2CoreAction(BaseModel):
     active_effect: Mapped[str | None] = mapped_column(String(60), nullable=True)
     passive_effect: Mapped[str | None] = mapped_column(String(60), nullable=True)
 
-    action_id: Mapped[int] = mapped_column(ForeignKey("action.id"))
+    action_id: Mapped[int] = mapped_column(ForeignKey("action.id"), unique=True)
 
     action: Mapped[Action] = relationship(back_populates="m2core_action")
 

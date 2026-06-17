@@ -28,7 +28,7 @@ class M2CoreLegs(BaseModel):
 
     m2core_medarot_id: Mapped[int] = mapped_column(ForeignKey("m2core_medarot.id"))
     attribute_id: Mapped[int] = mapped_column(ForeignKey("attribute.id"))
-    medapart_id: Mapped[int] = mapped_column(ForeignKey("medapart.id"))
+    medapart_id: Mapped[int] = mapped_column(ForeignKey("medapart.id"), unique=True)
     m2core_leg_type_id: Mapped[int] = mapped_column(ForeignKey("m2core_leg_type.id"))
 
     m2core_leg_type: Mapped[M2CoreLegType] = relationship(back_populates="m2core_legs")
