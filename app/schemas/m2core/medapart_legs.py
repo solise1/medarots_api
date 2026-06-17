@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from app.schemas.medapart import MedapartBase as GeneralMedapartBase
 
@@ -17,10 +17,10 @@ class _M2CoreLegsBase(BaseModel):
 
     # General FK
     attribute_id: int
-    medarot_id: int
+    m2core_medarot_id: int
 
     # Leg specific FK
-    leg_type_id: int
+    m2core_leg_type_id: int
 
 
 class M2CoreLegsRead(_M2CoreLegsBase):
@@ -28,19 +28,21 @@ class M2CoreLegsRead(_M2CoreLegsBase):
     medapart_id: int
 
 
-class M2CoreLegsDetail(_M2CoreLegsBase, GeneralMedapartBase):
-    id: int
+class M2CoreLegsDetail(BaseModel):
+    m2core_legs_data: M2CoreLegsRead
+    general_medapart_data: GeneralMedapartBase
 
 
-class _M2CoreLegsCreateFromMedapartId(_M2CoreLegsBase):
-    medapart_id: int
+class M2CoreLegsCreate(_M2CoreLegsBase):
+    medapart_id: int | None = None
+    name: str | None = Field(examples=["Grave"], default=None)
+    part_number: str | None = Field(examples=["BAT-14"], default=None)
 
-
-class _M2CoreLegsCreateFromName(_M2CoreLegsBase):
-    name: str = Field(examples=["Elect-Missile"])
-
-
-M2CoreLegsCreate = _M2CoreLegsCreateFromMedapartId | _M2CoreLegsCreateFromName
+    @model_validator(mode="after")
+    def check_medapart_id_or_name(self):
+        if self.medapart_id is None and self.name is None:
+            raise ValueError("Either 'medapart_id' or 'name' is required")
+        return self
 
 
 class M2CoreLegsUpdate(_M2CoreLegsBase):
@@ -54,7 +56,7 @@ class M2CoreLegsUpdate(_M2CoreLegsBase):
     remoteness: int | None = None
 
     attribute_id: int | None = None
-    medarot_id: int | None = None
+    m2core_medarot_id: int | None = None
     medapart_id: int | None = None
 
-    leg_type_id: int | None = None
+    m2core_leg_type_id: int | None = None

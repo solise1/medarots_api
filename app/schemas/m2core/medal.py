@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from app.schemas.medal import MedalBase
 
@@ -6,32 +6,33 @@ from app.schemas.medal import MedalBase
 class _M2CoreMedalBase(BaseModel):
     compatibility_bonus: int = Field(default=0, examples=[4])
 
-    skill_id: int
+    m2core_skill_id: int
     attribute_id: int
 
 
-class M2CoreMedalRead(_M2CoreMedalBase, MedalBase):
+class M2CoreMedalRead(_M2CoreMedalBase):
     id: int
     medal_id: int
 
 
-class M2CoreMedalDetail(_M2CoreMedalBase, MedalBase):
-    id: int
+class M2CoreMedalDetail(BaseModel):
+    m2core_action_data: M2CoreMedalDetail
+    general_action_data: MedalBase
 
 
-class _M2CoreMedalCreateFromMedalId(_M2CoreMedalBase):
-    medal_id: int
+class M2CoreMedalCreate(_M2CoreMedalBase):
+    medal_id: int | None = None
+    name: str | None = Field(examples=["Kraken"], default=None)
 
-
-class _M2CoreMedalCreateFromName(_M2CoreMedalBase):
-    name: str = Field(examples=["Kraken"])
-
-
-M2CoreMedalCreate = _M2CoreMedalCreateFromMedalId | _M2CoreMedalCreateFromName
+    @model_validator(mode="after")
+    def check_medal_id_or_name(self):
+        if self.medal_id is None and self.name is None:
+            raise ValueError("Either 'medal_id' or 'name' is required")
+        return self
 
 
 class M2CoreMedalUpdate(_M2CoreMedalBase):
     compatibility_bonus: int | None = None
-    skill_id: int | None = None
+    m2core_skill_id: int | None = None
     attribute_id: int | None = None
     medal_id: int | None = None

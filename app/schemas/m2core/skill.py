@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from app.schemas.skill import SkillBase
 
@@ -21,15 +21,15 @@ class M2CoreSkillDetail(BaseModel):
     general_skill_data: SkillBase
 
 
-class _M2CoreSkillCreateFromSkillId(_M2CoreSkillBase):
-    skill_id: int
+class M2CoreSkillCreate(_M2CoreSkillBase):
+    skill_id: int | None = None
+    name: str | None = Field(examples=["Strike"], default=None)
 
-
-class _M2CoreSkillCreateFromName(_M2CoreSkillBase):
-    name: str = Field(examples=["Strike"])
-
-
-M2CoreSkillCreate = _M2CoreSkillCreateFromSkillId | _M2CoreSkillCreateFromName
+    @model_validator(mode="after")
+    def check_skill_id_or_name(self):
+        if self.skill_id is None and self.name is None:
+            raise ValueError("Either 'skill_id' or 'name' is required")
+        return self
 
 
 class M2CoreSkillUpdate(_M2CoreSkillBase):

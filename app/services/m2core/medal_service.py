@@ -6,6 +6,7 @@ from sqlalchemy.orm import selectinload
 
 from app.models.m2core.medal import M2CoreMedal
 from app.schemas.m2core.medal import M2CoreMedalCreate, M2CoreMedalUpdate
+from app.services.m2core.internal_dependencies import get_base_medal
 
 
 async def get_medals(
@@ -22,8 +23,6 @@ async def get_medal(session: AsyncSession, id: int) -> M2CoreMedal | None:
 async def get_medal_with_detail(session: AsyncSession, id: int) -> M2CoreMedal | None:
     statement = (
         select(M2CoreMedal)
-        .options(selectinload(M2CoreMedal.attribute))
-        .options(selectinload(M2CoreMedal.m2core_skill))
         .options(selectinload(M2CoreMedal.medal))
         .where(M2CoreMedal.id == id)
     )
@@ -34,7 +33,12 @@ async def get_medal_with_detail(session: AsyncSession, id: int) -> M2CoreMedal |
 async def create_medal(
     session: AsyncSession, medal_create: M2CoreMedalCreate
 ) -> M2CoreMedal:
-    medal = M2CoreMedal(**medal_create.model_dump())
+    base_medal = await get_base_medal(session, medal_create)
+
+    medal_create.medal_id = base_medal.id
+    medal_create.name = None
+
+    medal = M2CoreMedal(**medal_create.model_dump(exclude_none=True))
 
     session.add(medal)
     await session.commit()

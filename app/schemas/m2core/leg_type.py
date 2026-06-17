@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from app.schemas.leg_type import LegTypeBase
 
@@ -9,24 +9,25 @@ class _M2CoreLegTypeBase(BaseModel):
     )
 
 
-class M2CoreLegTypeRead(_M2CoreLegTypeBase, LegTypeBase):
+class M2CoreLegTypeRead(_M2CoreLegTypeBase):
     id: int
     leg_type_id: int
 
 
-class M2CoreLegTypeDetail(_M2CoreLegTypeBase, LegTypeBase):
-    id: int
+class M2CoreLegTypeDetail(BaseModel):
+    m2core_leg_type_data: M2CoreLegTypeRead
+    general_leg_type_data: LegTypeBase
 
 
-class _M2CoreLegTypeCreateFromLegTypeId(_M2CoreLegTypeBase):
-    leg_type_id: int
+class M2CoreLegTypeCreate(_M2CoreLegTypeBase):
+    leg_type_id: int | None = None
+    name: str | None = Field(examples=["Kraken"], default=None)
 
-
-class _M2CoreLegTypeCreateFromName(_M2CoreLegTypeBase):
-    name: str = Field(examples=["Kraken"])
-
-
-M2CoreLegTypeCreate = _M2CoreLegTypeCreateFromLegTypeId | _M2CoreLegTypeCreateFromName
+    @model_validator(mode="after")
+    def check_leg_type_id_or_name(self):
+        if self.leg_type_id is None and self.name is None:
+            raise ValueError("Either 'leg_type_id' or 'name' is required")
+        return self
 
 
 class M2CoreLegTypeUpdate(_M2CoreLegTypeBase):

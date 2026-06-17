@@ -6,6 +6,10 @@ from sqlalchemy.orm import selectinload
 
 from app.models.m2core.medapart_head import M2CoreHead
 from app.schemas.m2core.medapart_head import M2CoreHeadCreate, M2CoreHeadUpdate
+from app.services.m2core.internal_dependencies import (
+    get_base_medapart,
+    get_m2core_medarot,
+)
 
 
 async def get_heads(
@@ -23,10 +27,6 @@ async def get_head_with_detail(session: AsyncSession, id: int) -> M2CoreHead | N
     statement = (
         select(M2CoreHead)
         .options(selectinload(M2CoreHead.medapart))
-        .options(selectinload(M2CoreHead.attribute))
-        .options(selectinload(M2CoreHead.m2core_medarot))
-        .options(selectinload(M2CoreHead.m2core_action))
-        .options(selectinload(M2CoreHead.m2core_skill))
         .where(M2CoreHead.id == id)
     )
 
@@ -36,7 +36,16 @@ async def get_head_with_detail(session: AsyncSession, id: int) -> M2CoreHead | N
 async def create_head(
     session: AsyncSession, head_create: M2CoreHeadCreate
 ) -> M2CoreHead:
-    head = M2CoreHead(**head_create.model_dump())
+    base_medapart = await get_base_medapart(session, head_create)
+
+    head_create.medapart_id = base_medapart.id
+    head_create.name = None
+
+    if head_create.part_number is None:
+        medarot = await get_m2core_medarot(session, head_create)
+        head_create.part_number = medarot.model_number + "1"
+
+    head = M2CoreHead(**head_create.model_dump(exclude_none=True))
 
     session.add(head)
     await session.commit()

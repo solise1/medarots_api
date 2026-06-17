@@ -6,6 +6,7 @@ from sqlalchemy.orm import selectinload
 
 from app.models.m2core.medarot import M2CoreMedarot
 from app.schemas.m2core.medarot import M2CoreMedarotCreate, M2CoreMedarotUpdate
+from app.services.m2core.internal_dependencies import get_base_medarot
 
 
 async def get_medarots(
@@ -34,7 +35,12 @@ async def get_medarot_with_detail(
 async def create_medarot(
     session: AsyncSession, medarot_create: M2CoreMedarotCreate
 ) -> M2CoreMedarot:
-    medarot = M2CoreMedarot(**medarot_create.model_dump())
+    base_medarot = await get_base_medarot(session, medarot_create)
+
+    medarot_create.medarot_id = base_medarot.id
+    medarot_create.name = None
+
+    medarot = M2CoreMedarot(**medarot_create.model_dump(exclude_none=True))
 
     session.add(medarot)
     await session.commit()

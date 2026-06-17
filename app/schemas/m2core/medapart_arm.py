@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from app.schemas.medapart import MedapartBase as GeneralMedapartBase
 
@@ -20,11 +20,11 @@ class _M2CoreArmBase(BaseModel):
 
     # General FK
     attribute_id: int
-    medarot_id: int
+    m2core_medarot_id: int
 
     # Weapon specific FK
-    skill_id: int
-    action_id: int
+    m2core_skill_id: int
+    m2core_action_id: int
 
 
 class M2CoreArmRead(_M2CoreArmBase):
@@ -32,19 +32,21 @@ class M2CoreArmRead(_M2CoreArmBase):
     medapart_id: int
 
 
-class M2CoreArmDetail(_M2CoreArmBase, GeneralMedapartBase):
-    id: int
+class M2CoreArmDetail(BaseModel):
+    m2core_arm_data: M2CoreArmRead
+    general_medapart_data: GeneralMedapartBase
 
 
-class _M2CoreArmCreateFromMedapartId(_M2CoreArmBase):
-    medapart_id: int
+class M2CoreArmCreate(_M2CoreArmBase):
+    medapart_id: int | None = None
+    name: str | None = Field(examples=["Elect-Missile", "Magne-Missile"], default=None)
+    part_number: str | None = Field(examples=["BAT-12", "BAT-13"], default=None)
 
-
-class _M2CoreArmCreateFromName(_M2CoreArmBase):
-    name: str = Field(examples=["Elect-Missile"])
-
-
-M2CoreArmCreate = _M2CoreArmCreateFromMedapartId | _M2CoreArmCreateFromName
+    @model_validator(mode="after")
+    def check_medapart_id_or_name(self):
+        if self.medapart_id is None and self.name is None:
+            raise ValueError("Either 'medapart_id' or 'name' is required")
+        return self
 
 
 class M2CoreArmUpdate(BaseModel):
@@ -60,8 +62,8 @@ class M2CoreArmUpdate(BaseModel):
     left: bool | None = None
 
     attribute_id: int | None = None
-    medarot_id: int | None = None
+    m2core_medarot_id: int | None = None
     medapart_id: int | None = None
 
-    skill_id: int | None = None
-    action_id: int | None = None
+    m2core_skill_id: int | None = None
+    m2core_action_id: int | None = None

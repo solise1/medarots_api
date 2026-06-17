@@ -6,6 +6,7 @@ from sqlalchemy.orm import selectinload
 
 from app.models.m2core.leg_type import M2CoreLegType
 from app.schemas.m2core.leg_type import M2CoreLegTypeCreate, M2CoreLegTypeUpdate
+from app.services.m2core.internal_dependencies import get_base_leg_type
 
 
 async def get_leg_types(
@@ -34,7 +35,12 @@ async def get_leg_type_with_detail(
 async def create_leg_type(
     session: AsyncSession, leg_type_create: M2CoreLegTypeCreate
 ) -> M2CoreLegType:
-    leg_type = M2CoreLegType(**leg_type_create.model_dump())
+    base_leg_type = await get_base_leg_type(session, leg_type_create)
+
+    leg_type_create.leg_type_id = base_leg_type.id
+    leg_type_create.name = None
+
+    leg_type = M2CoreLegType(**leg_type_create.model_dump(exclude_none=True))
 
     session.add(leg_type)
     await session.commit()

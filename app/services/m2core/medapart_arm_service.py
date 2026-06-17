@@ -6,6 +6,10 @@ from sqlalchemy.orm import selectinload
 
 from app.models.m2core.medapart_arm import M2CoreArm
 from app.schemas.m2core.medapart_arm import M2CoreArmCreate, M2CoreArmUpdate
+from app.services.m2core.internal_dependencies import (
+    get_base_medapart,
+    get_m2core_medarot,
+)
 
 
 async def get_arms(
@@ -23,10 +27,6 @@ async def get_arm_with_detail(session: AsyncSession, id: int) -> M2CoreArm | Non
     statement = (
         select(M2CoreArm)
         .options(selectinload(M2CoreArm.medapart))
-        .options(selectinload(M2CoreArm.attribute))
-        .options(selectinload(M2CoreArm.m2core_medarot))
-        .options(selectinload(M2CoreArm.m2core_action))
-        .options(selectinload(M2CoreArm.m2core_skill))
         .where(M2CoreArm.id == id)
     )
 
@@ -34,7 +34,18 @@ async def get_arm_with_detail(session: AsyncSession, id: int) -> M2CoreArm | Non
 
 
 async def create_arm(session: AsyncSession, arm_create: M2CoreArmCreate) -> M2CoreArm:
-    arm = M2CoreArm(**arm_create.model_dump())
+    base_medapart = await get_base_medapart(session, arm_create)
+
+    arm_create.medapart_id = base_medapart.id
+    arm_create.name = None
+
+    if arm_create.part_number is None:
+        medarot = await get_m2core_medarot(session, arm_create)
+        suffix = "3" if arm_create.left else "2"
+
+        arm_create.part_number = medarot.model_number + suffix
+
+    arm = M2CoreArm(**arm_create.model_dump(exclude_none=True))
 
     session.add(arm)
     await session.commit()

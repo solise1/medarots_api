@@ -6,6 +6,10 @@ from sqlalchemy.orm import selectinload
 
 from app.models.m2core.medapart_legs import M2CoreLegs
 from app.schemas.m2core.medapart_legs import M2CoreLegsCreate, M2CoreLegsUpdate
+from app.services.m2core.internal_dependencies import (
+    get_base_medapart,
+    get_m2core_medarot,
+)
 
 
 async def get_legss(
@@ -23,9 +27,6 @@ async def get_legs_with_detail(session: AsyncSession, id: int) -> M2CoreLegs | N
     statement = (
         select(M2CoreLegs)
         .options(selectinload(M2CoreLegs.medapart))
-        .options(selectinload(M2CoreLegs.attribute))
-        .options(selectinload(M2CoreLegs.m2core_medarot))
-        .options(selectinload(M2CoreLegs.m2core_leg_type))
         .where(M2CoreLegs.id == id)
     )
 
@@ -35,7 +36,16 @@ async def get_legs_with_detail(session: AsyncSession, id: int) -> M2CoreLegs | N
 async def create_legs(
     session: AsyncSession, legs_create: M2CoreLegsCreate
 ) -> M2CoreLegs:
-    legs = M2CoreLegs(**legs_create.model_dump())
+    base_medapart = await get_base_medapart(session, legs_create)
+
+    legs_create.medapart_id = base_medapart.id
+    legs_create.name = None
+
+    if legs_create.part_number is None:
+        medarot = await get_m2core_medarot(session, legs_create)
+        legs_create.part_number = medarot.model_number + "4"
+
+    legs = M2CoreLegs(**legs_create.model_dump(exclude_none=True))
 
     session.add(legs)
     await session.commit()

@@ -6,6 +6,7 @@ from sqlalchemy.orm import selectinload
 
 from app.models.m2core.action import M2CoreAction
 from app.schemas.m2core.action import M2CoreActionCreate, M2CoreActionUpdate
+from app.services.m2core.internal_dependencies import get_base_action
 
 
 async def get_actions(
@@ -32,7 +33,12 @@ async def get_action_with_detail(session: AsyncSession, id: int) -> M2CoreAction
 async def create_action(
     session: AsyncSession, action_create: M2CoreActionCreate
 ) -> M2CoreAction:
-    action = M2CoreAction(**action_create.model_dump())
+    base_action = await get_base_action(session, action_create)
+
+    action_create.action_id = base_action.id
+    action_create.name = None
+
+    action = M2CoreAction(**action_create.model_dump(exclude_none=True))
 
     session.add(action)
     await session.commit()

@@ -9,6 +9,7 @@ from app.schemas.m2core.skill import (
     M2CoreSkillCreate,
     M2CoreSkillUpdate,
 )
+from app.services.m2core.internal_dependencies import get_base_skill
 
 
 async def get_skills(
@@ -35,7 +36,12 @@ async def get_skill_with_detail(session: AsyncSession, id: int) -> M2CoreSkill |
 async def create_skill(
     session: AsyncSession, skill_create: M2CoreSkillCreate
 ) -> M2CoreSkill:
-    skill = M2CoreSkill(**skill_create.model_dump())
+    base_skill = await get_base_skill(session, skill_create)
+
+    skill_create.skill_id = base_skill.id
+    skill_create.name = None
+
+    skill = M2CoreSkill(**skill_create.model_dump(exclude_none=True))
 
     session.add(skill)
     await session.commit()

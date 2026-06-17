@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from app.schemas.action import ActionBase
 
@@ -14,19 +14,20 @@ class M2CoreActionRead(_M2CoreActionBase):
     action_id: int
 
 
-class M2CoreActionDetail(_M2CoreActionBase, ActionBase):
-    id: int
+class M2CoreActionDetail(BaseModel):
+    m2core_action_data: M2CoreActionRead
+    general_action_data: ActionBase
 
 
-class _M2CoreActionCreateFromActionId(_M2CoreActionBase):
-    action_id: int
+class M2CoreActionCreate(_M2CoreActionBase):
+    action_id: int | None = None
+    name: str | None = Field(examples=["Sword"], default=None)
 
-
-class _M2CoreActionCreateFromName(_M2CoreActionBase):
-    name: str = Field(examples=["Sword"])
-
-
-M2CoreActionCreate = _M2CoreActionCreateFromActionId | _M2CoreActionCreateFromName
+    @model_validator(mode="after")
+    def check_action_id_or_name(self):
+        if self.action_id is None and self.name is None:
+            raise ValueError("Either 'action_id' or 'name' is required")
+        return self
 
 
 class M2CoreActionUpdate(BaseModel):

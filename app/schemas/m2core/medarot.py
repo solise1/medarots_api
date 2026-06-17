@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from app.schemas.medarot import MedarotBase
 
@@ -12,19 +12,20 @@ class M2CoreMedarotRead(_M2CoreMedarotBase):
     medarot_id: int
 
 
-class M2CoreMedarotDetail(_M2CoreMedarotBase, MedarotBase):
-    id: int
+class M2CoreMedarotDetail(BaseModel):
+    m2core_medarot_data: M2CoreMedarotRead
+    general_medarot_data: MedarotBase
 
 
-class _M2CoreMedarotCreateFromMedarotId(_M2CoreMedarotBase):
-    medarot_id: int
+class M2CoreMedarotCreate(_M2CoreMedarotBase):
+    medarot_id: int | None
+    name: str | None = Field(examples=["Gaufbullet"], default=None)
 
-
-class _M2CoreMedarotCreateFromName(_M2CoreMedarotBase):
-    name: str = Field(examples=["Gaufbullet"])
-
-
-M2CoreMedarotCreate = _M2CoreMedarotCreateFromMedarotId | _M2CoreMedarotCreateFromName
+    @model_validator(mode="after")
+    def check_medarot_id_or_name(self):
+        if self.medarot_id is None and self.name is None:
+            raise ValueError("Either 'medarot_id' or 'name' is required")
+        return self
 
 
 class M2CoreMedarotUpdate(_M2CoreMedarotBase):
