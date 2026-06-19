@@ -22,7 +22,7 @@ class Medal(BaseModel):
     japanese: Mapped[str] = mapped_column(String(30), index=True)
     english: Mapped[str | None] = mapped_column(String(30), index=True, nullable=True)
 
-    medal: Mapped[M2CoreMedal] = relationship(back_populates="m2core_medal")
+    m2core_medal: Mapped[M2CoreMedal] = relationship(back_populates="medal")
 
     def __repl__(self) -> str:
         fields = {
