@@ -63,7 +63,7 @@ class M2CoreLegsUpdate(_M2CoreLegsBase):
 
 
 class M2CoreLegsPaginatedList(BaseModel):
-    actions: list[M2CoreLegsRead]
+    m2core_legs: list[M2CoreLegsRead]
     total: int
     offset: int
     limit: int

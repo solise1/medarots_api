@@ -66,7 +66,7 @@ class M2CoreHeadUpdate(_M2CoreHeadBase):
 
 
 class M2CoreHeadPaginatedList(BaseModel):
-    actions: list[M2CoreHeadRead]
+    m2core_heads: list[M2CoreHeadRead]
     total: int
     offset: int
     limit: int

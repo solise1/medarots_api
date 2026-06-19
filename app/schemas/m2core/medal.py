@@ -39,7 +39,7 @@ class M2CoreMedalUpdate(_M2CoreMedalBase):
 
 
 class M2CoreMedalPaginatedList(BaseModel):
-    actions: list[M2CoreMedalRead]
+    m2core_medals: list[M2CoreMedalRead]
     total: int
     offset: int
     limit: int

@@ -26,7 +26,7 @@ class DesignerUpdate(DesignerBase):
 
 
 class DesignerPaginatedList(BaseModel):
-    actions: list[DesignerRead]
+    designers: list[DesignerRead]
     total: int
     offset: int
     limit: int

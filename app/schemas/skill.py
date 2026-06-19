@@ -22,7 +22,7 @@ class SkillUpdate(SkillBase):
 
 
 class SkillPaginatedList(BaseModel):
-    actions: list[SkillRead]
+    skills: list[SkillRead]
     total: int
     offset: int
     limit: int

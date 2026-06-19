@@ -30,7 +30,7 @@ class MedapartUpdate(MedapartBase):
 
 
 class MedapartPaginatedList(BaseModel):
-    actions: list[MedapartRead]
+    medaparts: list[MedapartRead]
     total: int
     offset: int
     limit: int

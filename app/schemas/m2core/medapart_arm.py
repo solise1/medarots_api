@@ -70,7 +70,7 @@ class M2CoreArmUpdate(BaseModel):
 
 
 class M2CoreArmPaginatedList(BaseModel):
-    actions: list[M2CoreArmRead]
+    m2core_arms: list[M2CoreArmRead]
     total: int
     offset: int
     limit: int

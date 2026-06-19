@@ -26,7 +26,7 @@ class MedalUpdate(MedalBase):
 
 
 class MedalPaginatedList(BaseModel):
-    actions: list[MedalRead]
+    medals: list[MedalRead]
     total: int
     offset: int
     limit: int

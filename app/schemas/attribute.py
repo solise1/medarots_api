@@ -25,7 +25,7 @@ class AttributeUpdate(AttributeBase):
 
 
 class AttributePaginatedList(BaseModel):
-    actions: list[AttributeRead]
+    attributes: list[AttributeRead]
     total: int
     offset: int
     limit: int

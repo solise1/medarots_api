@@ -39,7 +39,7 @@ class M2CoreActionUpdate(BaseModel):
 
 
 class M2CoreActionPaginatedList(BaseModel):
-    actions: list[M2CoreActionRead]
+    m2core_actions: list[M2CoreActionRead]
     total: int
     offset: int
     limit: int

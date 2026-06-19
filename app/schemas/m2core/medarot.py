@@ -34,7 +34,7 @@ class M2CoreMedarotUpdate(_M2CoreMedarotBase):
 
 
 class M2CoreMedarotPaginatedList(BaseModel):
-    actions: list[M2CoreMedarotRead]
+    m2core_medarots: list[M2CoreMedarotRead]
     total: int
     offset: int
     limit: int

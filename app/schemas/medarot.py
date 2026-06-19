@@ -39,7 +39,7 @@ class MedarotUpdate(MedarotBase):
 
 
 class MedarotPaginatedList(BaseModel):
-    actions: list[MedarotRead]
+    medarots: list[MedarotRead]
     total: int
     offset: int
     limit: int

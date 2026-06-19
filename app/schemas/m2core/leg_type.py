@@ -36,7 +36,7 @@ class M2CoreLegTypeUpdate(_M2CoreLegTypeBase):
 
 
 class M2CoreLegTypePaginatedList(BaseModel):
-    actions: list[M2CoreLegTypeRead]
+    m2core_leg_types: list[M2CoreLegTypeRead]
     total: int
     offset: int
     limit: int

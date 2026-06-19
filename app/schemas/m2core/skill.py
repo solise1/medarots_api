@@ -40,7 +40,7 @@ class M2CoreSkillUpdate(_M2CoreSkillBase):
 
 
 class M2CoreSkillPaginatedList(BaseModel):
-    actions: list[M2CoreSkillRead]
+    m2core_skills: list[M2CoreSkillRead]
     total: int
     offset: int
     limit: int

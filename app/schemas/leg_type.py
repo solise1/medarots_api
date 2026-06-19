@@ -25,7 +25,7 @@ class LegTypeUpdate(LegTypeBase):
 
 
 class LegTypePaginatedList(BaseModel):
-    actions: list[LegTypeRead]
+    leg_types: list[LegTypeRead]
     total: int
     offset: int
     limit: int
