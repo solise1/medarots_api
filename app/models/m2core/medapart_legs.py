@@ -37,8 +37,6 @@ class M2CoreLegs(BaseModel):
     m2core_medarot: Mapped[M2CoreMedarot] = relationship(back_populates="m2core_legs")
     medapart: Mapped[Medapart] = relationship(back_populates="m2core_legs")
 
-    __mapper_args__ = {"polymorphic_identity": "legs"}
-
     def __repl__(self) -> str:
         fields = {
             "id": self.id,

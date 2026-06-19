@@ -42,8 +42,6 @@ class M2CoreArm(BaseModel):
 
     medapart: Mapped[Medapart] = relationship(back_populates="m2core_arm")
 
-    __mapper_args__ = {"polymorphic_identity": "arm"}
-
     def __repl__(self) -> str:
         fields = {
             "id": self.id,
