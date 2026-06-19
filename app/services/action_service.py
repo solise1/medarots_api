@@ -1,6 +1,6 @@
 from typing import Sequence
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.action import Action
@@ -9,9 +9,13 @@ from app.schemas.action import ActionCreate, ActionUpdate
 
 async def get_actions(
     session: AsyncSession, offset: int, limit: int
-) -> Sequence[Action]:
+) -> tuple[int, Sequence[Action]]:
+    total = (await session.scalar(select(func.count()).select_from(Action))) or 0
+
     statement = select(Action).offset(offset).limit(limit)
-    return (await session.scalars(statement)).all()
+    actions = (await session.scalars(statement)).all()
+
+    return (total, actions)
 
 
 async def get_action(session: AsyncSession, id: int) -> Action | None:

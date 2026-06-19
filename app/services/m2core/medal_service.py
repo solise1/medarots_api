@@ -1,6 +1,6 @@
 from typing import Sequence
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -11,9 +11,13 @@ from app.services.m2core.internal_dependencies import get_base_medal
 
 async def get_medals(
     session: AsyncSession, offset: int, limit: int
-) -> Sequence[M2CoreMedal]:
+) -> tuple[int, Sequence[M2CoreMedal]]:
+    total = (await session.scalar(select(func.count()).select_from(M2CoreMedal))) or 0
+
     statement = select(M2CoreMedal).offset(offset).limit(limit)
-    return (await session.scalars(statement)).all()
+    medals = (await session.scalars(statement)).all()
+
+    return (total, medals)
 
 
 async def get_medal(session: AsyncSession, id: int) -> M2CoreMedal | None:

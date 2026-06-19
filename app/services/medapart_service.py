@@ -1,6 +1,6 @@
 from typing import Sequence
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.medapart import Medapart
@@ -9,9 +9,13 @@ from app.schemas.medapart import MedapartCreate, MedapartUpdate
 
 async def get_medaparts(
     session: AsyncSession, offset: int, limit: int
-) -> Sequence[Medapart]:
+) -> tuple[int, Sequence[Medapart]]:
+    total = (await session.scalar(select(func.count()).select_from(Medapart))) or 0
+
     statement = select(Medapart).offset(offset).limit(limit)
-    return (await session.scalars(statement)).all()
+    medaparts = (await session.scalars(statement)).all()
+
+    return (total, medaparts)
 
 
 async def get_medapart(session: AsyncSession, id: int) -> Medapart | None:

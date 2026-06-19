@@ -1,6 +1,6 @@
 from typing import Sequence
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -14,9 +14,13 @@ from app.services.m2core.internal_dependencies import get_base_skill
 
 async def get_skills(
     session: AsyncSession, offset: int, limit: int
-) -> Sequence[M2CoreSkill]:
+) -> tuple[int, Sequence[M2CoreSkill]]:
+    total = (await session.scalar(select(func.count()).select_from(M2CoreSkill))) or 0
+
     statement = select(M2CoreSkill).offset(offset).limit(limit)
-    return (await session.scalars(statement)).all()
+    skills = (await session.scalars(statement)).all()
+
+    return (total, skills)
 
 
 async def get_skill(session: AsyncSession, id: int) -> M2CoreSkill | None:

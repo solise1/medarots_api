@@ -1,6 +1,6 @@
 from typing import Sequence
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.designer import Designer
@@ -9,9 +9,13 @@ from app.schemas.designer import DesignerCreate, DesignerUpdate
 
 async def get_designers(
     session: AsyncSession, offset: int, limit: int
-) -> Sequence[Designer]:
+) -> tuple[int, Sequence[Designer]]:
+    total = (await session.scalar(select(func.count()).select_from(Designer))) or 0
+
     statement = select(Designer).offset(offset).limit(limit)
-    return (await session.scalars(statement)).all()
+    designers = (await session.scalars(statement)).all()
+
+    return (total, designers)
 
 
 async def get_designer(session: AsyncSession, id: int) -> Designer | None:

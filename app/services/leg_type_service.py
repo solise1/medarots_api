@@ -1,6 +1,6 @@
 from typing import Sequence
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.leg_type import LegType
@@ -9,9 +9,13 @@ from app.schemas.leg_type import LegTypeCreate, LegTypeUpdate
 
 async def get_leg_types(
     session: AsyncSession, offset: int, limit: int
-) -> Sequence[LegType]:
+) -> tuple[int, Sequence[LegType]]:
+    total = (await session.scalar(select(func.count()).select_from(LegType))) or 0
+
     statement = select(LegType).offset(offset).limit(limit)
-    return (await session.scalars(statement)).all()
+    leg_types = (await session.scalars(statement)).all()
+
+    return (total, leg_types)
 
 
 async def get_leg_type(session: AsyncSession, id: int) -> LegType | None:

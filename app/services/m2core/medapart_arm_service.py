@@ -1,6 +1,6 @@
 from typing import Sequence
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -14,9 +14,13 @@ from app.services.m2core.internal_dependencies import (
 
 async def get_arms(
     session: AsyncSession, offset: int, limit: int
-) -> Sequence[M2CoreArm]:
+) -> tuple[int, Sequence[M2CoreArm]]:
+    total = (await session.scalar(select(func.count()).select_from(M2CoreArm))) or 0
+
     statement = select(M2CoreArm).offset(offset).limit(limit)
-    return (await session.scalars(statement)).all()
+    arms = (await session.scalars(statement)).all()
+
+    return (total, arms)
 
 
 async def get_arm(session: AsyncSession, id: int) -> M2CoreArm | None:

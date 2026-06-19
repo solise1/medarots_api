@@ -1,6 +1,6 @@
 from typing import Sequence
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -11,9 +11,13 @@ from app.services.m2core.internal_dependencies import get_base_action
 
 async def get_actions(
     session: AsyncSession, offset: int, limit: int
-) -> Sequence[M2CoreAction]:
+) -> tuple[int, Sequence[M2CoreAction]]:
+    total = (await session.scalar(select(func.count()).select_from(M2CoreAction))) or 0
+
     statement = select(M2CoreAction).offset(offset).limit(limit)
-    return (await session.scalars(statement)).all()
+    actions = (await session.scalars(statement)).all()
+
+    return (total, actions)
 
 
 async def get_action(session: AsyncSession, id: int) -> M2CoreAction | None:

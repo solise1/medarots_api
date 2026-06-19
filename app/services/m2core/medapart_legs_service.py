@@ -1,6 +1,6 @@
 from typing import Sequence
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -14,9 +14,13 @@ from app.services.m2core.internal_dependencies import (
 
 async def get_many_legs(
     session: AsyncSession, offset: int, limit: int
-) -> Sequence[M2CoreLegs]:
+) -> tuple[int, Sequence[M2CoreLegs]]:
+    total = (await session.scalar(select(func.count()).select_from(M2CoreLegs))) or 0
+
     statement = select(M2CoreLegs).offset(offset).limit(limit)
-    return (await session.scalars(statement)).all()
+    legs = (await session.scalars(statement)).all()
+
+    return (total, legs)
 
 
 async def get_legs(session: AsyncSession, id: int) -> M2CoreLegs | None:

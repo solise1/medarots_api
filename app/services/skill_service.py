@@ -1,15 +1,21 @@
 from typing import Sequence
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.skill import Skill
 from app.schemas.skill import SkillCreate, SkillUpdate
 
 
-async def get_skills(session: AsyncSession, offset: int, limit: int) -> Sequence[Skill]:
+async def get_skills(
+    session: AsyncSession, offset: int, limit: int
+) -> tuple[int, Sequence[Skill]]:
+    total = (await session.scalar(select(func.count()).select_from(Skill))) or 0
+
     statement = select(Skill).offset(offset).limit(limit)
-    return (await session.scalars(statement)).all()
+    skills = (await session.scalars(statement)).all()
+
+    return (total, skills)
 
 
 async def get_skill(session: AsyncSession, id: int) -> Skill | None:

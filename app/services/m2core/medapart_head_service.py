@@ -1,6 +1,6 @@
 from typing import Sequence
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -14,9 +14,13 @@ from app.services.m2core.internal_dependencies import (
 
 async def get_heads(
     session: AsyncSession, offset: int, limit: int
-) -> Sequence[M2CoreHead]:
+) -> tuple[int, Sequence[M2CoreHead]]:
+    total = (await session.scalar(select(func.count()).select_from(M2CoreHead))) or 0
+
     statement = select(M2CoreHead).offset(offset).limit(limit)
-    return (await session.scalars(statement)).all()
+    heads = (await session.scalars(statement)).all()
+
+    return (total, heads)
 
 
 async def get_head(session: AsyncSession, id: int) -> M2CoreHead | None:
