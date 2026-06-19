@@ -19,7 +19,7 @@ SessionDep = Annotated[AsyncSession, Depends(get_session)]
 ValidateWriteKey = Annotated[bool, Depends(validate_write_key)]
 
 
-@router.get("/designers/", response_model=DesignerPaginatedList)
+@router.get("/designers", response_model=DesignerPaginatedList)
 async def read_designers(
     session: SessionDep,
     offset: Annotated[int, Query(ge=0)] = 0,
@@ -47,7 +47,7 @@ async def read_designer(id: int, session: SessionDep) -> Designer:
     return designer
 
 
-@router.post("/designers/", response_model=DesignerRead)
+@router.post("/designers", response_model=DesignerRead)
 async def create_designer(
     designer_create: DesignerCreate, session: SessionDep, _: ValidateWriteKey
 ) -> Designer:

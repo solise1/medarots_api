@@ -45,7 +45,7 @@ async def read_medal_lean(id: int, session: SessionDep) -> M2CoreMedalRead | Non
 
 
 # Endpoints
-@router.get("/medals/", response_model=M2CoreMedalPaginatedList)
+@router.get("/medals", response_model=M2CoreMedalPaginatedList)
 async def read_medals(
     session: SessionDep,
     offset: Annotated[int, Query(ge=0)] = 0,
@@ -78,7 +78,7 @@ async def read_medal(
     return medal
 
 
-@router.post("/medals/", response_model=M2CoreMedalRead)
+@router.post("/medals", response_model=M2CoreMedalRead)
 async def create_medal(
     medal_create: M2CoreMedalCreate, session: SessionDep, _: ValidateWriteKey
 ) -> M2CoreMedal:

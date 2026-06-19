@@ -45,7 +45,7 @@ async def read_action_lean(id: int, session: SessionDep) -> M2CoreActionRead | N
 
 
 # Endpoints
-@router.get("/actions/", response_model=M2CoreActionPaginatedList)
+@router.get("/actions", response_model=M2CoreActionPaginatedList)
 async def read_actions(
     session: SessionDep,
     offset: Annotated[int, Query(ge=0)] = 0,
@@ -78,7 +78,7 @@ async def read_action(
     return action
 
 
-@router.post("/actions/", response_model=M2CoreActionRead)
+@router.post("/actions", response_model=M2CoreActionRead)
 async def create_action(
     action_create: M2CoreActionCreate, session: SessionDep, _: ValidateWriteKey
 ) -> M2CoreAction:

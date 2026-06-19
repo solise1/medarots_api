@@ -19,7 +19,7 @@ SessionDep = Annotated[AsyncSession, Depends(get_session)]
 ValidateWriteKey = Annotated[bool, Depends(validate_write_key)]
 
 
-@router.get("/medaparts/", response_model=MedapartPaginatedList)
+@router.get("/medaparts", response_model=MedapartPaginatedList)
 async def read_medaparts(
     session: SessionDep,
     offset: Annotated[int, Query(ge=0)] = 0,
@@ -47,7 +47,7 @@ async def read_medapart(id: int, session: SessionDep) -> Medapart:
     return medapart
 
 
-@router.post("/medaparts/", response_model=MedapartRead)
+@router.post("/medaparts", response_model=MedapartRead)
 async def create_medapart(
     medapart_create: MedapartCreate, session: SessionDep, _: ValidateWriteKey
 ) -> Medapart:

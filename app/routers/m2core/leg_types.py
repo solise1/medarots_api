@@ -49,7 +49,7 @@ async def read_leg_type_lean(id: int, session: SessionDep) -> M2CoreLegTypeRead 
 
 
 # Endpoints
-@router.get("/leg_types/", response_model=M2CoreLegTypePaginatedList)
+@router.get("/leg_types", response_model=M2CoreLegTypePaginatedList)
 async def read_leg_types(
     session: SessionDep,
     offset: Annotated[int, Query(ge=0)] = 0,
@@ -84,7 +84,7 @@ async def read_leg_type(
     return leg_type
 
 
-@router.post("/leg_types/", response_model=M2CoreLegTypeRead)
+@router.post("/leg_types", response_model=M2CoreLegTypeRead)
 async def create_leg_type(
     leg_type_create: M2CoreLegTypeCreate, session: SessionDep, _: ValidateWriteKey
 ) -> M2CoreLegType:

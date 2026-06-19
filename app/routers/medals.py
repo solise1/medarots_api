@@ -14,7 +14,7 @@ SessionDep = Annotated[AsyncSession, Depends(get_session)]
 ValidateWriteKey = Annotated[bool, Depends(validate_write_key)]
 
 
-@router.get("/medals/", response_model=MedalPaginatedList)
+@router.get("/medals", response_model=MedalPaginatedList)
 async def read_medals(
     session: SessionDep,
     offset: Annotated[int, Query(ge=0)] = 0,
@@ -42,7 +42,7 @@ async def read_medal(id: int, session: SessionDep) -> Medal:
     return medal
 
 
-@router.post("/medals/", response_model=MedalRead)
+@router.post("/medals", response_model=MedalRead)
 async def create_medal(
     medal_create: MedalCreate, session: SessionDep, _: ValidateWriteKey
 ) -> Medal:

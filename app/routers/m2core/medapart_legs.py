@@ -45,7 +45,7 @@ async def read_legs_lean(id: int, session: SessionDep) -> M2CoreLegsRead | None:
 
 
 # Endpoints
-@router.get("/medaparts/legs/", response_model=M2CoreLegsPaginatedList)
+@router.get("/medaparts/legs", response_model=M2CoreLegsPaginatedList)
 async def read_many_legs(
     session: SessionDep,
     offset: Annotated[int, Query(ge=0)] = 0,
@@ -78,7 +78,7 @@ async def read_legs(
     return legs
 
 
-@router.post("/medaparts/legs/", response_model=M2CoreLegsRead)
+@router.post("/medaparts/legs", response_model=M2CoreLegsRead)
 async def create_legs(
     legs_create: M2CoreLegsCreate, session: SessionDep, _: ValidateWriteKey
 ) -> M2CoreLegs:

@@ -45,7 +45,7 @@ async def read_arm_lean(id: int, session: SessionDep) -> M2CoreArmRead | None:
 
 
 # Endpoints
-@router.get("/medaparts/arms/", response_model=M2CoreArmPaginatedList)
+@router.get("/medaparts/arms", response_model=M2CoreArmPaginatedList)
 async def read_arms(
     session: SessionDep,
     offset: Annotated[int, Query(ge=0)] = 0,
@@ -78,7 +78,7 @@ async def read_arm(
     return arm
 
 
-@router.post("/medaparts/arms/", response_model=M2CoreArmRead)
+@router.post("/medaparts/arms", response_model=M2CoreArmRead)
 async def create_arm(
     arm_create: M2CoreArmCreate, session: SessionDep, _: ValidateWriteKey
 ) -> M2CoreArm:

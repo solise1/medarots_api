@@ -19,7 +19,7 @@ SessionDep = Annotated[AsyncSession, Depends(get_session)]
 ValidateWriteKey = Annotated[bool, Depends(validate_write_key)]
 
 
-@router.get("/actions/", response_model=ActionPaginatedList)
+@router.get("/actions", response_model=ActionPaginatedList)
 async def read_actions(
     session: SessionDep,
     offset: Annotated[int, Query(ge=0)] = 0,
@@ -47,7 +47,7 @@ async def read_action(id: int, session: SessionDep) -> Action:
     return action
 
 
-@router.post("/actions/", response_model=ActionRead)
+@router.post("/actions", response_model=ActionRead)
 async def create_action(
     action_create: ActionCreate, session: SessionDep, _: ValidateWriteKey
 ) -> Action:

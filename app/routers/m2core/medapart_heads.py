@@ -45,7 +45,7 @@ async def read_head_lean(id: int, session: SessionDep) -> M2CoreHeadRead | None:
 
 
 # Endpoints
-@router.get("/medaparts/heads/", response_model=M2CoreHeadPaginatedList)
+@router.get("/medaparts/heads", response_model=M2CoreHeadPaginatedList)
 async def read_heads(
     session: SessionDep,
     offset: Annotated[int, Query(ge=0)] = 0,
@@ -78,7 +78,7 @@ async def read_head(
     return head
 
 
-@router.post("/medaparts/heads/", response_model=M2CoreHeadRead)
+@router.post("/medaparts/heads", response_model=M2CoreHeadRead)
 async def create_head(
     head_create: M2CoreHeadCreate, session: SessionDep, _: ValidateWriteKey
 ) -> M2CoreHead:

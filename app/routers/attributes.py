@@ -19,7 +19,7 @@ SessionDep = Annotated[AsyncSession, Depends(get_session)]
 ValidateWriteKey = Annotated[bool, Depends(validate_write_key)]
 
 
-@router.get("/attributes/", response_model=AttributePaginatedList)
+@router.get("/attributes", response_model=AttributePaginatedList)
 async def read_attributes(
     session: SessionDep,
     offset: Annotated[int, Query(ge=0)] = 0,
@@ -48,7 +48,7 @@ async def read_attribute(id: int, session: SessionDep) -> Attribute:
     return attribute
 
 
-@router.post("/attributes/", response_model=AttributeRead)
+@router.post("/attributes", response_model=AttributeRead)
 async def create_attribute(
     attribute_create: AttributeCreate, session: SessionDep, _: ValidateWriteKey
 ) -> Attribute:

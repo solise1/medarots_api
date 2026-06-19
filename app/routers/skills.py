@@ -14,7 +14,7 @@ SessionDep = Annotated[AsyncSession, Depends(get_session)]
 ValidateWriteKey = Annotated[bool, Depends(validate_write_key)]
 
 
-@router.get("/skills/", response_model=SkillPaginatedList)
+@router.get("/skills", response_model=SkillPaginatedList)
 async def read_skills(
     session: SessionDep,
     offset: Annotated[int, Query(ge=0)] = 0,
@@ -42,7 +42,7 @@ async def read_skill(id: int, session: SessionDep) -> Skill:
     return skill
 
 
-@router.post("/skills/", response_model=SkillRead)
+@router.post("/skills", response_model=SkillRead)
 async def create_skill(
     skill_create: SkillCreate, session: SessionDep, _: ValidateWriteKey
 ) -> Skill:

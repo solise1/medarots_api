@@ -19,7 +19,7 @@ SessionDep = Annotated[AsyncSession, Depends(get_session)]
 ValidateWriteKey = Annotated[bool, Depends(validate_write_key)]
 
 
-@router.get("/medarots/", response_model=MedarotPaginatedList)
+@router.get("/medarots", response_model=MedarotPaginatedList)
 async def read_medarots(
     session: SessionDep,
     offset: Annotated[int, Query(ge=0)] = 0,
@@ -47,7 +47,7 @@ async def read_medarot(id: int, session: SessionDep) -> Medarot:
     return medarot
 
 
-@router.post("/medarots/", response_model=MedarotRead)
+@router.post("/medarots", response_model=MedarotRead)
 async def create_medarot(
     medarot_create: MedarotCreate, session: SessionDep, _: ValidateWriteKey
 ) -> Medarot:

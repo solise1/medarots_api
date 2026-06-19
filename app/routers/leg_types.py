@@ -19,7 +19,7 @@ SessionDep = Annotated[AsyncSession, Depends(get_session)]
 ValidateWriteKey = Annotated[bool, Depends(validate_write_key)]
 
 
-@router.get("/leg_types/", response_model=LegTypePaginatedList)
+@router.get("/leg_types", response_model=LegTypePaginatedList)
 async def read_leg_types(
     session: SessionDep,
     offset: Annotated[int, Query(ge=0)] = 0,
@@ -47,7 +47,7 @@ async def read_leg_type(id: int, session: SessionDep) -> LegType:
     return leg_type
 
 
-@router.post("/leg_types/", response_model=LegTypeRead)
+@router.post("/leg_types", response_model=LegTypeRead)
 async def create_leg_type(
     leg_type_create: LegTypeCreate, session: SessionDep, _: ValidateWriteKey
 ) -> LegType:
