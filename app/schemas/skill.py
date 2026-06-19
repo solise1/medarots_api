@@ -19,3 +19,11 @@ class SkillUpdate(SkillBase):
     name: str | None = None
     japanese: str | None = None
     english: str | None = None
+
+
+class SkillPaginatedList(BaseModel):
+    actions: list[SkillRead]
+    total: int
+    offset: int
+    limit: int
+    has_more: bool

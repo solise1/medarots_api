@@ -36,3 +36,11 @@ class M2CoreMedalUpdate(_M2CoreMedalBase):
     m2core_skill_id: int | None = None
     attribute_id: int | None = None
     medal_id: int | None = None
+
+
+class M2CoreMedalPaginatedList(BaseModel):
+    actions: list[M2CoreMedalRead]
+    total: int
+    offset: int
+    limit: int
+    has_more: bool

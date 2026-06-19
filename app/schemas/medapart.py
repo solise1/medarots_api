@@ -27,3 +27,11 @@ class MedapartUpdate(MedapartBase):
     english: str | None = None
     male: bool | None = None
     medarot_id: int | None = None
+
+
+class MedapartPaginatedList(BaseModel):
+    actions: list[MedapartRead]
+    total: int
+    offset: int
+    limit: int
+    has_more: bool

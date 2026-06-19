@@ -67,3 +67,11 @@ class M2CoreArmUpdate(BaseModel):
 
     m2core_skill_id: int | None = None
     m2core_action_id: int | None = None
+
+
+class M2CoreArmPaginatedList(BaseModel):
+    actions: list[M2CoreArmRead]
+    total: int
+    offset: int
+    limit: int
+    has_more: bool

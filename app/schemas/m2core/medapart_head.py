@@ -63,3 +63,11 @@ class M2CoreHeadUpdate(_M2CoreHeadBase):
 
     m2core_medarot_id: int | None = None
     medapart_id: int | None = None
+
+
+class M2CoreHeadPaginatedList(BaseModel):
+    actions: list[M2CoreHeadRead]
+    total: int
+    offset: int
+    limit: int
+    has_more: bool

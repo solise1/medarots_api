@@ -23,3 +23,11 @@ class MedalUpdate(MedalBase):
     name: str | None = None
     japanese: str | None = None
     english: str | None = None
+
+
+class MedalPaginatedList(BaseModel):
+    actions: list[MedalRead]
+    total: int
+    offset: int
+    limit: int
+    has_more: bool

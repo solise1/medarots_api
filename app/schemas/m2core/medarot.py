@@ -31,3 +31,11 @@ class M2CoreMedarotCreate(_M2CoreMedarotBase):
 class M2CoreMedarotUpdate(_M2CoreMedarotBase):
     model_number: str | None = None
     medarot_id: int | None = None
+
+
+class M2CoreMedarotPaginatedList(BaseModel):
+    actions: list[M2CoreMedarotRead]
+    total: int
+    offset: int
+    limit: int
+    has_more: bool

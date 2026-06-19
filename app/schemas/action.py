@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, PositiveInt
 
 
 class ActionBase(BaseModel):
@@ -11,7 +11,7 @@ class ActionBase(BaseModel):
 
 
 class ActionRead(ActionBase):
-    id: int
+    id: PositiveInt
 
 
 class ActionCreate(ActionBase):
@@ -22,3 +22,11 @@ class ActionUpdate(ActionBase):
     name: str | None = None
     japanese: str | None = None
     english: str | None = None
+
+
+class ActionPaginatedList(BaseModel):
+    actions: list[ActionRead]
+    total: int
+    offset: int
+    limit: int
+    has_more: bool

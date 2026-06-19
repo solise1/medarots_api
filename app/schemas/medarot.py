@@ -36,3 +36,11 @@ class MedarotUpdate(MedarotBase):
     motif: str | None = None
     description: str | None
     designer_id: int | None = None
+
+
+class MedarotPaginatedList(BaseModel):
+    actions: list[MedarotRead]
+    total: int
+    offset: int
+    limit: int
+    has_more: bool

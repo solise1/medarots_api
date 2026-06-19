@@ -23,3 +23,11 @@ class DesignerUpdate(DesignerBase):
     name: str | None = None
     japanese: str | None = None
     bio: str | None = None
+
+
+class DesignerPaginatedList(BaseModel):
+    actions: list[DesignerRead]
+    total: int
+    offset: int
+    limit: int
+    has_more: bool

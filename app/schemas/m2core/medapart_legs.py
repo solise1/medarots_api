@@ -60,3 +60,11 @@ class M2CoreLegsUpdate(_M2CoreLegsBase):
     medapart_id: int | None = None
 
     m2core_leg_type_id: int | None = None
+
+
+class M2CoreLegsPaginatedList(BaseModel):
+    actions: list[M2CoreLegsRead]
+    total: int
+    offset: int
+    limit: int
+    has_more: bool

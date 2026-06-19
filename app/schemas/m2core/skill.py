@@ -37,3 +37,11 @@ class M2CoreSkillUpdate(_M2CoreSkillBase):
     proximity: bool | None = None
     attack: bool | None = None
     skill_id: int | None = None
+
+
+class M2CoreSkillPaginatedList(BaseModel):
+    actions: list[M2CoreSkillRead]
+    total: int
+    offset: int
+    limit: int
+    has_more: bool

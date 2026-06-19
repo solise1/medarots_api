@@ -36,3 +36,11 @@ class M2CoreActionUpdate(BaseModel):
     passive_effect: str | None = None
 
     action_id: int | None = None
+
+
+class M2CoreActionPaginatedList(BaseModel):
+    actions: list[M2CoreActionRead]
+    total: int
+    offset: int
+    limit: int
+    has_more: bool

@@ -22,3 +22,11 @@ class AttributeUpdate(AttributeBase):
     name: str | None = None
     japanese: str | None = None
     english: str | None = None
+
+
+class AttributePaginatedList(BaseModel):
+    actions: list[AttributeRead]
+    total: int
+    offset: int
+    limit: int
+    has_more: bool

@@ -22,3 +22,11 @@ class LegTypeUpdate(LegTypeBase):
     name: str | None = None
     japanese: str | None = None
     english: str | None = None
+
+
+class LegTypePaginatedList(BaseModel):
+    actions: list[LegTypeRead]
+    total: int
+    offset: int
+    limit: int
+    has_more: bool

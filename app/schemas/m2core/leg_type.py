@@ -33,3 +33,11 @@ class M2CoreLegTypeCreate(_M2CoreLegTypeBase):
 class M2CoreLegTypeUpdate(_M2CoreLegTypeBase):
     description: str | None = None
     leg_type_id: int | None = None
+
+
+class M2CoreLegTypePaginatedList(BaseModel):
+    actions: list[M2CoreLegTypeRead]
+    total: int
+    offset: int
+    limit: int
+    has_more: bool
