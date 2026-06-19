@@ -1,4 +1,4 @@
-from typing import Annotated, Sequence
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -9,6 +9,7 @@ from app.models.m2core.medapart_arm import M2CoreArm
 from app.schemas.m2core.medapart_arm import (
     M2CoreArmCreate,
     M2CoreArmDetail,
+    M2CoreArmPaginatedList,
     M2CoreArmRead,
     M2CoreArmUpdate,
 )
@@ -44,13 +45,22 @@ async def read_arm_lean(id: int, session: SessionDep) -> M2CoreArmRead | None:
 
 
 # Endpoints
-@router.get("/medaparts/arms/", response_model=list[M2CoreArmRead])
+@router.get("/medaparts/arms/", response_model=M2CoreArmPaginatedList)
 async def read_arms(
     session: SessionDep,
-    offset: int = 0,
-    limit: Annotated[int, Query(le=120)] = 10,
-) -> Sequence[M2CoreArm]:
-    return await medapart_arm_service.get_arms(session, offset, limit)
+    offset: Annotated[int, Query(ge=0)] = 0,
+    limit: Annotated[int, Query(ge=1, le=100)] = 10,
+) -> M2CoreArmPaginatedList:
+    total, arms = await medapart_arm_service.get_arms(session, offset, limit)
+    has_more = offset + len(arms) < total
+
+    return M2CoreArmPaginatedList(
+        m2core_arms=[M2CoreArmRead.model_validate(arm) for arm in arms],
+        offset=offset,
+        limit=limit,
+        total=total,
+        has_more=has_more,
+    )
 
 
 @router.get("/medaparts/arms/{id}")

@@ -1,4 +1,4 @@
-from typing import Annotated, Sequence
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -6,7 +6,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.auth import validate_write_key
 from app.db.session import get_session
 from app.models.designer import Designer
-from app.schemas.designer import DesignerCreate, DesignerRead, DesignerUpdate
+from app.schemas.designer import (
+    DesignerCreate,
+    DesignerPaginatedList,
+    DesignerRead,
+    DesignerUpdate,
+)
 from app.services import designer_service
 
 router = APIRouter(prefix="/api/v1", tags=["designers"])
@@ -14,13 +19,22 @@ SessionDep = Annotated[AsyncSession, Depends(get_session)]
 ValidateWriteKey = Annotated[bool, Depends(validate_write_key)]
 
 
-@router.get("/designers/", response_model=list[DesignerRead])
+@router.get("/designers/", response_model=DesignerPaginatedList)
 async def read_designers(
     session: SessionDep,
-    offset: int = 0,
-    limit: Annotated[int, Query(le=120)] = 10,
-) -> Sequence[Designer]:
-    return await designer_service.get_designers(session, offset, limit)
+    offset: Annotated[int, Query(ge=0)] = 0,
+    limit: Annotated[int, Query(ge=1, le=100)] = 10,
+) -> DesignerPaginatedList:
+    total, designers = await designer_service.get_designers(session, offset, limit)
+    has_more = offset + len(designers) < total
+
+    return DesignerPaginatedList(
+        designers=[DesignerRead.model_validate(designer) for designer in designers],
+        offset=offset,
+        limit=limit,
+        total=total,
+        has_more=has_more,
+    )
 
 
 @router.get("/designers/{id}", response_model=DesignerRead)

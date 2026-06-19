@@ -1,4 +1,4 @@
-from typing import Annotated, Sequence
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -9,6 +9,7 @@ from app.models.m2core.medarot import M2CoreMedarot
 from app.schemas.m2core.medarot import (
     M2CoreMedarotCreate,
     M2CoreMedarotDetail,
+    M2CoreMedarotPaginatedList,
     M2CoreMedarotRead,
     M2CoreMedarotUpdate,
 )
@@ -46,13 +47,24 @@ async def read_medarot_lean(id: int, session: SessionDep) -> M2CoreMedarotRead |
 
 
 # Endpoints
-@router.get("/medarots/", response_model=list[M2CoreMedarotRead])
+@router.get("/medarots/", response_model=M2CoreMedarotPaginatedList)
 async def read_medarots(
     session: SessionDep,
-    offset: int = 0,
-    limit: Annotated[int, Query(le=120)] = 10,
-) -> Sequence[M2CoreMedarot]:
-    return await medarot_service.get_medarots(session, offset, limit)
+    offset: Annotated[int, Query(ge=0)] = 0,
+    limit: Annotated[int, Query(ge=1, le=100)] = 10,
+) -> M2CoreMedarotPaginatedList:
+    total, medarots = await medarot_service.get_medarots(session, offset, limit)
+    has_more = offset + len(medarots) < total
+
+    return M2CoreMedarotPaginatedList(
+        m2core_medarots=[
+            M2CoreMedarotRead.model_validate(medarot) for medarot in medarots
+        ],
+        offset=offset,
+        limit=limit,
+        total=total,
+        has_more=has_more,
+    )
 
 
 @router.get("/medarots/{id}")

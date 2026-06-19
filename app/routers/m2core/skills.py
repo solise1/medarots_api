@@ -1,4 +1,4 @@
-from typing import Annotated, Sequence
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -9,6 +9,7 @@ from app.models.m2core.skill import M2CoreSkill
 from app.schemas.m2core.skill import (
     M2CoreSkillCreate,
     M2CoreSkillDetail,
+    M2CoreSkillPaginatedList,
     M2CoreSkillRead,
     M2CoreSkillUpdate,
 )
@@ -44,13 +45,22 @@ async def read_skill_lean(id: int, session: SessionDep) -> M2CoreSkillRead | Non
 
 
 # Endpoints
-@router.get("/skills/", response_model=list[M2CoreSkillRead])
+@router.get("/skills/", response_model=M2CoreSkillPaginatedList)
 async def read_skills(
     session: SessionDep,
-    offset: int = 0,
-    limit: Annotated[int, Query(le=120)] = 10,
-) -> Sequence[M2CoreSkill]:
-    return await skill_service.get_skills(session, offset, limit)
+    offset: Annotated[int, Query(ge=0)] = 0,
+    limit: Annotated[int, Query(ge=1, le=100)] = 10,
+) -> M2CoreSkillPaginatedList:
+    total, skills = await skill_service.get_skills(session, offset, limit)
+    has_more = offset + len(skills) < total
+
+    return M2CoreSkillPaginatedList(
+        m2core_skills=[M2CoreSkillRead.model_validate(skill) for skill in skills],
+        offset=offset,
+        limit=limit,
+        total=total,
+        has_more=has_more,
+    )
 
 
 @router.get("/skills/{id}")

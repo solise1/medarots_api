@@ -1,4 +1,4 @@
-from typing import Annotated, Sequence
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -9,6 +9,7 @@ from app.models.m2core.medal import M2CoreMedal
 from app.schemas.m2core.medal import (
     M2CoreMedalCreate,
     M2CoreMedalDetail,
+    M2CoreMedalPaginatedList,
     M2CoreMedalRead,
     M2CoreMedalUpdate,
 )
@@ -44,13 +45,22 @@ async def read_medal_lean(id: int, session: SessionDep) -> M2CoreMedalRead | Non
 
 
 # Endpoints
-@router.get("/medals/", response_model=list[M2CoreMedalRead])
+@router.get("/medals/", response_model=M2CoreMedalPaginatedList)
 async def read_medals(
     session: SessionDep,
-    offset: int = 0,
-    limit: Annotated[int, Query(le=120)] = 10,
-) -> Sequence[M2CoreMedal]:
-    return await medal_service.get_medals(session, offset, limit)
+    offset: Annotated[int, Query(ge=0)] = 0,
+    limit: Annotated[int, Query(ge=1, le=100)] = 10,
+) -> M2CoreMedalPaginatedList:
+    total, medals = await medal_service.get_medals(session, offset, limit)
+    has_more = offset + len(medals) < total
+
+    return M2CoreMedalPaginatedList(
+        m2core_medals=[M2CoreMedalRead.model_validate(medal) for medal in medals],
+        offset=offset,
+        limit=limit,
+        total=total,
+        has_more=has_more,
+    )
 
 
 @router.get("/medals/{id}")

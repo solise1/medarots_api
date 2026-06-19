@@ -1,4 +1,4 @@
-from typing import Annotated, Sequence
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -6,7 +6,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.auth import validate_write_key
 from app.db.session import get_session
 from app.models.action import Action
-from app.schemas.action import ActionCreate, ActionRead, ActionUpdate
+from app.schemas.action import (
+    ActionCreate,
+    ActionPaginatedList,
+    ActionRead,
+    ActionUpdate,
+)
 from app.services import action_service
 
 router = APIRouter(prefix="/api/v1", tags=["actions"])
@@ -14,13 +19,22 @@ SessionDep = Annotated[AsyncSession, Depends(get_session)]
 ValidateWriteKey = Annotated[bool, Depends(validate_write_key)]
 
 
-@router.get("/actions/", response_model=list[ActionRead])
+@router.get("/actions/", response_model=ActionPaginatedList)
 async def read_actions(
     session: SessionDep,
-    offset: int = 0,
-    limit: Annotated[int, Query(le=120)] = 10,
-) -> Sequence[Action]:
-    return await action_service.get_actions(session, offset, limit)
+    offset: Annotated[int, Query(ge=0)] = 0,
+    limit: Annotated[int, Query(ge=1, le=100)] = 10,
+) -> ActionPaginatedList:
+    total, actions = await action_service.get_actions(session, offset, limit)
+    has_more = offset + len(actions) < total
+
+    return ActionPaginatedList(
+        actions=[ActionRead.model_validate(action) for action in actions],
+        offset=offset,
+        limit=limit,
+        total=total,
+        has_more=has_more,
+    )
 
 
 @router.get("/actions/{id}", response_model=ActionRead)

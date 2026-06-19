@@ -1,4 +1,4 @@
-from typing import Annotated, Sequence
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -6,7 +6,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.auth import validate_write_key
 from app.db.session import get_session
 from app.models.medapart import Medapart
-from app.schemas.medapart import MedapartCreate, MedapartRead, MedapartUpdate
+from app.schemas.medapart import (
+    MedapartCreate,
+    MedapartPaginatedList,
+    MedapartRead,
+    MedapartUpdate,
+)
 from app.services import medapart_service
 
 router = APIRouter(prefix="/api/v1", tags=["medaparts"])
@@ -14,13 +19,22 @@ SessionDep = Annotated[AsyncSession, Depends(get_session)]
 ValidateWriteKey = Annotated[bool, Depends(validate_write_key)]
 
 
-@router.get("/medaparts/", response_model=list[MedapartRead])
+@router.get("/medaparts/", response_model=MedapartPaginatedList)
 async def read_medaparts(
     session: SessionDep,
-    offset: int = 0,
-    limit: Annotated[int, Query(le=120)] = 10,
-) -> Sequence[Medapart]:
-    return await medapart_service.get_medaparts(session, offset, limit)
+    offset: Annotated[int, Query(ge=0)] = 0,
+    limit: Annotated[int, Query(ge=1, le=100)] = 10,
+) -> MedapartPaginatedList:
+    total, medaparts = await medapart_service.get_medaparts(session, offset, limit)
+    has_more = offset + len(medaparts) < total
+
+    return MedapartPaginatedList(
+        medaparts=[MedapartRead.model_validate(medapart) for medapart in medaparts],
+        offset=offset,
+        limit=limit,
+        total=total,
+        has_more=has_more,
+    )
 
 
 @router.get("/medaparts/{id}", response_model=MedapartRead)

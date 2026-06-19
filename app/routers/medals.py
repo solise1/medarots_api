@@ -1,4 +1,4 @@
-from typing import Annotated, Sequence
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -6,7 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.auth import validate_write_key
 from app.db.session import get_session
 from app.models.medal import Medal
-from app.schemas.medal import MedalCreate, MedalRead, MedalUpdate
+from app.schemas.medal import MedalCreate, MedalPaginatedList, MedalRead, MedalUpdate
 from app.services import medal_service
 
 router = APIRouter(prefix="/api/v1", tags=["medals"])
@@ -14,13 +14,22 @@ SessionDep = Annotated[AsyncSession, Depends(get_session)]
 ValidateWriteKey = Annotated[bool, Depends(validate_write_key)]
 
 
-@router.get("/medals/", response_model=list[MedalRead])
+@router.get("/medals/", response_model=MedalPaginatedList)
 async def read_medals(
     session: SessionDep,
-    offset: int = 0,
-    limit: Annotated[int, Query(le=120)] = 10,
-) -> Sequence[Medal]:
-    return await medal_service.get_medals(session, offset, limit)
+    offset: Annotated[int, Query(ge=0)] = 0,
+    limit: Annotated[int, Query(ge=1, le=100)] = 10,
+) -> MedalPaginatedList:
+    total, medals = await medal_service.get_medals(session, offset, limit)
+    has_more = offset + len(medals) < total
+
+    return MedalPaginatedList(
+        medals=[MedalRead.model_validate(medal) for medal in medals],
+        offset=offset,
+        limit=limit,
+        total=total,
+        has_more=has_more,
+    )
 
 
 @router.get("/medals/{id}", response_model=MedalRead)

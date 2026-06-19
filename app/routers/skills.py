@@ -1,4 +1,4 @@
-from typing import Annotated, Sequence
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -6,7 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.auth import validate_write_key
 from app.db.session import get_session
 from app.models.skill import Skill
-from app.schemas.skill import SkillCreate, SkillRead, SkillUpdate
+from app.schemas.skill import SkillCreate, SkillPaginatedList, SkillRead, SkillUpdate
 from app.services import skill_service
 
 router = APIRouter(prefix="/api/v1", tags=["skills"])
@@ -14,13 +14,22 @@ SessionDep = Annotated[AsyncSession, Depends(get_session)]
 ValidateWriteKey = Annotated[bool, Depends(validate_write_key)]
 
 
-@router.get("/skills/", response_model=list[SkillRead])
+@router.get("/skills/", response_model=SkillPaginatedList)
 async def read_skills(
     session: SessionDep,
-    offset: int = 0,
-    limit: Annotated[int, Query(le=120)] = 10,
-) -> Sequence[Skill]:
-    return await skill_service.get_skills(session, offset, limit)
+    offset: Annotated[int, Query(ge=0)] = 0,
+    limit: Annotated[int, Query(ge=1, le=100)] = 10,
+) -> SkillPaginatedList:
+    total, skills = await skill_service.get_skills(session, offset, limit)
+    has_more = offset + len(skills) < total
+
+    return SkillPaginatedList(
+        skills=[SkillRead.model_validate(skill) for skill in skills],
+        offset=offset,
+        limit=limit,
+        total=total,
+        has_more=has_more,
+    )
 
 
 @router.get("/skills/{id}", response_model=SkillRead)

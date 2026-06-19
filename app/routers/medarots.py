@@ -1,4 +1,4 @@
-from typing import Annotated, Sequence
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -6,7 +6,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.auth import validate_write_key
 from app.db.session import get_session
 from app.models.medarot import Medarot
-from app.schemas.medarot import MedarotCreate, MedarotRead, MedarotUpdate
+from app.schemas.medarot import (
+    MedarotCreate,
+    MedarotPaginatedList,
+    MedarotRead,
+    MedarotUpdate,
+)
 from app.services import medarot_service
 
 router = APIRouter(prefix="/api/v1", tags=["medarots"])
@@ -14,13 +19,22 @@ SessionDep = Annotated[AsyncSession, Depends(get_session)]
 ValidateWriteKey = Annotated[bool, Depends(validate_write_key)]
 
 
-@router.get("/medarots/", response_model=list[MedarotRead])
+@router.get("/medarots/", response_model=MedarotPaginatedList)
 async def read_medarots(
     session: SessionDep,
-    offset: int = 0,
-    limit: Annotated[int, Query(le=120)] = 10,
-) -> Sequence[Medarot]:
-    return await medarot_service.get_medarots(session, offset, limit)
+    offset: Annotated[int, Query(ge=0)] = 0,
+    limit: Annotated[int, Query(ge=1, le=100)] = 10,
+) -> MedarotPaginatedList:
+    total, medarots = await medarot_service.get_medarots(session, offset, limit)
+    has_more = offset + len(medarots) < total
+
+    return MedarotPaginatedList(
+        medarots=[MedarotRead.model_validate(medarot) for medarot in medarots],
+        offset=offset,
+        limit=limit,
+        total=total,
+        has_more=has_more,
+    )
 
 
 @router.get("/medarots/{id}", response_model=MedarotRead)

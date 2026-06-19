@@ -1,4 +1,4 @@
-from typing import Annotated, Sequence
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -6,7 +6,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.auth import validate_write_key
 from app.db.session import get_session
 from app.models.attribute import Attribute
-from app.schemas.attribute import AttributeCreate, AttributeRead, AttributeUpdate
+from app.schemas.attribute import (
+    AttributeCreate,
+    AttributePaginatedList,
+    AttributeRead,
+    AttributeUpdate,
+)
 from app.services import attribute_service
 
 router = APIRouter(prefix="/api/v1", tags=["attributes"])
@@ -14,13 +19,23 @@ SessionDep = Annotated[AsyncSession, Depends(get_session)]
 ValidateWriteKey = Annotated[bool, Depends(validate_write_key)]
 
 
-@router.get("/attributes/", response_model=list[AttributeRead])
+@router.get("/attributes/", response_model=AttributePaginatedList)
 async def read_attributes(
     session: SessionDep,
-    offset: int = 0,
-    limit: Annotated[int, Query(le=120)] = 10,
-) -> Sequence[Attribute]:
-    return await attribute_service.get_attributes(session, offset, limit)
+    offset: Annotated[int, Query(ge=0)] = 0,
+    limit: Annotated[int, Query(ge=1, le=100)] = 10,
+) -> AttributePaginatedList:
+    total, attributes = await attribute_service.get_attributes(session, offset, limit)
+    has_more = offset + len(attributes) < total
+    return AttributePaginatedList(
+        attributes=[
+            AttributeRead.model_validate(attribute) for attribute in attributes
+        ],
+        offset=offset,
+        limit=limit,
+        total=total,
+        has_more=has_more,
+    )
 
 
 @router.get("/attributes/{id}", response_model=AttributeRead)

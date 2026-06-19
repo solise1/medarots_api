@@ -1,4 +1,4 @@
-from typing import Annotated, Sequence
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -9,6 +9,7 @@ from app.models.m2core.medapart_legs import M2CoreLegs
 from app.schemas.m2core.medapart_legs import (
     M2CoreLegsCreate,
     M2CoreLegsDetail,
+    M2CoreLegsPaginatedList,
     M2CoreLegsRead,
     M2CoreLegsUpdate,
 )
@@ -44,13 +45,22 @@ async def read_legs_lean(id: int, session: SessionDep) -> M2CoreLegsRead | None:
 
 
 # Endpoints
-@router.get("/medaparts/legs/", response_model=list[M2CoreLegsRead])
+@router.get("/medaparts/legs/", response_model=M2CoreLegsPaginatedList)
 async def read_many_legs(
     session: SessionDep,
-    offset: int = 0,
-    limit: Annotated[int, Query(le=120)] = 10,
-) -> Sequence[M2CoreLegs]:
-    return await medapart_legs_service.get_many_legs(session, offset, limit)
+    offset: Annotated[int, Query(ge=0)] = 0,
+    limit: Annotated[int, Query(ge=1, le=100)] = 10,
+) -> M2CoreLegsPaginatedList:
+    total, legs = await medapart_legs_service.get_many_legs(session, offset, limit)
+    has_more = offset + len(legs) < total
+
+    return M2CoreLegsPaginatedList(
+        m2core_legs=[M2CoreLegsRead.model_validate(leg) for leg in legs],
+        offset=offset,
+        limit=limit,
+        total=total,
+        has_more=has_more,
+    )
 
 
 @router.get("/medaparts/legs/{id}")

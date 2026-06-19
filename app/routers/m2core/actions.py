@@ -1,4 +1,4 @@
-from typing import Annotated, Sequence
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -10,6 +10,7 @@ from app.schemas.action import ActionBase
 from app.schemas.m2core.action import (
     M2CoreActionCreate,
     M2CoreActionDetail,
+    M2CoreActionPaginatedList,
     M2CoreActionRead,
     M2CoreActionUpdate,
 )
@@ -44,13 +45,22 @@ async def read_action_lean(id: int, session: SessionDep) -> M2CoreActionRead | N
 
 
 # Endpoints
-@router.get("/actions/", response_model=list[M2CoreActionRead])
+@router.get("/actions/", response_model=M2CoreActionPaginatedList)
 async def read_actions(
     session: SessionDep,
-    offset: int = 0,
-    limit: Annotated[int, Query(le=120)] = 10,
-) -> Sequence[M2CoreAction]:
-    return await action_service.get_actions(session, offset, limit)
+    offset: Annotated[int, Query(ge=0)] = 0,
+    limit: Annotated[int, Query(ge=1, le=100)] = 10,
+) -> M2CoreActionPaginatedList:
+    total, actions = await action_service.get_actions(session, offset, limit)
+    has_more = offset + len(actions) < total
+
+    return M2CoreActionPaginatedList(
+        m2core_actions=[M2CoreActionRead.model_validate(action) for action in actions],
+        offset=offset,
+        limit=limit,
+        total=total,
+        has_more=has_more,
+    )
 
 
 @router.get("/actions/{id}")

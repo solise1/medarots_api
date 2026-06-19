@@ -1,4 +1,4 @@
-from typing import Annotated, Sequence
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -9,6 +9,7 @@ from app.models.m2core.medapart_head import M2CoreHead
 from app.schemas.m2core.medapart_head import (
     M2CoreHeadCreate,
     M2CoreHeadDetail,
+    M2CoreHeadPaginatedList,
     M2CoreHeadRead,
     M2CoreHeadUpdate,
 )
@@ -44,13 +45,22 @@ async def read_head_lean(id: int, session: SessionDep) -> M2CoreHeadRead | None:
 
 
 # Endpoints
-@router.get("/medaparts/heads/", response_model=list[M2CoreHeadRead])
+@router.get("/medaparts/heads/", response_model=M2CoreHeadPaginatedList)
 async def read_heads(
     session: SessionDep,
-    offset: int = 0,
-    limit: Annotated[int, Query(le=120)] = 10,
-) -> Sequence[M2CoreHead]:
-    return await medapart_head_service.get_heads(session, offset, limit)
+    offset: Annotated[int, Query(ge=0)] = 0,
+    limit: Annotated[int, Query(ge=1, le=100)] = 10,
+) -> M2CoreHeadPaginatedList:
+    total, heads = await medapart_head_service.get_heads(session, offset, limit)
+    has_more = offset + len(heads) < total
+
+    return M2CoreHeadPaginatedList(
+        m2core_heads=[M2CoreHeadRead.model_validate(head) for head in heads],
+        offset=offset,
+        limit=limit,
+        total=total,
+        has_more=has_more,
+    )
 
 
 @router.get("/medaparts/heads/{id}")

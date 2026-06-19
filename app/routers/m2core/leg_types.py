@@ -1,4 +1,4 @@
-from typing import Annotated, Sequence
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -10,6 +10,7 @@ from app.schemas.leg_type import LegTypeBase
 from app.schemas.m2core.leg_type import (
     M2CoreLegTypeCreate,
     M2CoreLegTypeDetail,
+    M2CoreLegTypePaginatedList,
     M2CoreLegTypeRead,
     M2CoreLegTypeUpdate,
 )
@@ -48,13 +49,24 @@ async def read_leg_type_lean(id: int, session: SessionDep) -> M2CoreLegTypeRead 
 
 
 # Endpoints
-@router.get("/leg_types/", response_model=list[M2CoreLegTypeRead])
+@router.get("/leg_types/", response_model=M2CoreLegTypePaginatedList)
 async def read_leg_types(
     session: SessionDep,
-    offset: int = 0,
-    limit: Annotated[int, Query(le=120)] = 10,
-) -> Sequence[M2CoreLegType]:
-    return await leg_type_service.get_leg_types(session, offset, limit)
+    offset: Annotated[int, Query(ge=0)] = 0,
+    limit: Annotated[int, Query(ge=1, le=100)] = 10,
+) -> M2CoreLegTypePaginatedList:
+    total, leg_types = await leg_type_service.get_leg_types(session, offset, limit)
+    has_more = offset + len(leg_types) < total
+
+    return M2CoreLegTypePaginatedList(
+        m2core_leg_types=[
+            M2CoreLegTypeRead.model_validate(leg_type) for leg_type in leg_types
+        ],
+        offset=offset,
+        limit=limit,
+        total=total,
+        has_more=has_more,
+    )
 
 
 @router.get("/leg_types/{id}")
