@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field, PositiveInt
+from pydantic import BaseModel, Field, NonNegativeInt, PositiveInt
 
 
 class SkillBase(BaseModel):
@@ -21,7 +21,7 @@ class SkillUpdate(SkillBase):
 
 class SkillPaginatedList(BaseModel):
     skills: list[SkillRead]
-    total: int
-    offset: int
-    limit: int
+    total: NonNegativeInt
+    offset: NonNegativeInt
+    limit: NonNegativeInt
     has_more: bool

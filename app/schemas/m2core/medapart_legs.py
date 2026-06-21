@@ -1,6 +1,6 @@
-from pydantic import BaseModel, Field, PositiveInt, model_validator
+from pydantic import BaseModel, Field, NonNegativeInt, PositiveInt, model_validator
 
-from app.schemas.medapart import MedapartBase as GeneralMedapartBase
+from app.schemas.medapart import MedapartRead
 
 
 class _M2CoreLegsBase(BaseModel):
@@ -29,9 +29,13 @@ class M2CoreLegsRead(_M2CoreLegsBase):
     medapart_id: PositiveInt
 
 
+class _M2CoreLegsData(_M2CoreLegsBase):
+    id: PositiveInt
+
+
 class M2CoreLegsDetail(BaseModel):
-    m2core_legs_data: M2CoreLegsRead
-    general_medapart_data: GeneralMedapartBase
+    m2core_legs_data: _M2CoreLegsData
+    general_medapart_data: MedapartRead
 
 
 class M2CoreLegsCreate(_M2CoreLegsBase):
@@ -66,7 +70,7 @@ class M2CoreLegsUpdate(_M2CoreLegsBase):
 
 class M2CoreLegsPaginatedList(BaseModel):
     m2core_legs: list[M2CoreLegsRead]
-    total: int
-    offset: int
-    limit: int
+    total: NonNegativeInt
+    offset: NonNegativeInt
+    limit: NonNegativeInt
     has_more: bool

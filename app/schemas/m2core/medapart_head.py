@@ -1,6 +1,6 @@
-from pydantic import BaseModel, Field, PositiveInt, model_validator
+from pydantic import BaseModel, Field, NonNegativeInt, PositiveInt, model_validator
 
-from app.schemas.medapart import MedapartBase as GeneralMedapartBase
+from app.schemas.medapart import MedapartRead
 
 
 class _M2CoreHeadBase(BaseModel):
@@ -31,9 +31,13 @@ class M2CoreHeadRead(_M2CoreHeadBase):
     medapart_id: PositiveInt
 
 
+class _M2CoreHeadData(_M2CoreHeadBase):
+    id: PositiveInt
+
+
 class M2CoreHeadDetail(BaseModel):
-    m2core_head_data: M2CoreHeadRead
-    general_medapart_data: GeneralMedapartBase
+    m2core_head_data: _M2CoreHeadData
+    general_medapart_data: MedapartRead
 
 
 class M2CoreHeadCreate(_M2CoreHeadBase):
@@ -69,7 +73,7 @@ class M2CoreHeadUpdate(_M2CoreHeadBase):
 
 class M2CoreHeadPaginatedList(BaseModel):
     m2core_heads: list[M2CoreHeadRead]
-    total: int
-    offset: int
-    limit: int
+    total: NonNegativeInt
+    offset: NonNegativeInt
+    limit: NonNegativeInt
     has_more: bool

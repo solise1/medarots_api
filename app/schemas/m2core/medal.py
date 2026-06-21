@@ -1,6 +1,6 @@
-from pydantic import BaseModel, Field, PositiveInt, model_validator
+from pydantic import BaseModel, Field, NonNegativeInt, PositiveInt, model_validator
 
-from app.schemas.medal import MedalBase
+from app.schemas.medal import MedalRead
 
 
 class _M2CoreMedalBase(BaseModel):
@@ -22,9 +22,13 @@ class M2CoreMedalRead(_M2CoreMedalBase):
     medal_id: PositiveInt
 
 
+class _M2CoreMedalData(_M2CoreMedalBase):
+    id: PositiveInt
+
+
 class M2CoreMedalDetail(BaseModel):
-    m2core_medal_data: M2CoreMedalRead
-    general_medal_data: MedalBase
+    m2core_medal_data: _M2CoreMedalData
+    general_medal_data: MedalRead
 
 
 class M2CoreMedalCreate(_M2CoreMedalBase):
@@ -49,7 +53,7 @@ class M2CoreMedalUpdate(_M2CoreMedalBase):
 
 class M2CoreMedalPaginatedList(BaseModel):
     m2core_medals: list[M2CoreMedalRead]
-    total: int
-    offset: int
-    limit: int
+    total: NonNegativeInt
+    offset: NonNegativeInt
+    limit: NonNegativeInt
     has_more: bool

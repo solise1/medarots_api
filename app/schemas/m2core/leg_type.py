@@ -1,6 +1,6 @@
-from pydantic import BaseModel, Field, PositiveInt, model_validator
+from pydantic import BaseModel, Field, NonNegativeInt, PositiveInt, model_validator
 
-from app.schemas.leg_type import LegTypeBase
+from app.schemas.leg_type import LegTypeRead
 
 
 class _M2CoreLegTypeBase(BaseModel):
@@ -15,9 +15,13 @@ class M2CoreLegTypeRead(_M2CoreLegTypeBase):
     leg_type_id: PositiveInt
 
 
+class _M2CoreLegTypeData(_M2CoreLegTypeBase):
+    id: PositiveInt
+
+
 class M2CoreLegTypeDetail(BaseModel):
-    m2core_leg_type_data: M2CoreLegTypeRead
-    general_leg_type_data: LegTypeBase
+    m2core_leg_type_data: _M2CoreLegTypeData
+    general_leg_type_data: LegTypeRead
 
 
 class M2CoreLegTypeCreate(_M2CoreLegTypeBase):
@@ -39,7 +43,7 @@ class M2CoreLegTypeUpdate(_M2CoreLegTypeBase):
 
 class M2CoreLegTypePaginatedList(BaseModel):
     m2core_leg_types: list[M2CoreLegTypeRead]
-    total: int
-    offset: int
-    limit: int
+    total: NonNegativeInt
+    offset: NonNegativeInt
+    limit: NonNegativeInt
     has_more: bool

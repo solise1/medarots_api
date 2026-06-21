@@ -1,6 +1,6 @@
-from pydantic import BaseModel, Field, PositiveInt, model_validator
+from pydantic import BaseModel, Field, NonNegativeInt, PositiveInt, model_validator
 
-from app.schemas.medarot import MedarotBase
+from app.schemas.medarot import MedarotRead
 
 
 class _M2CoreMedarotBase(BaseModel):
@@ -13,9 +13,13 @@ class M2CoreMedarotRead(_M2CoreMedarotBase):
     medarot_id: PositiveInt
 
 
+class _M2CoreMedarotData(_M2CoreMedarotBase):
+    id: PositiveInt
+
+
 class M2CoreMedarotDetail(BaseModel):
-    m2core_medarot_data: M2CoreMedarotRead
-    general_medarot_data: MedarotBase
+    m2core_medarot_data: _M2CoreMedarotData
+    general_medarot_data: MedarotRead
 
 
 class M2CoreMedarotCreate(_M2CoreMedarotBase):
@@ -37,7 +41,7 @@ class M2CoreMedarotUpdate(_M2CoreMedarotBase):
 
 class M2CoreMedarotPaginatedList(BaseModel):
     m2core_medarots: list[M2CoreMedarotRead]
-    total: int
-    offset: int
-    limit: int
+    total: NonNegativeInt
+    offset: NonNegativeInt
+    limit: NonNegativeInt
     has_more: bool

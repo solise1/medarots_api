@@ -1,6 +1,6 @@
-from pydantic import BaseModel, Field, PositiveInt, model_validator
+from pydantic import BaseModel, Field, NonNegativeInt, PositiveInt, model_validator
 
-from app.schemas.action import ActionBase
+from app.schemas.action import ActionRead
 
 
 class _M2CoreActionBase(BaseModel):
@@ -14,9 +14,13 @@ class M2CoreActionRead(_M2CoreActionBase):
     action_id: PositiveInt
 
 
+class _M2CoreActionData(_M2CoreActionBase):
+    id: PositiveInt
+
+
 class M2CoreActionDetail(BaseModel):
-    m2core_action_data: M2CoreActionRead
-    general_action_data: ActionBase
+    m2core_action_data: _M2CoreActionData
+    general_action_data: ActionRead
 
 
 class M2CoreActionCreate(_M2CoreActionBase):
@@ -40,7 +44,7 @@ class M2CoreActionUpdate(BaseModel):
 
 class M2CoreActionPaginatedList(BaseModel):
     m2core_actions: list[M2CoreActionRead]
-    total: int
-    offset: int
-    limit: int
+    total: NonNegativeInt
+    offset: NonNegativeInt
+    limit: NonNegativeInt
     has_more: bool

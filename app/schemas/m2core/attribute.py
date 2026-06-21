@@ -1,6 +1,6 @@
-from pydantic import BaseModel, Field, PositiveInt, model_validator
+from pydantic import BaseModel, Field, NonNegativeInt, PositiveInt, model_validator
 
-from app.schemas.attribute import AttributeBase
+from app.schemas.attribute import AttributeRead
 
 
 class _M2CoreAttributeBase(BaseModel):
@@ -12,9 +12,13 @@ class M2CoreAttributeRead(_M2CoreAttributeBase):
     attribute_id: PositiveInt
 
 
+class _M2CoreAttributeData(_M2CoreAttributeBase):
+    id: PositiveInt
+
+
 class M2CoreAttributeDetail(BaseModel):
-    m2core_attribute_data: M2CoreAttributeRead
-    general_attribute_data: AttributeBase
+    m2core_attribute_data: _M2CoreAttributeData
+    general_attribute_data: AttributeRead
 
 
 class M2CoreAttributeCreate(_M2CoreAttributeBase):
@@ -36,7 +40,7 @@ class M2CoreAttributeUpdate(BaseModel):
 
 class M2CoreAttributePaginatedList(BaseModel):
     m2core_attributes: list[M2CoreAttributeRead]
-    total: int
-    offset: int
-    limit: int
+    total: NonNegativeInt
+    offset: NonNegativeInt
+    limit: NonNegativeInt
     has_more: bool

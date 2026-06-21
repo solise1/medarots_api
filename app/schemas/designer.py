@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field, PositiveInt
+from pydantic import BaseModel, Field, NonNegativeInt, PositiveInt
 
 
 class DesignerBase(BaseModel):
@@ -27,7 +27,7 @@ class DesignerUpdate(DesignerBase):
 
 class DesignerPaginatedList(BaseModel):
     designers: list[DesignerRead]
-    total: int
-    offset: int
-    limit: int
+    total: NonNegativeInt
+    offset: NonNegativeInt
+    limit: NonNegativeInt
     has_more: bool

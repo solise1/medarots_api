@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field, PositiveInt
+from pydantic import BaseModel, Field, NonNegativeInt, PositiveInt
 
 
 class AttributeBase(BaseModel):
@@ -21,7 +21,7 @@ class AttributeUpdate(AttributeBase):
 
 class AttributePaginatedList(BaseModel):
     attributes: list[AttributeRead]
-    total: int
-    offset: int
-    limit: int
+    total: NonNegativeInt
+    offset: NonNegativeInt
+    limit: NonNegativeInt
     has_more: bool

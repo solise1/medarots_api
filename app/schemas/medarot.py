@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field, PositiveInt
+from pydantic import BaseModel, Field, NonNegativeInt, PositiveInt
 
 
 class MedarotBase(BaseModel):
@@ -34,7 +34,7 @@ class MedarotUpdate(MedarotBase):
 
 class MedarotPaginatedList(BaseModel):
     medarots: list[MedarotRead]
-    total: int
-    offset: int
-    limit: int
+    total: NonNegativeInt
+    offset: NonNegativeInt
+    limit: NonNegativeInt
     has_more: bool

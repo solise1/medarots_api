@@ -1,6 +1,6 @@
-from pydantic import BaseModel, Field, PositiveInt, model_validator
+from pydantic import BaseModel, Field, NonNegativeInt, PositiveInt, model_validator
 
-from app.schemas.skill import SkillBase
+from app.schemas.skill import SkillRead
 
 
 class _M2CoreSkillBase(BaseModel):
@@ -17,9 +17,13 @@ class M2CoreSkillRead(_M2CoreSkillBase):
     skill_id: PositiveInt
 
 
+class _M2CoreSkillData(_M2CoreSkillBase):
+    id: PositiveInt
+
+
 class M2CoreSkillDetail(BaseModel):
-    m2core_skill_data: M2CoreSkillRead
-    general_skill_data: SkillBase
+    m2core_skill_data: _M2CoreSkillData
+    general_skill_data: SkillRead
 
 
 class M2CoreSkillCreate(_M2CoreSkillBase):
@@ -43,7 +47,7 @@ class M2CoreSkillUpdate(_M2CoreSkillBase):
 
 class M2CoreSkillPaginatedList(BaseModel):
     m2core_skills: list[M2CoreSkillRead]
-    total: int
-    offset: int
-    limit: int
+    total: NonNegativeInt
+    offset: NonNegativeInt
+    limit: NonNegativeInt
     has_more: bool
