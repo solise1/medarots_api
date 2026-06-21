@@ -8,12 +8,13 @@ from app.db.session import get_session
 from app.models.m2core.medapart_arm import M2CoreArm
 from app.schemas.m2core.medapart_arm import (
     M2CoreArmCreate,
+    M2CoreArmData,
     M2CoreArmDetail,
     M2CoreArmPaginatedList,
     M2CoreArmRead,
     M2CoreArmUpdate,
 )
-from app.schemas.medapart import MedapartBase
+from app.schemas.medapart import MedapartRead
 from app.services.m2core import medapart_arm_service
 from app.services.m2core.internal_dependencies import DependencyNotFoundError
 
@@ -29,8 +30,8 @@ async def read_arm_detail(id: int, session: SessionDep) -> M2CoreArmDetail | Non
     if arm is None:
         return
 
-    m2core = M2CoreArmRead.model_validate(arm)
-    general = MedapartBase.model_validate(arm.medapart)
+    m2core = M2CoreArmData.model_validate(arm)
+    general = MedapartRead.model_validate(arm.medapart)
 
     return M2CoreArmDetail(m2core_arm_data=m2core, general_medapart_data=general)
 

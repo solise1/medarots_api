@@ -6,9 +6,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.auth import validate_write_key
 from app.db.session import get_session
 from app.models.m2core.action import M2CoreAction
-from app.schemas.action import ActionBase
+from app.schemas.action import ActionRead
 from app.schemas.m2core.action import (
     M2CoreActionCreate,
+    M2CoreActionData,
     M2CoreActionDetail,
     M2CoreActionPaginatedList,
     M2CoreActionRead,
@@ -29,8 +30,8 @@ async def read_action_detail(id: int, session: SessionDep) -> M2CoreActionDetail
     if action is None:
         return
 
-    m2core = M2CoreActionRead.model_validate(action)
-    general = ActionBase.model_validate(action.action)
+    m2core = M2CoreActionData.model_validate(action)
+    general = ActionRead.model_validate(action.action)
 
     return M2CoreActionDetail(m2core_action_data=m2core, general_action_data=general)
 

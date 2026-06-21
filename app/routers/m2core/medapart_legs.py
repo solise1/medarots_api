@@ -8,12 +8,13 @@ from app.db.session import get_session
 from app.models.m2core.medapart_legs import M2CoreLegs
 from app.schemas.m2core.medapart_legs import (
     M2CoreLegsCreate,
+    M2CoreLegsData,
     M2CoreLegsDetail,
     M2CoreLegsPaginatedList,
     M2CoreLegsRead,
     M2CoreLegsUpdate,
 )
-from app.schemas.medapart import MedapartBase
+from app.schemas.medapart import MedapartRead
 from app.services.m2core import medapart_legs_service
 from app.services.m2core.internal_dependencies import DependencyNotFoundError
 
@@ -29,8 +30,8 @@ async def read_legs_detail(id: int, session: SessionDep) -> M2CoreLegsDetail | N
     if legs is None:
         return
 
-    m2core = M2CoreLegsRead.model_validate(legs)
-    general = MedapartBase.model_validate(legs.medapart)
+    m2core = M2CoreLegsData.model_validate(legs)
+    general = MedapartRead.model_validate(legs.medapart)
 
     return M2CoreLegsDetail(m2core_legs_data=m2core, general_medapart_data=general)
 

@@ -8,12 +8,13 @@ from app.db.session import get_session
 from app.models.m2core.medal import M2CoreMedal
 from app.schemas.m2core.medal import (
     M2CoreMedalCreate,
+    M2CoreMedalData,
     M2CoreMedalDetail,
     M2CoreMedalPaginatedList,
     M2CoreMedalRead,
     M2CoreMedalUpdate,
 )
-from app.schemas.medal import MedalBase
+from app.schemas.medal import MedalRead
 from app.services.m2core import medal_service
 from app.services.m2core.internal_dependencies import DependencyNotFoundError
 
@@ -29,8 +30,8 @@ async def read_medal_detail(id: int, session: SessionDep) -> M2CoreMedalDetail |
     if medal is None:
         return
 
-    m2core = M2CoreMedalRead.model_validate(medal)
-    general = MedalBase.model_validate(medal.medal)
+    m2core = M2CoreMedalData.model_validate(medal)
+    general = MedalRead.model_validate(medal.medal)
 
     return M2CoreMedalDetail(m2core_medal_data=m2core, general_medal_data=general)
 

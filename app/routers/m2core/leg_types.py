@@ -6,9 +6,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.auth import validate_write_key
 from app.db.session import get_session
 from app.models.m2core.leg_type import M2CoreLegType
-from app.schemas.leg_type import LegTypeBase
+from app.schemas.leg_type import LegTypeRead
 from app.schemas.m2core.leg_type import (
     M2CoreLegTypeCreate,
+    M2CoreLegTypeData,
     M2CoreLegTypeDetail,
     M2CoreLegTypePaginatedList,
     M2CoreLegTypeRead,
@@ -31,8 +32,8 @@ async def read_leg_type_detail(
     if leg_type is None:
         return
 
-    m2core = M2CoreLegTypeRead.model_validate(leg_type)
-    general = LegTypeBase.model_validate(leg_type.leg_type)
+    m2core = M2CoreLegTypeData.model_validate(leg_type)
+    general = LegTypeRead.model_validate(leg_type.leg_type)
 
     return M2CoreLegTypeDetail(
         m2core_leg_type_data=m2core, general_leg_type_data=general

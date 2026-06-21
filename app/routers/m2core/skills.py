@@ -8,12 +8,13 @@ from app.db.session import get_session
 from app.models.m2core.skill import M2CoreSkill
 from app.schemas.m2core.skill import (
     M2CoreSkillCreate,
+    M2CoreSkillData,
     M2CoreSkillDetail,
     M2CoreSkillPaginatedList,
     M2CoreSkillRead,
     M2CoreSkillUpdate,
 )
-from app.schemas.skill import SkillBase
+from app.schemas.skill import SkillRead
 from app.services.m2core import skill_service
 from app.services.m2core.internal_dependencies import DependencyNotFoundError
 
@@ -29,8 +30,8 @@ async def read_skill_detail(id: int, session: SessionDep) -> M2CoreSkillDetail |
     if skill is None:
         return
 
-    m2core = M2CoreSkillRead.model_validate(skill)
-    general = SkillBase.model_validate(skill.skill)
+    m2core = M2CoreSkillData.model_validate(skill)
+    general = SkillRead.model_validate(skill.skill)
 
     return M2CoreSkillDetail(m2core_skill_data=m2core, general_skill_data=general)
 

@@ -8,12 +8,13 @@ from app.db.session import get_session
 from app.models.m2core.medarot import M2CoreMedarot
 from app.schemas.m2core.medarot import (
     M2CoreMedarotCreate,
+    M2CoreMedarotData,
     M2CoreMedarotDetail,
     M2CoreMedarotPaginatedList,
     M2CoreMedarotRead,
     M2CoreMedarotUpdate,
 )
-from app.schemas.medarot import MedarotBase
+from app.schemas.medarot import MedarotRead
 from app.services.m2core import medarot_service
 from app.services.m2core.internal_dependencies import DependencyNotFoundError
 
@@ -31,8 +32,8 @@ async def read_medarot_detail(
     if medarot is None:
         return
 
-    m2core = M2CoreMedarotRead.model_validate(medarot)
-    general = MedarotBase.model_validate(medarot.medarot)
+    m2core = M2CoreMedarotData.model_validate(medarot)
+    general = MedarotRead.model_validate(medarot.medarot)
 
     return M2CoreMedarotDetail(m2core_medarot_data=m2core, general_medarot_data=general)
 

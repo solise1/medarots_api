@@ -8,12 +8,13 @@ from app.db.session import get_session
 from app.models.m2core.medapart_head import M2CoreHead
 from app.schemas.m2core.medapart_head import (
     M2CoreHeadCreate,
+    M2CoreHeadData,
     M2CoreHeadDetail,
     M2CoreHeadPaginatedList,
     M2CoreHeadRead,
     M2CoreHeadUpdate,
 )
-from app.schemas.medapart import MedapartBase
+from app.schemas.medapart import MedapartRead
 from app.services.m2core import medapart_head_service
 from app.services.m2core.internal_dependencies import DependencyNotFoundError
 
@@ -29,8 +30,8 @@ async def read_head_detail(id: int, session: SessionDep) -> M2CoreHeadDetail | N
     if head is None:
         return
 
-    m2core = M2CoreHeadRead.model_validate(head)
-    general = MedapartBase.model_validate(head.medapart)
+    m2core = M2CoreHeadData.model_validate(head)
+    general = MedapartRead.model_validate(head.medapart)
 
     return M2CoreHeadDetail(m2core_head_data=m2core, general_medapart_data=general)
 
