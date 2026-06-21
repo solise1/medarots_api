@@ -30,6 +30,9 @@ class M2CoreMedal(BaseModel):
 
     ingame_name: Mapped[str] = mapped_column(String(30), index=True, unique=True)
     compatibility_bonus: Mapped[int]
+    letter: Mapped[str | None] = mapped_column(
+        String(1), index=True, unique=True, nullable=True
+    )
 
     m2core_attribute_id: Mapped[int | None] = mapped_column(
         ForeignKey("m2core_attribute.id"), nullable=True
