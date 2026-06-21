@@ -31,12 +31,12 @@ class M2CoreHeadRead(_M2CoreHeadBase):
     medapart_id: PositiveInt
 
 
-class _M2CoreHeadData(_M2CoreHeadBase):
+class M2CoreHeadData(_M2CoreHeadBase):
     id: PositiveInt
 
 
 class M2CoreHeadDetail(BaseModel):
-    m2core_head_data: _M2CoreHeadData
+    m2core_head_data: M2CoreHeadData
     general_medapart_data: MedapartRead
 
 

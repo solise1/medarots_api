@@ -12,12 +12,12 @@ class M2CoreAttributeRead(_M2CoreAttributeBase):
     attribute_id: PositiveInt
 
 
-class _M2CoreAttributeData(_M2CoreAttributeBase):
+class M2CoreAttributeData(_M2CoreAttributeBase):
     id: PositiveInt
 
 
 class M2CoreAttributeDetail(BaseModel):
-    m2core_attribute_data: _M2CoreAttributeData
+    m2core_attribute_data: M2CoreAttributeData
     general_attribute_data: AttributeRead
 
 

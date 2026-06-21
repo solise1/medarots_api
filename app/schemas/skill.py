@@ -1,20 +1,20 @@
 from pydantic import BaseModel, Field, NonNegativeInt, PositiveInt
 
 
-class SkillBase(BaseModel):
+class _SkillBase(BaseModel):
     name: str = Field(title="Name", examples=["Strike"])
     japanese: str = Field(examples=["なぐる"])
 
 
-class SkillRead(SkillBase):
+class SkillRead(_SkillBase):
     id: PositiveInt
 
 
-class SkillCreate(SkillBase):
+class SkillCreate(_SkillBase):
     pass
 
 
-class SkillUpdate(SkillBase):
+class SkillUpdate(_SkillBase):
     name: str | None = None
     japanese: str | None = None
 

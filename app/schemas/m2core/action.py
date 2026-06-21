@@ -14,12 +14,12 @@ class M2CoreActionRead(_M2CoreActionBase):
     action_id: PositiveInt
 
 
-class _M2CoreActionData(_M2CoreActionBase):
+class M2CoreActionData(_M2CoreActionBase):
     id: PositiveInt
 
 
 class M2CoreActionDetail(BaseModel):
-    m2core_action_data: _M2CoreActionData
+    m2core_action_data: M2CoreActionData
     general_action_data: ActionRead
 
 

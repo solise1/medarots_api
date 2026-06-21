@@ -13,12 +13,12 @@ class M2CoreMedarotRead(_M2CoreMedarotBase):
     medarot_id: PositiveInt
 
 
-class _M2CoreMedarotData(_M2CoreMedarotBase):
+class M2CoreMedarotData(_M2CoreMedarotBase):
     id: PositiveInt
 
 
 class M2CoreMedarotDetail(BaseModel):
-    m2core_medarot_data: _M2CoreMedarotData
+    m2core_medarot_data: M2CoreMedarotData
     general_medarot_data: MedarotRead
 
 

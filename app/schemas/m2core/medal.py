@@ -22,12 +22,12 @@ class M2CoreMedalRead(_M2CoreMedalBase):
     medal_id: PositiveInt
 
 
-class _M2CoreMedalData(_M2CoreMedalBase):
+class M2CoreMedalData(_M2CoreMedalBase):
     id: PositiveInt
 
 
 class M2CoreMedalDetail(BaseModel):
-    m2core_medal_data: _M2CoreMedalData
+    m2core_medal_data: M2CoreMedalData
     general_medal_data: MedalRead
 
 

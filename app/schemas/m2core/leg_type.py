@@ -15,12 +15,12 @@ class M2CoreLegTypeRead(_M2CoreLegTypeBase):
     leg_type_id: PositiveInt
 
 
-class _M2CoreLegTypeData(_M2CoreLegTypeBase):
+class M2CoreLegTypeData(_M2CoreLegTypeBase):
     id: PositiveInt
 
 
 class M2CoreLegTypeDetail(BaseModel):
-    m2core_leg_type_data: _M2CoreLegTypeData
+    m2core_leg_type_data: M2CoreLegTypeData
     general_leg_type_data: LegTypeRead
 
 

@@ -1,20 +1,20 @@
 from pydantic import BaseModel, Field, NonNegativeInt, PositiveInt
 
 
-class MedalBase(BaseModel):
+class _MedalBase(BaseModel):
     name: str = Field(examples=["Kraken"])
     japanese: str = Field(examples=["クラーケン"])
 
 
-class MedalRead(MedalBase):
+class MedalRead(_MedalBase):
     id: PositiveInt
 
 
-class MedalCreate(MedalBase):
+class MedalCreate(_MedalBase):
     pass
 
 
-class MedalUpdate(MedalBase):
+class MedalUpdate(_MedalBase):
     name: str | None = None
     japanese: str | None = None
 

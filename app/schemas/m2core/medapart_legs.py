@@ -29,12 +29,12 @@ class M2CoreLegsRead(_M2CoreLegsBase):
     medapart_id: PositiveInt
 
 
-class _M2CoreLegsData(_M2CoreLegsBase):
+class M2CoreLegsData(_M2CoreLegsBase):
     id: PositiveInt
 
 
 class M2CoreLegsDetail(BaseModel):
-    m2core_legs_data: _M2CoreLegsData
+    m2core_legs_data: M2CoreLegsData
     general_medapart_data: MedapartRead
 
 

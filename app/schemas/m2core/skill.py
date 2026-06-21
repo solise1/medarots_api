@@ -17,12 +17,12 @@ class M2CoreSkillRead(_M2CoreSkillBase):
     skill_id: PositiveInt
 
 
-class _M2CoreSkillData(_M2CoreSkillBase):
+class M2CoreSkillData(_M2CoreSkillBase):
     id: PositiveInt
 
 
 class M2CoreSkillDetail(BaseModel):
-    m2core_skill_data: _M2CoreSkillData
+    m2core_skill_data: M2CoreSkillData
     general_skill_data: SkillRead
 
 

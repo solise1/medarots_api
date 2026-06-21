@@ -1,20 +1,20 @@
 from pydantic import BaseModel, Field, NonNegativeInt, PositiveInt
 
 
-class LegTypeBase(BaseModel):
+class _LegTypeBase(BaseModel):
     name: str = Field(examples=["Flying"])
     japanese: str = Field(examples=["飛行"])
 
 
-class LegTypeRead(LegTypeBase):
+class LegTypeRead(_LegTypeBase):
     id: PositiveInt
 
 
-class LegTypeCreate(LegTypeBase):
+class LegTypeCreate(_LegTypeBase):
     pass
 
 
-class LegTypeUpdate(LegTypeBase):
+class LegTypeUpdate(_LegTypeBase):
     name: str | None = None
     japanese: str | None = None
 

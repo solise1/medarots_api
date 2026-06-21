@@ -1,7 +1,7 @@
 from pydantic import BaseModel, Field, NonNegativeInt, PositiveInt
 
 
-class DesignerBase(BaseModel):
+class _DesignerBase(BaseModel):
     name: str = Field(examples=["Rin Horuma"])
     japanese: str = Field(examples=["ほるまりん"])
     bio: str = Field(
@@ -11,15 +11,15 @@ class DesignerBase(BaseModel):
     )
 
 
-class DesignerRead(DesignerBase):
+class DesignerRead(_DesignerBase):
     id: PositiveInt
 
 
-class DesignerCreate(DesignerBase):
+class DesignerCreate(_DesignerBase):
     pass
 
 
-class DesignerUpdate(DesignerBase):
+class DesignerUpdate(_DesignerBase):
     name: str | None = None
     japanese: str | None = None
     bio: str | None = None

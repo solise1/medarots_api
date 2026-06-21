@@ -1,20 +1,20 @@
 from pydantic import BaseModel, Field, NonNegativeInt, PositiveInt
 
 
-class AttributeBase(BaseModel):
+class _AttributeBase(BaseModel):
     name: str = Field(examples=["Fight"])
     japanese: str = Field(examples=["かくとう"])
 
 
-class AttributeRead(AttributeBase):
+class AttributeRead(_AttributeBase):
     id: PositiveInt
 
 
-class AttributeCreate(AttributeBase):
+class AttributeCreate(_AttributeBase):
     pass
 
 
-class AttributeUpdate(AttributeBase):
+class AttributeUpdate(_AttributeBase):
     name: str | None = None
     japanese: str | None = None
 

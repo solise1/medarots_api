@@ -1,7 +1,7 @@
 from pydantic import BaseModel, Field, NonNegativeInt, PositiveInt
 
 
-class MedarotBase(BaseModel):
+class _MedarotBase(BaseModel):
     name: str = Field(examples=["Gaufbullet"])
     japanese: str = Field(examples=["ゴーフバレット"])
     male: bool
@@ -15,15 +15,15 @@ class MedarotBase(BaseModel):
     designer_id: PositiveInt | None = None
 
 
-class MedarotRead(MedarotBase):
+class MedarotRead(_MedarotBase):
     id: PositiveInt
 
 
-class MedarotCreate(MedarotBase):
+class MedarotCreate(_MedarotBase):
     pass
 
 
-class MedarotUpdate(MedarotBase):
+class MedarotUpdate(_MedarotBase):
     name: str | None = None
     japanese: str | None = None
     male: bool | None = None

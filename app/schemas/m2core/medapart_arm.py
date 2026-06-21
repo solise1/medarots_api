@@ -33,12 +33,12 @@ class M2CoreArmRead(_M2CoreArmBase):
     medapart_id: PositiveInt
 
 
-class _M2CoreArmData(_M2CoreArmBase):
+class M2CoreArmData(_M2CoreArmBase):
     id: PositiveInt
 
 
 class M2CoreArmDetail(BaseModel):
-    m2core_arm_data: _M2CoreArmData
+    m2core_arm_data: M2CoreArmData
     general_medapart_data: MedapartRead
 
 

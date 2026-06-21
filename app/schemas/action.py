@@ -1,20 +1,20 @@
 from pydantic import BaseModel, Field, NonNegativeInt, PositiveInt
 
 
-class ActionBase(BaseModel):
+class _ActionBase(BaseModel):
     name: str = Field(examples=["Sword"])
     japanese: str = Field(examples=["ソード"])
 
 
-class ActionRead(ActionBase):
+class ActionRead(_ActionBase):
     id: PositiveInt
 
 
-class ActionCreate(ActionBase):
+class ActionCreate(_ActionBase):
     pass
 
 
-class ActionUpdate(ActionBase):
+class ActionUpdate(_ActionBase):
     name: str | None = None
     japanese: str | None = None
 
