@@ -2,6 +2,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.action import Action
+from app.models.attribute import Attribute
 from app.models.leg_type import LegType
 from app.models.m2core.medarot import M2CoreMedarot
 from app.models.medal import Medal
@@ -9,6 +10,7 @@ from app.models.medapart import Medapart
 from app.models.medarot import Medarot
 from app.models.skill import Skill
 from app.schemas.m2core.action import M2CoreActionCreate
+from app.schemas.m2core.attribute import M2CoreAttributeCreate
 from app.schemas.m2core.leg_type import M2CoreLegTypeCreate
 from app.schemas.m2core.medal import M2CoreMedalCreate
 from app.schemas.m2core.medapart_arm import M2CoreArmCreate
@@ -39,6 +41,24 @@ async def get_base_action(
         raise DependencyNotFoundError("Action not found.")
 
     return action
+
+
+async def get_base_attribute(
+    session: AsyncSession, attribute_create: M2CoreAttributeCreate
+) -> Attribute:
+    if attribute_create.attribute_id is not None:
+        statement = select(Attribute).where(
+            Attribute.id == attribute_create.attribute_id
+        )
+    else:
+        statement = select(Attribute).where(Attribute.name == attribute_create.name)
+
+    attribute = await session.scalar(statement)
+
+    if attribute is None:
+        raise DependencyNotFoundError("Action not found.")
+
+    return attribute
 
 
 async def get_base_leg_type(
