@@ -15,7 +15,7 @@ class M2CoreLegType(BaseModel):
 
     id: Mapped[int] = mapped_column(primary_key=True)
 
-    ingame_name: Mapped[str] = mapped_column(String(30), index=True)
+    ingame_name: Mapped[str] = mapped_column(String(30), index=True, unique=True)
     description: Mapped[str] = mapped_column(String(60), nullable=False)
 
     leg_type_id: Mapped[int] = mapped_column(ForeignKey("leg_type.id"), unique=True)

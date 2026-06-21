@@ -6,6 +6,7 @@ Ruff is disabled at the file-level to keep things tidier.
 """
 
 from .action import M2CoreAction
+from .attribute import M2CoreAttribute
 from .leg_type import M2CoreLegType
 from .medal import M2CoreMedal
 from .medapart_arm import M2CoreArm

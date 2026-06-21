@@ -23,7 +23,7 @@ class M2CoreSkill(BaseModel):
 
     id: Mapped[int] = mapped_column(primary_key=True)
 
-    ingame_name: Mapped[str] = mapped_column(String(30), index=True)
+    ingame_name: Mapped[str] = mapped_column(String(30), index=True, unique=True)
     description: Mapped[str] = mapped_column(String(60))
     proximity: Mapped[bool] = mapped_column(Boolean, index=True)
     attack: Mapped[bool] = mapped_column(Boolean, index=True)

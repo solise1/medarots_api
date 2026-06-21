@@ -17,7 +17,7 @@ class M2CoreMedarot(BaseModel):
 
     id: Mapped[int] = mapped_column(primary_key=True)
 
-    ingame_name: Mapped[str] = mapped_column(String(30), index=True)
+    ingame_name: Mapped[str] = mapped_column(String(30), index=True, unique=True)
     model_number: Mapped[str] = mapped_column(String(5), nullable=False, unique=True)
 
     medarot_id: Mapped[int] = mapped_column(ForeignKey("medarot.id"), unique=True)

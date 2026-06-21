@@ -24,7 +24,7 @@ class M2CoreAction(BaseModel):
 
     id: Mapped[int] = mapped_column(primary_key=True)
 
-    ingame_name: Mapped[str] = mapped_column(String(30), index=True)
+    ingame_name: Mapped[str] = mapped_column(String(30), index=True, unique=True)
 
     description: Mapped[str] = mapped_column(String(60), nullable=False)
     active_effect: Mapped[str | None] = mapped_column(String(60), nullable=True)
