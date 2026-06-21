@@ -17,6 +17,7 @@ class M2CoreLegs(BaseModel):
 
     id: Mapped[int] = mapped_column(primary_key=True)
 
+    ingame_name: Mapped[str] = mapped_column(String(30), index=True)
     part_number: Mapped[str] = mapped_column(String(6), nullable=False, unique=True)
     armor: Mapped[int]
 
@@ -40,6 +41,7 @@ class M2CoreLegs(BaseModel):
     def __repl__(self) -> str:
         fields = {
             "id": self.id,
+            "ingame_name": self.ingame_name,
             "part_number": self.part_number,
             "attribute_id": self.attribute_id,
             "m2core_medarot_id": self.m2core_medarot_id,

@@ -1,6 +1,6 @@
 from typing import TYPE_CHECKING
 
-from sqlalchemy import ForeignKey
+from sqlalchemy import ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base_model import BaseModel
@@ -28,6 +28,7 @@ class M2CoreMedal(BaseModel):
 
     id: Mapped[int] = mapped_column(primary_key=True)
 
+    ingame_name: Mapped[str] = mapped_column(String(30), index=True)
     compatibility_bonus: Mapped[int]
 
     attribute_id: Mapped[int | None] = mapped_column(
@@ -44,6 +45,7 @@ class M2CoreMedal(BaseModel):
     def __repl__(self) -> str:
         fields = {
             "id": self.id,
+            "ingame_name": self.ingame_name,
             "compatibility_bonus": self.compatibility_bonus,
             "attribute_id": self.attribute_id,
             "m2core_skill_id": self.m2core_skill_id,

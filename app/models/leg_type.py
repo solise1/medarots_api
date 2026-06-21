@@ -16,7 +16,6 @@ class LegType(BaseModel):
 
     name: Mapped[str] = mapped_column(String(30), index=True)
     japanese: Mapped[str] = mapped_column(String(30), index=True)
-    english: Mapped[str | None] = mapped_column(String(30), index=True, nullable=True)
 
     m2core_leg_type: Mapped[M2CoreLegType] = relationship(back_populates="leg_type")
 
@@ -25,6 +24,5 @@ class LegType(BaseModel):
             "id": self.id,
             "name": self.name,
             "japanese": self.japanese,
-            "english": self.english,
         }
         return self._repr(**fields)

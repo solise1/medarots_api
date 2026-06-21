@@ -14,6 +14,8 @@ class M2CoreLegType(BaseModel):
     __tablename__ = "m2core_leg_type"
 
     id: Mapped[int] = mapped_column(primary_key=True)
+
+    ingame_name: Mapped[str] = mapped_column(String(30), index=True)
     description: Mapped[str] = mapped_column(String(60), nullable=False)
 
     leg_type_id: Mapped[int] = mapped_column(ForeignKey("leg_type.id"), unique=True)
@@ -27,6 +29,7 @@ class M2CoreLegType(BaseModel):
     def __repl__(self) -> str:
         fields = {
             "id": self.id,
+            "ingame_name": self.ingame_name,
             "description": self.description,
             "leg_type_id": self.leg_type_id,
         }

@@ -1,10 +1,11 @@
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, PositiveInt, model_validator
 
 from app.schemas.medapart import MedapartBase as GeneralMedapartBase
 
 
 class _M2CoreHeadBase(BaseModel):
     # General Part fields
+    ingame_name: str = Field(title="Official English name", examples=["Psycho Missile"])
     part_number: str = Field(examples=["BAT-11"])
     armor: int = Field(examples=[35])
 
@@ -17,17 +18,17 @@ class _M2CoreHeadBase(BaseModel):
     uses: int = Field(examples=[8])
 
     # General FK
-    attribute_id: int
-    m2core_medarot_id: int
+    attribute_id: PositiveInt
+    m2core_medarot_id: PositiveInt
 
     # Weapon specific FK
-    m2core_skill_id: int
-    m2core_action_id: int
+    m2core_skill_id: PositiveInt
+    m2core_action_id: PositiveInt
 
 
 class M2CoreHeadRead(_M2CoreHeadBase):
-    id: int
-    medapart_id: int
+    id: PositiveInt
+    medapart_id: PositiveInt
 
 
 class M2CoreHeadDetail(BaseModel):
@@ -36,7 +37,7 @@ class M2CoreHeadDetail(BaseModel):
 
 
 class M2CoreHeadCreate(_M2CoreHeadBase):
-    medapart_id: int | None = None
+    medapart_id: PositiveInt | None = None
     name: str | None = Field(examples=["Psycho-Missile"], default=None)
     part_number: str | None = Field(examples=["BAT-11"], default=None)
 
@@ -48,21 +49,22 @@ class M2CoreHeadCreate(_M2CoreHeadBase):
 
 
 class M2CoreHeadUpdate(_M2CoreHeadBase):
+    ingame_name: str | None = None
     part_number: str | None = None
-
     armor: int | None = None
+
     power: int | None = None
     pierce: bool | None = None
     success: int | None = None
 
     uses: int | None = None
 
-    attribute_id: int | None = None
-    m2core_skill_id: int | None = None
-    m2core_action_id: int | None = None
+    attribute_id: PositiveInt | None = None
+    m2core_skill_id: PositiveInt | None = None
+    m2core_action_id: PositiveInt | None = None
 
-    m2core_medarot_id: int | None = None
-    medapart_id: int | None = None
+    m2core_medarot_id: PositiveInt | None = None
+    medapart_id: PositiveInt | None = None
 
 
 class M2CoreHeadPaginatedList(BaseModel):

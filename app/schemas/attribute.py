@@ -1,17 +1,13 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, PositiveInt
 
 
 class AttributeBase(BaseModel):
     name: str = Field(examples=["Fight"])
     japanese: str = Field(examples=["かくとう"])
-    english: str = Field(
-        title="Official English translation",
-        examples=["Grapple"],
-    )
 
 
 class AttributeRead(AttributeBase):
-    id: int
+    id: PositiveInt
 
 
 class AttributeCreate(AttributeBase):
@@ -21,7 +17,6 @@ class AttributeCreate(AttributeBase):
 class AttributeUpdate(AttributeBase):
     name: str | None = None
     japanese: str | None = None
-    english: str | None = None
 
 
 class AttributePaginatedList(BaseModel):

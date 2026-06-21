@@ -1,17 +1,13 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, PositiveInt
 
 
 class LegTypeBase(BaseModel):
     name: str = Field(examples=["Flying"])
     japanese: str = Field(examples=["飛行"])
-    english: str | None = Field(
-        title="Official English translation",
-        examples=["Air"],
-    )
 
 
 class LegTypeRead(LegTypeBase):
-    id: int
+    id: PositiveInt
 
 
 class LegTypeCreate(LegTypeBase):
@@ -21,7 +17,6 @@ class LegTypeCreate(LegTypeBase):
 class LegTypeUpdate(LegTypeBase):
     name: str | None = None
     japanese: str | None = None
-    english: str | None = None
 
 
 class LegTypePaginatedList(BaseModel):

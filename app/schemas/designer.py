@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, PositiveInt
 
 
 class DesignerBase(BaseModel):
@@ -12,7 +12,7 @@ class DesignerBase(BaseModel):
 
 
 class DesignerRead(DesignerBase):
-    id: int
+    id: PositiveInt
 
 
 class DesignerCreate(DesignerBase):

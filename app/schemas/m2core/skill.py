@@ -1,9 +1,10 @@
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, PositiveInt, model_validator
 
 from app.schemas.skill import SkillBase
 
 
 class _M2CoreSkillBase(BaseModel):
+    ingame_name: str = Field(title="Official English name", examples=["Strike"])
     description: str = Field(
         examples=["User can dodge but can't defend during cooldown"]
     )
@@ -12,8 +13,8 @@ class _M2CoreSkillBase(BaseModel):
 
 
 class M2CoreSkillRead(_M2CoreSkillBase):
-    id: int
-    skill_id: int
+    id: PositiveInt
+    skill_id: PositiveInt
 
 
 class M2CoreSkillDetail(BaseModel):
@@ -22,7 +23,7 @@ class M2CoreSkillDetail(BaseModel):
 
 
 class M2CoreSkillCreate(_M2CoreSkillBase):
-    skill_id: int | None = None
+    skill_id: PositiveInt | None = None
     name: str | None = Field(examples=["Strike"], default=None)
 
     @model_validator(mode="after")
@@ -33,10 +34,11 @@ class M2CoreSkillCreate(_M2CoreSkillBase):
 
 
 class M2CoreSkillUpdate(_M2CoreSkillBase):
+    ingame_name: str | None = None
     description: str | None = None
     proximity: bool | None = None
     attack: bool | None = None
-    skill_id: int | None = None
+    skill_id: PositiveInt | None = None
 
 
 class M2CoreSkillPaginatedList(BaseModel):

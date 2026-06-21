@@ -23,6 +23,7 @@ class M2CoreSkill(BaseModel):
 
     id: Mapped[int] = mapped_column(primary_key=True)
 
+    ingame_name: Mapped[str] = mapped_column(String(30), index=True)
     description: Mapped[str] = mapped_column(String(60))
     proximity: Mapped[bool] = mapped_column(Boolean, index=True)
     attack: Mapped[bool] = mapped_column(Boolean, index=True)
@@ -40,6 +41,7 @@ class M2CoreSkill(BaseModel):
     def __repl__(self) -> str:
         fields = {
             "id": self.id,
+            "ingame_name": self.ingame_name,
             "description": self.description,
             "proximity": self.proximity,
             "attack": self.attack,

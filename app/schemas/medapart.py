@@ -1,20 +1,15 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, PositiveInt
 
 
 class MedapartBase(BaseModel):
     name: str = Field(examples=["Elect-Missile"])
     japanese: str = Field(examples=["エレクトミサイル"])
-    english: str | None = Field(
-        title="Official English translation",
-        description="This field is optional because most games haven't been officially translated.",
-        examples=["Electo Missile"],
-    )
     male: bool
-    medarot_id: int
+    medarot_id: PositiveInt
 
 
 class MedapartRead(MedapartBase):
-    id: int
+    id: PositiveInt
 
 
 class MedapartCreate(MedapartBase):
@@ -24,9 +19,8 @@ class MedapartCreate(MedapartBase):
 class MedapartUpdate(MedapartBase):
     name: str | None = None
     japanese: str | None = None
-    english: str | None = None
     male: bool | None = None
-    medarot_id: int | None = None
+    medarot_id: PositiveInt | None = None
 
 
 class MedapartPaginatedList(BaseModel):

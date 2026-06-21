@@ -26,9 +26,6 @@ class Medarot(BaseModel):
     japanese: Mapped[str] = mapped_column(
         String(30), unique=True, nullable=False, index=True
     )
-    english: Mapped[str | None] = mapped_column(
-        String(30), unique=True, nullable=True, index=True
-    )
 
     male: Mapped[bool] = mapped_column(Boolean, nullable=False, index=True)
     motif: Mapped[str] = mapped_column(String(30))
@@ -47,6 +44,5 @@ class Medarot(BaseModel):
             "id": self.id,
             "name": self.name,
             "japanese": self.japanese,
-            "english": self.english,
         }
         return self._repr(**fields)

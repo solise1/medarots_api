@@ -1,10 +1,11 @@
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, PositiveInt, model_validator
 
 from app.schemas.medapart import MedapartBase as GeneralMedapartBase
 
 
 class _M2CoreLegsBase(BaseModel):
     # General Part fields
+    ingame_name: str = Field(title="Official English name", examples=["Grave"])
     part_number: str = Field(examples=["BAT-14"])
     armor: int = Field(examples=[25])
 
@@ -16,16 +17,16 @@ class _M2CoreLegsBase(BaseModel):
     remoteness: int = Field(examples=[16])
 
     # General FK
-    attribute_id: int
-    m2core_medarot_id: int
+    attribute_id: PositiveInt
+    m2core_medarot_id: PositiveInt
 
     # Leg specific FK
-    m2core_leg_type_id: int
+    m2core_leg_type_id: PositiveInt
 
 
 class M2CoreLegsRead(_M2CoreLegsBase):
-    id: int
-    medapart_id: int
+    id: PositiveInt
+    medapart_id: PositiveInt
 
 
 class M2CoreLegsDetail(BaseModel):
@@ -34,7 +35,7 @@ class M2CoreLegsDetail(BaseModel):
 
 
 class M2CoreLegsCreate(_M2CoreLegsBase):
-    medapart_id: int | None = None
+    medapart_id: PositiveInt | None = None
     name: str | None = Field(examples=["Grave"], default=None)
     part_number: str | None = Field(examples=["BAT-14"], default=None)
 
@@ -46,6 +47,7 @@ class M2CoreLegsCreate(_M2CoreLegsBase):
 
 
 class M2CoreLegsUpdate(_M2CoreLegsBase):
+    ingame_name: str | None = None
     part_number: str | None = None
     armor: int | None = None
 
@@ -55,11 +57,11 @@ class M2CoreLegsUpdate(_M2CoreLegsBase):
     proximity: int | None = None
     remoteness: int | None = None
 
-    attribute_id: int | None = None
-    m2core_medarot_id: int | None = None
-    medapart_id: int | None = None
+    attribute_id: PositiveInt | None = None
+    m2core_medarot_id: PositiveInt | None = None
+    medapart_id: PositiveInt | None = None
 
-    m2core_leg_type_id: int | None = None
+    m2core_leg_type_id: PositiveInt | None = None
 
 
 class M2CoreLegsPaginatedList(BaseModel):

@@ -1,18 +1,13 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, PositiveInt
 
 
 class MedalBase(BaseModel):
     name: str = Field(examples=["Kraken"])
     japanese: str = Field(examples=["クラーケン"])
-    english: str | None = Field(
-        title="Official English translation",
-        description="This field is optional because most games haven't been officially translated.",
-        examples=["Squid"],
-    )
 
 
 class MedalRead(MedalBase):
-    id: int
+    id: PositiveInt
 
 
 class MedalCreate(MedalBase):
@@ -22,7 +17,6 @@ class MedalCreate(MedalBase):
 class MedalUpdate(MedalBase):
     name: str | None = None
     japanese: str | None = None
-    english: str | None = None
 
 
 class MedalPaginatedList(BaseModel):

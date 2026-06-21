@@ -1,10 +1,11 @@
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, PositiveInt, model_validator
 
 from app.schemas.medapart import MedapartBase as GeneralMedapartBase
 
 
 class _M2CoreArmBase(BaseModel):
     # General Part fields
+    ingame_name: str = Field(title="Official English name", examples=["Electo Missile"])
     part_number: str = Field(examples=["BAT-12", "BAT-13"])
     armor: int = Field(examples=[30, 30])
 
@@ -19,17 +20,17 @@ class _M2CoreArmBase(BaseModel):
     left: bool
 
     # General FK
-    attribute_id: int
-    m2core_medarot_id: int
+    attribute_id: PositiveInt
+    m2core_medarot_id: PositiveInt
 
     # Weapon specific FK
-    m2core_skill_id: int
-    m2core_action_id: int
+    m2core_skill_id: PositiveInt
+    m2core_action_id: PositiveInt
 
 
 class M2CoreArmRead(_M2CoreArmBase):
-    id: int
-    medapart_id: int
+    id: PositiveInt
+    medapart_id: PositiveInt
 
 
 class M2CoreArmDetail(BaseModel):
@@ -38,7 +39,7 @@ class M2CoreArmDetail(BaseModel):
 
 
 class M2CoreArmCreate(_M2CoreArmBase):
-    medapart_id: int | None = None
+    medapart_id: PositiveInt | None = None
     name: str | None = Field(examples=["Elect-Missile", "Magne-Missile"], default=None)
     part_number: str | None = Field(examples=["BAT-12", "BAT-13"], default=None)
 
@@ -50,6 +51,7 @@ class M2CoreArmCreate(_M2CoreArmBase):
 
 
 class M2CoreArmUpdate(BaseModel):
+    ingame_name: str | None = None
     part_number: str | None = None
     armor: int | None = None
 
@@ -61,12 +63,12 @@ class M2CoreArmUpdate(BaseModel):
     radiation: int | None = None
     left: bool | None = None
 
-    attribute_id: int | None = None
-    m2core_medarot_id: int | None = None
-    medapart_id: int | None = None
+    attribute_id: PositiveInt | None = None
+    m2core_medarot_id: PositiveInt | None = None
+    medapart_id: PositiveInt | None = None
 
-    m2core_skill_id: int | None = None
-    m2core_action_id: int | None = None
+    m2core_skill_id: PositiveInt | None = None
+    m2core_action_id: PositiveInt | None = None
 
 
 class M2CoreArmPaginatedList(BaseModel):

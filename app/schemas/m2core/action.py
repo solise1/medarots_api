@@ -1,17 +1,18 @@
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, PositiveInt, model_validator
 
 from app.schemas.action import ActionBase
 
 
 class _M2CoreActionBase(BaseModel):
+    ingame_name: str = Field(title="Official English name", examples=["Scout"])
     description: str = Field(examples=["Physical attack with no added effects."])
     active_effect: str | None
     passive_effect: str | None
 
 
 class M2CoreActionRead(_M2CoreActionBase):
-    id: int
-    action_id: int
+    id: PositiveInt
+    action_id: PositiveInt
 
 
 class M2CoreActionDetail(BaseModel):
@@ -20,7 +21,7 @@ class M2CoreActionDetail(BaseModel):
 
 
 class M2CoreActionCreate(_M2CoreActionBase):
-    action_id: int | None = None
+    action_id: PositiveInt | None = None
     name: str | None = Field(examples=["Sword"], default=None)
 
     @model_validator(mode="after")
@@ -31,11 +32,12 @@ class M2CoreActionCreate(_M2CoreActionBase):
 
 
 class M2CoreActionUpdate(BaseModel):
+    ingame_name: str | None = None
     description: str | None = None
     active_effect: str | None = None
     passive_effect: str | None = None
 
-    action_id: int | None = None
+    action_id: PositiveInt | None = None
 
 
 class M2CoreActionPaginatedList(BaseModel):

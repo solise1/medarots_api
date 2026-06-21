@@ -23,7 +23,6 @@ class Medapart(BaseModel):
 
     name: Mapped[str] = mapped_column(String(30), index=True)
     japanese: Mapped[str] = mapped_column(String(30), index=True)
-    english: Mapped[str] = mapped_column(String(30), index=True)
     male: Mapped[bool] = mapped_column(Boolean, nullable=False, index=True)
 
     medarot_id: Mapped[int] = mapped_column(ForeignKey("medarot.id"), nullable=False)
@@ -51,6 +50,5 @@ class Medapart(BaseModel):
             "id": self.id,
             "name": self.name,
             "japanese": self.japanese,
-            "english": self.english,
         }
         return self._repr(**fields)

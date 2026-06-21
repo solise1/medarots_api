@@ -20,7 +20,6 @@ class Medal(BaseModel):
 
     name: Mapped[str] = mapped_column(String(30), index=True)
     japanese: Mapped[str] = mapped_column(String(30), index=True)
-    english: Mapped[str | None] = mapped_column(String(30), index=True, nullable=True)
 
     m2core_medal: Mapped[M2CoreMedal] = relationship(back_populates="medal")
 
@@ -29,6 +28,5 @@ class Medal(BaseModel):
             "id": self.id,
             "name": self.name,
             "japanese": self.japanese,
-            "english": self.english,
         }
         return self._repr(**fields)

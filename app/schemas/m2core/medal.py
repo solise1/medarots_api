@@ -1,18 +1,20 @@
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, PositiveInt, model_validator
 
 from app.schemas.medal import MedalBase
 
 
 class _M2CoreMedalBase(BaseModel):
+    ingame_name: str = Field(title="Official English name", examples=["Squid"])
+
     compatibility_bonus: int = Field(default=0, examples=[4])
 
-    m2core_skill_id: int
-    attribute_id: int
+    m2core_skill_id: PositiveInt
+    attribute_id: PositiveInt
 
 
 class M2CoreMedalRead(_M2CoreMedalBase):
-    id: int
-    medal_id: int
+    id: PositiveInt
+    medal_id: PositiveInt
 
 
 class M2CoreMedalDetail(BaseModel):
@@ -21,7 +23,7 @@ class M2CoreMedalDetail(BaseModel):
 
 
 class M2CoreMedalCreate(_M2CoreMedalBase):
-    medal_id: int | None = None
+    medal_id: PositiveInt | None = None
     name: str | None = Field(examples=["Kraken"], default=None)
 
     @model_validator(mode="after")
@@ -32,10 +34,11 @@ class M2CoreMedalCreate(_M2CoreMedalBase):
 
 
 class M2CoreMedalUpdate(_M2CoreMedalBase):
+    ingame_name: str | None = None
     compatibility_bonus: int | None = None
-    m2core_skill_id: int | None = None
-    attribute_id: int | None = None
-    medal_id: int | None = None
+    m2core_skill_id: PositiveInt | None = None
+    attribute_id: PositiveInt | None = None
+    medal_id: PositiveInt | None = None
 
 
 class M2CoreMedalPaginatedList(BaseModel):

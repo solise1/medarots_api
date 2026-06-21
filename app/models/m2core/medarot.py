@@ -16,6 +16,8 @@ class M2CoreMedarot(BaseModel):
     __tablename__ = "m2core_medarot"
 
     id: Mapped[int] = mapped_column(primary_key=True)
+
+    ingame_name: Mapped[str] = mapped_column(String(30), index=True)
     model_number: Mapped[str] = mapped_column(String(5), nullable=False, unique=True)
 
     medarot_id: Mapped[int] = mapped_column(ForeignKey("medarot.id"), unique=True)
@@ -29,6 +31,7 @@ class M2CoreMedarot(BaseModel):
     def __repl__(self) -> str:
         fields = {
             "id": self.id,
+            "ingame_name": self.ingame_name,
             "model_number": self.model_number,
             "medarot_id": self.medarot_id,
         }

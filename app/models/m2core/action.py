@@ -24,6 +24,8 @@ class M2CoreAction(BaseModel):
 
     id: Mapped[int] = mapped_column(primary_key=True)
 
+    ingame_name: Mapped[str] = mapped_column(String(30), index=True)
+
     description: Mapped[str] = mapped_column(String(60), nullable=False)
     active_effect: Mapped[str | None] = mapped_column(String(60), nullable=True)
     passive_effect: Mapped[str | None] = mapped_column(String(60), nullable=True)
@@ -40,6 +42,7 @@ class M2CoreAction(BaseModel):
     def __repl__(self) -> str:
         fields = {
             "id": self.id,
+            "ingame_name": self.ingame_name,
             "description": self.description,
             "active_effect": self.active_effect,
             "passive_effect": self.passive_effect,
