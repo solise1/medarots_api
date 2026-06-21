@@ -1,0 +1,5 @@
+{
+  "ingame_name": "Change",
+  "active_effect": "Transforms the part into a random other part and performs its action.",
+  "passive_effect": null
+}

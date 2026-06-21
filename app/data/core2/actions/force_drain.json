@@ -1,0 +1,5 @@
+{
+  "ingame_name": "Forcedrain",
+  "active_effect": "Decreases the value on an enemy Medarot's Medaforce gauge while increasing its own.",
+  "passive_effect": null
+}

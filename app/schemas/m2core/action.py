@@ -5,7 +5,6 @@ from app.schemas.action import ActionBase
 
 class _M2CoreActionBase(BaseModel):
     ingame_name: str = Field(title="Official English name", examples=["Scout"])
-    description: str = Field(examples=["Physical attack with no added effects."])
     active_effect: str | None
     passive_effect: str | None
 
@@ -33,7 +32,6 @@ class M2CoreActionCreate(_M2CoreActionBase):
 
 class M2CoreActionUpdate(BaseModel):
     ingame_name: str | None = None
-    description: str | None = None
     active_effect: str | None = None
     passive_effect: str | None = None
 

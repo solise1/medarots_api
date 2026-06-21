@@ -1,0 +1,5 @@
+{
+  "ingame_name": "Shot Trap",
+  "active_effect": "Sets a trap that damages enemies using Shoot or Snipe (Aim Shot) attacks.",
+  "passive_effect": null
+}

@@ -26,7 +26,6 @@ class M2CoreAction(BaseModel):
 
     ingame_name: Mapped[str] = mapped_column(String(30), index=True, unique=True)
 
-    description: Mapped[str] = mapped_column(String(60), nullable=False)
     active_effect: Mapped[str | None] = mapped_column(String(60), nullable=True)
     passive_effect: Mapped[str | None] = mapped_column(String(60), nullable=True)
 
@@ -43,7 +42,6 @@ class M2CoreAction(BaseModel):
         fields = {
             "id": self.id,
             "ingame_name": self.ingame_name,
-            "description": self.description,
             "active_effect": self.active_effect,
             "passive_effect": self.passive_effect,
             "action_id": self.action_id,

@@ -1,0 +1,5 @@
+{
+  "ingame_name": "Confusion",
+  "active_effect": "Inflicts the Confuse status on an enemy Medarot, randomizing the actions they select and their targets.",
+  "passive_effect": null
+}

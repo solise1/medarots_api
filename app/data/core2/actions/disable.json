@@ -1,0 +1,5 @@
+{
+  "ingame_name": "Impair",
+  "active_effect": "Inflicts the Disable status on an enemy Medarot, making them unable to use one of their parts.",
+  "passive_effect": null
+}

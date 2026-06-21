@@ -1,0 +1,5 @@
+{
+  "ingame_name": "AttkChange",
+  "active_effect": "Transforms the part into a random attacking part and performs its action.",
+  "passive_effect": null
+}

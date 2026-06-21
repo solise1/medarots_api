@@ -1,0 +1,5 @@
+{
+  "ingame_name": "AutoRecover",
+  "active_effect": "Applies the Auto-Repair status to an ally Medarot, making them slowly recover health over time.",
+  "passive_effect": null
+}
