@@ -35,11 +35,11 @@ class M2CoreHead(BaseModel):
     m2core_action_id: Mapped[int] = mapped_column(ForeignKey("m2core_action.id"))
     m2core_attribute_id: Mapped[int] = mapped_column(ForeignKey("m2core_attribute.id"))
 
-    m2core_medarot: Mapped[M2CoreMedarot] = relationship(back_populates="m2core_arms")
-    m2core_skill: Mapped[M2CoreSkill] = relationship(back_populates="m2core_arms")
-    m2core_action: Mapped[M2CoreAction] = relationship(back_populates="m2core_arms")
+    m2core_medarot: Mapped[M2CoreMedarot] = relationship(back_populates="m2core_heads")
+    m2core_skill: Mapped[M2CoreSkill] = relationship(back_populates="m2core_heads")
+    m2core_action: Mapped[M2CoreAction] = relationship(back_populates="m2core_heads")
     m2core_attribute: Mapped[M2CoreAttribute] = relationship(
-        back_populates="m2core_arms"
+        back_populates="m2core_heads"
     )
 
     m2core_medarot: Mapped[M2CoreMedarot] = relationship(back_populates="m2core_head")
