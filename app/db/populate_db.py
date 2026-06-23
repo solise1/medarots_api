@@ -169,9 +169,9 @@ async def setup_with_dependencies_from_str(
 
             if return_dict:
                 if isinstance(row, Medarot):
-                    rows[row.name] = row.id
+                    rows[row.name.lower()] = row.id
                 elif hasattr(row, "ingame_name"):
-                    rows[row.ingame_name] = row.id
+                    rows[row.ingame_name.lower()] = row.id
 
     return rows
 
@@ -195,9 +195,9 @@ async def setup_without_dependencies(
 
             if return_dict:
                 if hasattr(row, "name"):
-                    rows[row.name] = row.id
+                    rows[row.name.lower()] = row.id
                 elif hasattr(row, "ingame_name"):
-                    rows[row.ingame_name] = row.id
+                    rows[row.ingame_name.lower()] = row.id
 
     return rows
 
