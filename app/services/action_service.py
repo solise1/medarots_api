@@ -40,8 +40,9 @@ async def update_action(
     if action is None:
         return
 
-    update_data = action_update.model_dump()
-    for field, value in update_data:
+    update_data = action_update.model_dump(exclude_unset=True)
+
+    for field, value in update_data.items():
         setattr(action, field, value)
 
     session.add(action)
