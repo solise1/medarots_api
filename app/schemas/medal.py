@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field, NonNegativeInt, PositiveInt
+from pydantic import BaseModel, ConfigDict, Field, NonNegativeInt, PositiveInt
 
 
 class _MedalBase(BaseModel):
@@ -7,6 +7,8 @@ class _MedalBase(BaseModel):
 
 
 class MedalRead(_MedalBase):
+    model_config = ConfigDict(from_attributes=True)
+
     id: PositiveInt
 
 

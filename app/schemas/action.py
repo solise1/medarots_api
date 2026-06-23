@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field, NonNegativeInt, PositiveInt
+from pydantic import BaseModel, ConfigDict, Field, NonNegativeInt, PositiveInt
 
 
 class _ActionBase(BaseModel):
@@ -7,6 +7,8 @@ class _ActionBase(BaseModel):
 
 
 class ActionRead(_ActionBase):
+    model_config = ConfigDict(from_attributes=True)
+
     id: PositiveInt
 
 

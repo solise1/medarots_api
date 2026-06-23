@@ -1,4 +1,11 @@
-from pydantic import BaseModel, Field, NonNegativeInt, PositiveInt, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    NonNegativeInt,
+    PositiveInt,
+    model_validator,
+)
 
 from app.schemas.action import ActionRead
 
@@ -10,6 +17,8 @@ class _M2CoreActionBase(BaseModel):
 
 
 class M2CoreActionRead(_M2CoreActionBase):
+    model_config = ConfigDict(from_attributes=True)
+
     id: PositiveInt
     action_id: PositiveInt
 

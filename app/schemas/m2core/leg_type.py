@@ -1,4 +1,11 @@
-from pydantic import BaseModel, Field, NonNegativeInt, PositiveInt, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    NonNegativeInt,
+    PositiveInt,
+    model_validator,
+)
 
 from app.schemas.leg_type import LegTypeRead
 
@@ -11,6 +18,8 @@ class _M2CoreLegTypeBase(BaseModel):
 
 
 class M2CoreLegTypeRead(_M2CoreLegTypeBase):
+    model_config = ConfigDict(from_attributes=True)
+
     id: PositiveInt
     leg_type_id: PositiveInt
 

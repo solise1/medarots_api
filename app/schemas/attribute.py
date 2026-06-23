@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field, NonNegativeInt, PositiveInt
+from pydantic import BaseModel, ConfigDict, Field, NonNegativeInt, PositiveInt
 
 
 class _AttributeBase(BaseModel):
@@ -7,6 +7,8 @@ class _AttributeBase(BaseModel):
 
 
 class AttributeRead(_AttributeBase):
+    model_config = ConfigDict(from_attributes=True)
+
     id: PositiveInt
 
 

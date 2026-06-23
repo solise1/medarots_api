@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field, NonNegativeInt, PositiveInt
+from pydantic import BaseModel, ConfigDict, Field, NonNegativeInt, PositiveInt
 
 
 class _MedarotBase(BaseModel):
@@ -16,6 +16,8 @@ class _MedarotBase(BaseModel):
 
 
 class MedarotRead(_MedarotBase):
+    model_config = ConfigDict(from_attributes=True)
+
     id: PositiveInt
 
 

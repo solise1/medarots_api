@@ -1,4 +1,11 @@
-from pydantic import BaseModel, Field, NonNegativeInt, PositiveInt, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    NonNegativeInt,
+    PositiveInt,
+    model_validator,
+)
 
 from app.schemas.medal import MedalRead
 
@@ -18,6 +25,8 @@ class _M2CoreMedalBase(BaseModel):
 
 
 class M2CoreMedalRead(_M2CoreMedalBase):
+    model_config = ConfigDict(from_attributes=True)
+
     id: PositiveInt
     medal_id: PositiveInt
 

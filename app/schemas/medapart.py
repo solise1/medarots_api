@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field, NonNegativeInt, PositiveInt
+from pydantic import BaseModel, ConfigDict, Field, NonNegativeInt, PositiveInt
 
 
 class _MedapartBase(BaseModel):
@@ -9,6 +9,8 @@ class _MedapartBase(BaseModel):
 
 
 class MedapartRead(_MedapartBase):
+    model_config = ConfigDict(from_attributes=True)
+
     id: PositiveInt
 
 

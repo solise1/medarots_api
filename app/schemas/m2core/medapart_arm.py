@@ -1,4 +1,11 @@
-from pydantic import BaseModel, Field, NonNegativeInt, PositiveInt, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    NonNegativeInt,
+    PositiveInt,
+    model_validator,
+)
 
 from app.schemas.medapart import MedapartRead
 
@@ -29,6 +36,8 @@ class _M2CoreArmBase(BaseModel):
 
 
 class M2CoreArmRead(_M2CoreArmBase):
+    model_config = ConfigDict(from_attributes=True)
+
     id: PositiveInt
     medapart_id: PositiveInt
 

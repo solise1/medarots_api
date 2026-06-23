@@ -1,4 +1,11 @@
-from pydantic import BaseModel, Field, NonNegativeInt, PositiveInt, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    NonNegativeInt,
+    PositiveInt,
+    model_validator,
+)
 
 from app.schemas.attribute import AttributeRead
 
@@ -8,6 +15,8 @@ class _M2CoreAttributeBase(BaseModel):
 
 
 class M2CoreAttributeRead(_M2CoreAttributeBase):
+    model_config = ConfigDict(from_attributes=True)
+
     id: PositiveInt
     attribute_id: PositiveInt
 

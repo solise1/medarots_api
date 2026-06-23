@@ -1,4 +1,11 @@
-from pydantic import BaseModel, Field, NonNegativeInt, PositiveInt, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    NonNegativeInt,
+    PositiveInt,
+    model_validator,
+)
 
 from app.schemas.skill import SkillRead
 
@@ -13,6 +20,8 @@ class _M2CoreSkillBase(BaseModel):
 
 
 class M2CoreSkillRead(_M2CoreSkillBase):
+    model_config = ConfigDict(from_attributes=True)
+
     id: PositiveInt
     skill_id: PositiveInt
 
