@@ -57,7 +57,7 @@ async def setup_database(test_engine):
 
 
 @pytest.fixture
-async def db_session(test_engine, setup_database) -> AsyncGenerator[AsyncSession]:
+async def session(test_engine, setup_database) -> AsyncGenerator[AsyncSession]:
     conn = await test_engine.connect()
     trans = await conn.begin()
 
@@ -78,9 +78,9 @@ async def db_session(test_engine, setup_database) -> AsyncGenerator[AsyncSession
 
 
 @pytest.fixture
-async def client(db_session: AsyncSession) -> AsyncGenerator[AsyncClient]:
+async def client(session: AsyncSession) -> AsyncGenerator[AsyncClient]:
     async def override_get_session():
-        yield db_session
+        yield session
 
     app.dependency_overrides[get_session] = override_get_session
 

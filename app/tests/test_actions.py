@@ -1,11 +1,13 @@
 import pytest
 from httpx import AsyncClient
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.schemas.action import ActionRead
 from app.tests.conftest import get_invalid_write_key_header, get_write_key_header
+from app.tests.factories import create_action_and_return_id
 
 BASE_ENDPOINT = "/api/v1/actions"
-VALID_ACTION_PAYLOAD = {
+VALID_PAYLOAD = {
     "name": "Sword",
     "japanese": "ソード",
 }
@@ -40,15 +42,15 @@ async def test_get_actions_full_page(client: AsyncClient):
 
 
 @pytest.mark.anyio
-async def test_get_action_success(client: AsyncClient):
-    id = await create_action_and_return_id(client)
+async def test_get_action_success(client: AsyncClient, session: AsyncSession):
+    id = await create_action_and_return_id(session)
     response = await client.get(f"{BASE_ENDPOINT}/{id}")
 
     assert response.status_code == 200
 
     data = response.json()
-    assert data["name"] == VALID_ACTION_PAYLOAD["name"]
-    assert data["japanese"] == VALID_ACTION_PAYLOAD["japanese"]
+    assert data["name"] == VALID_PAYLOAD["name"]
+    assert data["japanese"] == VALID_PAYLOAD["japanese"]
     assert "id" in data
 
 
@@ -63,42 +65,38 @@ async def test_get_action_not_found(client: AsyncClient):
 @pytest.mark.anyio
 async def test_create_action_success(client: AsyncClient):
     headers = get_write_key_header()
-    response = await client.post(
-        BASE_ENDPOINT, json=VALID_ACTION_PAYLOAD, headers=headers
-    )
+    response = await client.post(BASE_ENDPOINT, json=VALID_PAYLOAD, headers=headers)
 
     assert response.status_code == 201
 
     data = response.json()
-    assert data["name"] == VALID_ACTION_PAYLOAD["name"]
-    assert data["japanese"] == VALID_ACTION_PAYLOAD["japanese"]
+    assert data["name"] == VALID_PAYLOAD["name"]
+    assert data["japanese"] == VALID_PAYLOAD["japanese"]
     assert "id" in data
 
 
 @pytest.mark.anyio
 async def test_create_action_failed_invalid_api_key(client: AsyncClient):
     headers = get_invalid_write_key_header()
-    response = await client.post(
-        BASE_ENDPOINT, json=VALID_ACTION_PAYLOAD, headers=headers
-    )
+    response = await client.post(BASE_ENDPOINT, json=VALID_PAYLOAD, headers=headers)
 
     assert response.status_code == 401
     assert response.json()["detail"] == "Missing or invalid API key"
 
 
 @pytest.mark.anyio
-async def test_update_action_success(client: AsyncClient):
-    id = await create_action_and_return_id(client)
+async def test_update_action_success(client: AsyncClient, session: AsyncSession):
+    id = await create_action_and_return_id(session)
     headers = get_write_key_header()
     response = await client.patch(
-        f"{BASE_ENDPOINT}/{id}", json=VALID_ACTION_PAYLOAD, headers=headers
+        f"{BASE_ENDPOINT}/{id}", json=VALID_PAYLOAD, headers=headers
     )
 
     assert response.status_code == 200
 
     data = response.json()
-    assert data["name"] == VALID_ACTION_PAYLOAD["name"]
-    assert data["japanese"] == VALID_ACTION_PAYLOAD["japanese"]
+    assert data["name"] == VALID_PAYLOAD["name"]
+    assert data["japanese"] == VALID_PAYLOAD["japanese"]
     assert data["id"] == id
 
 
@@ -106,7 +104,7 @@ async def test_update_action_success(client: AsyncClient):
 async def test_update_action_not_found(client: AsyncClient):
     headers = get_write_key_header()
     response = await client.patch(
-        f"{BASE_ENDPOINT}/999", json=VALID_ACTION_PAYLOAD, headers=headers
+        f"{BASE_ENDPOINT}/999", json=VALID_PAYLOAD, headers=headers
     )
 
     assert response.status_code == 404
@@ -114,11 +112,13 @@ async def test_update_action_not_found(client: AsyncClient):
 
 
 @pytest.mark.anyio
-async def test_update_action_failed_invalid_api_key(client: AsyncClient):
-    id = await create_action_and_return_id(client)
+async def test_update_action_failed_invalid_api_key(
+    client: AsyncClient, session: AsyncSession
+):
+    id = await create_action_and_return_id(session)
     headers = get_invalid_write_key_header()
     response = await client.patch(
-        f"{BASE_ENDPOINT}/{id}", json=VALID_ACTION_PAYLOAD, headers=headers
+        f"{BASE_ENDPOINT}/{id}", json=VALID_PAYLOAD, headers=headers
     )
 
     assert response.status_code == 401
@@ -126,8 +126,8 @@ async def test_update_action_failed_invalid_api_key(client: AsyncClient):
 
 
 @pytest.mark.anyio
-async def test_delete_successful(client: AsyncClient):
-    id = await create_action_and_return_id(client)
+async def test_delete_successful(client: AsyncClient, session: AsyncSession):
+    id = await create_action_and_return_id(session)
     headers = get_write_key_header()
     response = await client.delete(f"{BASE_ENDPOINT}/{id}", headers=headers)
 
@@ -153,20 +153,12 @@ async def test_delete_invalid_api(client: AsyncClient):
 
 
 # Helpers
-async def create_action_and_return_id(client, i: int | None = None) -> int:
-    headers = get_write_key_header()
-    action = await client.post(
-        BASE_ENDPOINT, json=VALID_ACTION_PAYLOAD, headers=headers
-    )
-    return action.json()["id"]
-
-
 async def create_multiple(client, n) -> list[ActionRead]:
     headers = get_write_key_header()
     actions = []
 
     for i in range(n):
-        json = VALID_ACTION_PAYLOAD.copy()
+        json = VALID_PAYLOAD.copy()
         for key, value in json.items():
             json[key] = f"{value}{i}"
 

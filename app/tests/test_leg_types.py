@@ -1,0 +1,170 @@
+import pytest
+from httpx import AsyncClient
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.schemas.leg_type import LegTypeRead
+from app.tests.conftest import get_invalid_write_key_header, get_write_key_header
+from app.tests.factories import create_leg_type_and_return_id
+
+BASE_ENDPOINT = "/api/v1/leg_types"
+VALID_PAYLOAD = {
+    "name": "Flying",
+    "japanese": "飛行",
+}
+
+
+@pytest.mark.anyio
+async def test_get_leg_types_empty(client: AsyncClient):
+    response = await client.get(BASE_ENDPOINT)
+
+    assert response.status_code == 200
+
+    data = response.json()
+    assert data["leg_types"] == []
+    assert data["total"] == 0
+    assert data["has_more"] is False
+
+
+@pytest.mark.anyio
+async def test_get_leg_types_full_page(client: AsyncClient):
+    leg_types = await create_multiple(client, 6)
+
+    limit = 5
+    response = await client.get(f"{BASE_ENDPOINT}?limit={limit}")
+
+    assert response.status_code == 200
+
+    data = response.json()
+    assert data["leg_types"] == leg_types[:-1]
+    assert data["total"] == 6
+    assert data["limit"] == limit
+    assert data["has_more"] is True
+
+
+@pytest.mark.anyio
+async def test_get_leg_type_success(client: AsyncClient, session: AsyncSession):
+    id = await create_leg_type_and_return_id(session)
+    response = await client.get(f"{BASE_ENDPOINT}/{id}")
+
+    assert response.status_code == 200
+
+    data = response.json()
+    assert data["name"] == VALID_PAYLOAD["name"]
+    assert data["japanese"] == VALID_PAYLOAD["japanese"]
+    assert "id" in data
+
+
+@pytest.mark.anyio
+async def test_get_leg_type_not_found(client: AsyncClient):
+    response = await client.get(f"{BASE_ENDPOINT}/999")
+
+    assert response.status_code == 404
+    assert response.json()["detail"] == "LegType not found"
+
+
+@pytest.mark.anyio
+async def test_create_leg_type_success(client: AsyncClient):
+    headers = get_write_key_header()
+    response = await client.post(BASE_ENDPOINT, json=VALID_PAYLOAD, headers=headers)
+
+    assert response.status_code == 201
+
+    data = response.json()
+    assert data["name"] == VALID_PAYLOAD["name"]
+    assert data["japanese"] == VALID_PAYLOAD["japanese"]
+    assert "id" in data
+
+
+@pytest.mark.anyio
+async def test_create_leg_type_failed_invalid_api_key(client: AsyncClient):
+    headers = get_invalid_write_key_header()
+    response = await client.post(BASE_ENDPOINT, json=VALID_PAYLOAD, headers=headers)
+
+    assert response.status_code == 401
+    assert response.json()["detail"] == "Missing or invalid API key"
+
+
+@pytest.mark.anyio
+async def test_update_leg_type_success(client: AsyncClient, session: AsyncSession):
+    id = await create_leg_type_and_return_id(session)
+    headers = get_write_key_header()
+    response = await client.patch(
+        f"{BASE_ENDPOINT}/{id}", json=VALID_PAYLOAD, headers=headers
+    )
+
+    assert response.status_code == 200
+
+    data = response.json()
+    assert data["name"] == VALID_PAYLOAD["name"]
+    assert data["japanese"] == VALID_PAYLOAD["japanese"]
+    assert data["id"] == id
+
+
+@pytest.mark.anyio
+async def test_update_leg_type_not_found(client: AsyncClient):
+    headers = get_write_key_header()
+    response = await client.patch(
+        f"{BASE_ENDPOINT}/999", json=VALID_PAYLOAD, headers=headers
+    )
+
+    assert response.status_code == 404
+    assert response.json()["detail"] == "LegType not found"
+
+
+@pytest.mark.anyio
+async def test_update_leg_type_failed_invalid_api_key(
+    client: AsyncClient, session: AsyncSession
+):
+    id = await create_leg_type_and_return_id(session)
+    headers = get_invalid_write_key_header()
+    response = await client.patch(
+        f"{BASE_ENDPOINT}/{id}", json=VALID_PAYLOAD, headers=headers
+    )
+
+    assert response.status_code == 401
+    assert response.json()["detail"] == "Missing or invalid API key"
+
+
+@pytest.mark.anyio
+async def test_delete_successful(client: AsyncClient, session: AsyncSession):
+    id = await create_leg_type_and_return_id(session)
+    headers = get_write_key_header()
+    response = await client.delete(f"{BASE_ENDPOINT}/{id}", headers=headers)
+
+    assert response.status_code == 204
+
+
+@pytest.mark.anyio
+async def test_delete_not_found(client: AsyncClient):
+    headers = get_write_key_header()
+    response = await client.delete(f"{BASE_ENDPOINT}/999", headers=headers)
+
+    assert response.status_code == 404
+    assert response.json()["detail"] == "LegType not found"
+
+
+@pytest.mark.anyio
+async def test_delete_invalid_api(client: AsyncClient):
+    headers = get_write_key_header()
+    response = await client.delete(f"{BASE_ENDPOINT}/999", headers=headers)
+
+    assert response.status_code == 404
+    assert response.json()["detail"] == "LegType not found"
+
+
+# Helpers
+async def create_multiple(client, n) -> list[LegTypeRead]:
+    headers = get_write_key_header()
+    leg_types = []
+
+    for i in range(n):
+        json = VALID_PAYLOAD.copy()
+        for key, value in json.items():
+            json[key] = f"{value}{i}"
+
+        response = await client.post(BASE_ENDPOINT, json=json, headers=headers)
+        leg_type = response.json()
+
+        leg_types.append(leg_type)
+
+    return leg_types
