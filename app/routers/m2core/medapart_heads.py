@@ -79,7 +79,7 @@ async def read_head(
     return head
 
 
-@router.post("/medaparts/heads", response_model=M2CoreHeadRead)
+@router.post("/medaparts/heads", response_model=M2CoreHeadRead, status_code=201)
 async def create_head(
     head_create: M2CoreHeadCreate, session: SessionDep, _: ValidateWriteKey
 ) -> M2CoreHead:

@@ -48,7 +48,7 @@ async def read_attribute(id: int, session: SessionDep) -> Attribute:
     return attribute
 
 
-@router.post("/attributes", response_model=AttributeRead)
+@router.post("/attributes", response_model=AttributeRead, status_code=201)
 async def create_attribute(
     attribute_create: AttributeCreate, session: SessionDep, _: ValidateWriteKey
 ) -> Attribute:

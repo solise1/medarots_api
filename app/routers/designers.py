@@ -47,7 +47,7 @@ async def read_designer(id: int, session: SessionDep) -> Designer:
     return designer
 
 
-@router.post("/designers", response_model=DesignerRead)
+@router.post("/designers", response_model=DesignerRead, status_code=201)
 async def create_designer(
     designer_create: DesignerCreate, session: SessionDep, _: ValidateWriteKey
 ) -> Designer:

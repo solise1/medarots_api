@@ -47,7 +47,7 @@ async def read_medarot(id: int, session: SessionDep) -> Medarot:
     return medarot
 
 
-@router.post("/medarots", response_model=MedarotRead)
+@router.post("/medarots", response_model=MedarotRead, status_code=201)
 async def create_medarot(
     medarot_create: MedarotCreate, session: SessionDep, _: ValidateWriteKey
 ) -> Medarot:

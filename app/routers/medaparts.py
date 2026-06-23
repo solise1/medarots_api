@@ -47,7 +47,7 @@ async def read_medapart(id: int, session: SessionDep) -> Medapart:
     return medapart
 
 
-@router.post("/medaparts", response_model=MedapartRead)
+@router.post("/medaparts", response_model=MedapartRead, status_code=201)
 async def create_medapart(
     medapart_create: MedapartCreate, session: SessionDep, _: ValidateWriteKey
 ) -> Medapart:

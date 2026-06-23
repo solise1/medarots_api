@@ -42,7 +42,7 @@ async def read_skill(id: int, session: SessionDep) -> Skill:
     return skill
 
 
-@router.post("/skills", response_model=SkillRead)
+@router.post("/skills", response_model=SkillRead, status_code=201)
 async def create_skill(
     skill_create: SkillCreate, session: SessionDep, _: ValidateWriteKey
 ) -> Skill:

@@ -79,7 +79,7 @@ async def read_skill(
     return skill
 
 
-@router.post("/skills", response_model=M2CoreSkillRead)
+@router.post("/skills", response_model=M2CoreSkillRead, status_code=201)
 async def create_skill(
     skill_create: M2CoreSkillCreate, session: SessionDep, _: ValidateWriteKey
 ) -> M2CoreSkill:

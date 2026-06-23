@@ -87,7 +87,7 @@ async def read_attribute(
     return attribute
 
 
-@router.post("/attributes", response_model=M2CoreAttributeRead)
+@router.post("/attributes", response_model=M2CoreAttributeRead, status_code=201)
 async def create_attribute(
     attribute_create: M2CoreAttributeCreate, session: SessionDep, _: ValidateWriteKey
 ) -> M2CoreAttribute:

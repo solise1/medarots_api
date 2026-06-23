@@ -85,7 +85,7 @@ async def read_leg_type(
     return leg_type
 
 
-@router.post("/leg_types", response_model=M2CoreLegTypeRead)
+@router.post("/leg_types", response_model=M2CoreLegTypeRead, status_code=201)
 async def create_leg_type(
     leg_type_create: M2CoreLegTypeCreate, session: SessionDep, _: ValidateWriteKey
 ) -> M2CoreLegType:

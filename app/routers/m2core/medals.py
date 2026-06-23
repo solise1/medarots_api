@@ -79,7 +79,7 @@ async def read_medal(
     return medal
 
 
-@router.post("/medals", response_model=M2CoreMedalRead)
+@router.post("/medals", response_model=M2CoreMedalRead, status_code=201)
 async def create_medal(
     medal_create: M2CoreMedalCreate, session: SessionDep, _: ValidateWriteKey
 ) -> M2CoreMedal:

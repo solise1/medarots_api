@@ -83,7 +83,7 @@ async def read_medarot(
     return medarot
 
 
-@router.post("/medarots", response_model=M2CoreMedarotRead)
+@router.post("/medarots", response_model=M2CoreMedarotRead, status_code=201)
 async def create_medarot(
     medarot_create: M2CoreMedarotCreate, session: SessionDep, _: ValidateWriteKey
 ) -> M2CoreMedarot:

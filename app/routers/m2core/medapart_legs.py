@@ -79,7 +79,7 @@ async def read_legs(
     return legs
 
 
-@router.post("/medaparts/legs", response_model=M2CoreLegsRead)
+@router.post("/medaparts/legs", response_model=M2CoreLegsRead, status_code=201)
 async def create_legs(
     legs_create: M2CoreLegsCreate, session: SessionDep, _: ValidateWriteKey
 ) -> M2CoreLegs:

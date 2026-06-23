@@ -79,7 +79,7 @@ async def read_action(
     return action
 
 
-@router.post("/actions", response_model=M2CoreActionRead)
+@router.post("/actions", response_model=M2CoreActionRead, status_code=201)
 async def create_action(
     action_create: M2CoreActionCreate, session: SessionDep, _: ValidateWriteKey
 ) -> M2CoreAction:

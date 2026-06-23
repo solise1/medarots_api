@@ -79,7 +79,7 @@ async def read_arm(
     return arm
 
 
-@router.post("/medaparts/arms", response_model=M2CoreArmRead)
+@router.post("/medaparts/arms", response_model=M2CoreArmRead, status_code=201)
 async def create_arm(
     arm_create: M2CoreArmCreate, session: SessionDep, _: ValidateWriteKey
 ) -> M2CoreArm:

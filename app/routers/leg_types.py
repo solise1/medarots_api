@@ -47,7 +47,7 @@ async def read_leg_type(id: int, session: SessionDep) -> LegType:
     return leg_type
 
 
-@router.post("/leg_types", response_model=LegTypeRead)
+@router.post("/leg_types", response_model=LegTypeRead, status_code=201)
 async def create_leg_type(
     leg_type_create: LegTypeCreate, session: SessionDep, _: ValidateWriteKey
 ) -> LegType:

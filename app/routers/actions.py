@@ -47,7 +47,7 @@ async def read_action(id: int, session: SessionDep) -> Action:
     return action
 
 
-@router.post("/actions", response_model=ActionRead)
+@router.post("/actions", response_model=ActionRead, status_code=201)
 async def create_action(
     action_create: ActionCreate, session: SessionDep, _: ValidateWriteKey
 ) -> Action:
