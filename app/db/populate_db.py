@@ -6,7 +6,6 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.db.session import engine
 from app.models.action import Action
 from app.models.attribute import Attribute
-from app.models.base_model import BaseModel
 from app.models.designer import Designer
 from app.models.leg_type import LegType
 from app.models.m2core.action import M2CoreAction
@@ -23,54 +22,56 @@ from app.models.medapart import Medapart
 from app.models.medarot import Medarot
 from app.models.skill import Skill
 
-AnyModel = (
-    Action
-    | Attribute
-    | Designer
-    | LegType
-    | Medal
-    | Medarot
-    | Medapart
-    | Skill
-    | M2CoreAction
+ModelWithoutDependencies = (
+    Action | Attribute | Designer | LegType | Medal | Medapart | Skill
+)
+
+M2CoreModels = (
+    M2CoreAction
     | M2CoreAttribute
     | M2CoreLegType
     | M2CoreMedal
-    | M2CoreMedarot
     | M2CoreArm
     | M2CoreHead
     | M2CoreLegs
+    | M2CoreMedarot
     | M2CoreSkill
 )
+
+ModelWithDependencies = Medarot | M2CoreModels
 
 
 async def main():
     async with AsyncSession(engine) as session:
-        await setup_base(session)
+        base_dependencies = await setup_base(session)
 
-        await setup_m2core(session)
+        await setup_m2core(session, base_dependencies)
 
 
-async def setup_base(session: AsyncSession) -> dict[str, dict[str, int]]:
-    actions = await setup_without_dependencies(session, "app/data/actions", Action)
+async def setup_base(
+    session: AsyncSession, base_path="app/data"
+) -> dict[str, dict[str, int]]:
+    actions = await setup_without_dependencies(session, f"{base_path}/actions", Action)
 
     attributes = await setup_without_dependencies(
-        session, "app/data/attributes", Attribute
+        session, f"{base_path}/attributes", Attribute
     )
 
     designers = await setup_without_dependencies(
-        session, "app/data/designers", Designer
+        session, f"{base_path}/designers", Designer
     )
 
-    leg_types = await setup_without_dependencies(session, "app/data/leg_types", LegType)
-
-    medals = await setup_without_dependencies(session, "app/data/medals", Medal)
-
-    medarots = await setup_with_dependencies(
-        session, "app/data/medarots", Medarot, [(Designer, designers)]
+    leg_types = await setup_without_dependencies(
+        session, f"{base_path}/leg_types", LegType
     )
 
-    skills = await setup_without_dependencies(session, "app/data/skills", Skill)
+    medals = await setup_without_dependencies(session, f"{base_path}/medals", Medal)
+
+    skills = await setup_without_dependencies(session, f"{base_path}/skills", Skill)
+
+    medarots = await setup_with_dependencies_from_str(
+        session, f"{base_path}/medarots", Medarot, [("designer_id", designers)]
+    )
 
     # TODO: serialize medaparts and implement
     # medaparts = await setup_without_dependencies(session, "app/data/medaparts", Medapart)
@@ -87,42 +88,99 @@ async def setup_base(session: AsyncSession) -> dict[str, dict[str, int]]:
     }
 
 
-async def setup_m2core(session: AsyncSession) -> None:
-    return
+async def setup_m2core(
+    session: AsyncSession,
+    base_dependencies: dict[str, dict[str, int]],
+    base_path="app/data/m2core",
+) -> dict[str, dict[str, int]]:
+    m2core_action_deps = [("action_id", base_dependencies["actions"])]
+    m2core_actions = await setup_with_dependencies_from_str(
+        session, f"{base_path}/actions", M2CoreAction, m2core_action_deps
+    )
+
+    m2core_attribute_deps = [("attribute_id", base_dependencies["attributes"])]
+    m2core_attributes = await setup_with_dependencies_from_str(
+        session, f"{base_path}/attributes", M2CoreAttribute, m2core_attribute_deps
+    )
+
+    m2core_leg_type_deps = [("leg_type_id", base_dependencies["leg_types"])]
+    m2core_leg_types = await setup_with_dependencies_from_str(
+        session, f"{base_path}/leg_types", M2CoreLegType, m2core_leg_type_deps
+    )
+
+    m2core_skill_deps = [("skill_id", base_dependencies["skills"])]
+    m2core_skills = await setup_with_dependencies_from_str(
+        session, f"{base_path}/skills", M2CoreSkill, m2core_skill_deps
+    )
+
+    m2core_medal_deps = [
+        ("medal_id", base_dependencies["medals"]),
+        ("m2core_attribute_id", m2core_attributes),
+        ("m2core_skill_id", m2core_skills),
+    ]
+    m2core_medals = await setup_with_dependencies_from_str(
+        session, f"{base_path}/medals", M2CoreMedal, m2core_medal_deps
+    )
+
+    m2core_skill_deps = [("medarot_id", base_dependencies["medarots"])]
+    m2core_medarots = await setup_with_dependencies_from_str(
+        session, f"{base_path}/medarots", Medarot, m2core_skill_deps
+    )
+
+    # TODO: serialize medaparts and implement
+    return {
+        "m2core_actions": m2core_actions,
+        "m2core_attributes": m2core_attributes,
+        "m2core_leg_types": m2core_leg_types,
+        "m2core_medals": m2core_medals,
+        "m2core_medarots": m2core_medarots,
+        "m2core_skills": m2core_skills,
+        # "m2core_arms": m2core_arms,
+        # "m2core_heads": m2core_heads,
+        # "m2core_legs": m2core_legs,
+    }
 
 
-async def setup_with_dependencies(
+async def setup_with_dependencies_from_str(
     session: AsyncSession,
     path: str,
-    cls,
-    dependencies: list[tuple[AnyModel, dict[str, int]]],
-):
-    path = "app/data/medarots"
+    cls: type[ModelWithDependencies],
+    dependencies: list[tuple[str, dict[str, int]]],
+    return_dict: bool = True,
+) -> dict[str, int]:
+    rows = {}
 
     for filename in os.listdir(path):
         with open(f"{path}/{filename}") as f:
             data = json.load(f)
-            data["id"] = int(data["id"])
 
-            medarot2core_number = int(filename.split(".")[0])  # "1.json" => 1
-            data["medarot2core_number"] = medarot2core_number
+            for dependency in dependencies:
+                dependency_id, dependency_rows = dependency
+                dependency_attr = dependency_id.removesuffix("_id")
 
-            designer = data.pop("designer")
+                name: str = data.pop(dependency_attr).lower()
 
-            if designer == "Horuma Rin":
-                designer = "Rin Horuma"
+                data[dependency_id] = dependency_rows[name]
 
-            if designer in designers:
-                data["designer_id"] = designers[designer]
-
-            medarot = Medarot(**data)
-
-            session.add(medarot)
+            row = cls(**data)
+            session.add(row)
             await session.commit()
+            await session.refresh(row)
+
+            if return_dict:
+                if isinstance(row, Medarot):
+                    rows[row.name] = row.id
+                elif hasattr(row, "ingame_name"):
+                    rows[row.ingame_name] = row.id
+
+    return rows
 
 
 async def setup_without_dependencies(
-    session: AsyncSession, path: str, cls: type[AnyModel], return_dict: bool = False
+    session: AsyncSession,
+    path: str,
+    cls: type[ModelWithoutDependencies],
+    return_dict: bool = True,
 ) -> dict[str, int]:
     rows = {}
 
@@ -136,10 +194,10 @@ async def setup_without_dependencies(
             await session.refresh(row)
 
             if return_dict:
-                if hasattr(cls, "name"):
-                    rows[row.name] = row.id  # ty: ignore
-                elif hasattr(cls, "ingame_name"):
-                    rows[row.ingame_name] = row.id  # ty: ignore
+                if hasattr(row, "name"):
+                    rows[row.name] = row.id
+                elif hasattr(row, "ingame_name"):
+                    rows[row.ingame_name] = row.id
 
     return rows
 
