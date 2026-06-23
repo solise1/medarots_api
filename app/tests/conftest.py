@@ -1,12 +1,15 @@
+# ruff: noqa: E402 (disabled import at the top so Ruff won't complain about the Settings line)
 import os
 from collections.abc import AsyncGenerator
 from pathlib import Path
 
+from app.config import Settings
+
+Settings.model_config["env_file"] = ""
 os.environ["WRITE_KEY"] = "testing"
 os.environ["DATABASE_URL"] = (
     f"sqlite+aiosqlite:////{Path(__file__).resolve().parent}/database.db"
 )
-
 
 import pytest
 from httpx import ASGITransport, AsyncClient
@@ -87,3 +90,11 @@ async def client(db_session: AsyncSession) -> AsyncGenerator[AsyncClient]:
         yield ac
 
     app.dependency_overrides.clear()
+
+
+def get_write_key_header() -> dict[str, str]:
+    return {"X-API-Key": os.environ["WRITE_KEY"]}
+
+
+def get_invalid_write_key_header() -> dict[str, str]:
+    return {"X-API-Key": "some invalid key"}
