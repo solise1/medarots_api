@@ -27,7 +27,7 @@ class _M2CoreArmBase(BaseModel):
     left: bool
 
     # General FK
-    attribute_id: PositiveInt
+    m2core_attribute_id: PositiveInt
     m2core_medarot_id: PositiveInt
 
     # Weapon specific FK
@@ -76,7 +76,7 @@ class M2CoreArmUpdate(BaseModel):
     radiation: int | None = None
     left: bool | None = None
 
-    attribute_id: PositiveInt | None = None
+    m2core_attribute_id: PositiveInt | None = None
     m2core_medarot_id: PositiveInt | None = None
     medapart_id: PositiveInt | None = None
 

@@ -25,7 +25,7 @@ class _M2CoreHeadBase(BaseModel):
     uses: int = Field(examples=[8])
 
     # General FK
-    attribute_id: PositiveInt
+    m2core_attribute_id: PositiveInt
     m2core_medarot_id: PositiveInt
 
     # Weapon specific FK
@@ -72,7 +72,7 @@ class M2CoreHeadUpdate(_M2CoreHeadBase):
 
     uses: int | None = None
 
-    attribute_id: PositiveInt | None = None
+    m2core_attribute_id: PositiveInt | None = None
     m2core_skill_id: PositiveInt | None = None
     m2core_action_id: PositiveInt | None = None
 

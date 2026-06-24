@@ -17,14 +17,14 @@ class _M2CoreLegsBase(BaseModel):
     armor: int = Field(examples=[25])
 
     # Leg specific Fields
-    armor: int = Field(examples=[67])
+    propulsion: int = Field(examples=[67])
     evasion: int = Field(examples=[48])
     defense: int = Field(examples=[10])
     proximity: int = Field(examples=[39])
     remoteness: int = Field(examples=[16])
 
     # General FK
-    attribute_id: PositiveInt
+    m2core_attribute_id: PositiveInt
     m2core_medarot_id: PositiveInt
 
     # Leg specific FK
@@ -70,7 +70,7 @@ class M2CoreLegsUpdate(_M2CoreLegsBase):
     proximity: int | None = None
     remoteness: int | None = None
 
-    attribute_id: PositiveInt | None = None
+    m2core_attribute_id: PositiveInt | None = None
     m2core_medarot_id: PositiveInt | None = None
     medapart_id: PositiveInt | None = None
 
