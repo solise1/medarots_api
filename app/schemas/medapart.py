@@ -1,4 +1,13 @@
+from enum import Enum
+
 from pydantic import BaseModel, ConfigDict, Field, NonNegativeInt, PositiveInt
+
+
+class TypeEnum(str, Enum):
+    head = "head"
+    left_arm = "left_arm"
+    right_arm = "right_arm"
+    legs = "legs"
 
 
 class _MedapartBase(BaseModel):
@@ -6,6 +15,7 @@ class _MedapartBase(BaseModel):
     japanese: str = Field(examples=["エレクトミサイル"])
     male: bool
     medarot_id: PositiveInt
+    type: TypeEnum
 
 
 class MedapartRead(_MedapartBase):

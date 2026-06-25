@@ -6,6 +6,7 @@ from app.models.attribute import Attribute
 from app.models.designer import Designer
 from app.models.leg_type import LegType
 from app.models.medal import Medal
+from app.models.medapart import Medapart
 from app.models.medarot import Medarot
 from app.models.skill import Skill
 
@@ -20,14 +21,30 @@ async def create_action_and_return_id(session: AsyncSession) -> int:
     return action.id
 
 
-async def create_attribute_and_return_id(session: AsyncSession) -> int:
-    action = Attribute(**{"name": "Fight", "japanese": "かくとう"})
-
-    session.add(action)
+async def cleanup_action(session: AsyncSession) -> None:
+    action = await session.scalar(select(Action).where(Action.name == "Sword"))
+    if action is None:
+        return
+    await session.delete(action)
     await session.commit()
-    await session.refresh(action)
 
-    return action.id
+
+async def create_attribute_and_return_id(session: AsyncSession) -> int:
+    attribute = Attribute(**{"name": "Fight", "japanese": "かくとう"})
+
+    session.add(attribute)
+    await session.commit()
+    await session.refresh(attribute)
+
+    return attribute.id
+
+
+async def cleanup_attribute(session: AsyncSession) -> None:
+    attribute = await session.scalar(select(Attribute).where(Attribute.name == "Fight"))
+    if attribute is None:
+        return
+    await session.delete(attribute)
+    await session.commit()
 
 
 async def create_designer_and_return_id(session: AsyncSession) -> int:
@@ -46,6 +63,16 @@ async def create_designer_and_return_id(session: AsyncSession) -> int:
     return designer.id
 
 
+async def cleanup_designer(session: AsyncSession) -> None:
+    designer = await session.scalar(
+        select(Designer).where(Designer.name == "Rin Horuma")
+    )
+    if designer is None:
+        return
+    await session.delete(designer)
+    await session.commit()
+
+
 async def create_leg_type_and_return_id(session: AsyncSession) -> int:
     leg_type = LegType(**{"name": "Flying", "japanese": "飛行"})
 
@@ -54,6 +81,14 @@ async def create_leg_type_and_return_id(session: AsyncSession) -> int:
     await session.refresh(leg_type)
 
     return leg_type.id
+
+
+async def cleanup_leg_type(session: AsyncSession) -> None:
+    leg_type = await session.scalar(select(LegType).where(LegType.name == "Flying"))
+    if leg_type is None:
+        return
+    await session.delete(leg_type)
+    await session.commit()
 
 
 async def create_medal_and_return_id(session: AsyncSession) -> int:
@@ -66,7 +101,51 @@ async def create_medal_and_return_id(session: AsyncSession) -> int:
     return medal.id
 
 
-async def find_or_create_medarot_and_return_id(session: AsyncSession) -> int:
+async def cleanup_medal(session: AsyncSession) -> None:
+    medal = await session.scalar(select(Medal).where(Medal.name == "Kraken"))
+    if medal is None:
+        return
+    await session.delete(medal)
+    await session.commit()
+
+
+async def create_medapart_and_return_id(session: AsyncSession) -> int:
+    elect_missile = {
+        "name": "Elect-Missile",
+        "japanese": "エレクトミサイル",
+        "male": True,
+        "type": "left_arm",
+    }
+
+    medarot = await session.scalar(select(Medarot).where(Medarot.name == "Gaufbullet"))
+
+    if medarot:
+        medarot_id = medarot.id
+    else:
+        medarot_id = await create_medarot_and_return_id(session)
+
+    elect_missile["medarot_id"] = medarot_id
+    medapart = Medapart(**elect_missile)
+
+    session.add(medapart)
+    await session.commit()
+    await session.refresh(medapart)
+
+    return medapart.id
+
+
+async def cleanup_medapart(session: AsyncSession) -> None:
+    medapart = await session.scalar(
+        select(Medapart).where(Medapart.name == "Elect-Missile")
+    )
+    if medapart:
+        await session.delete(medapart)
+        await session.commit()
+
+    await cleanup_medarot(session)
+
+
+async def create_medarot_and_return_id(session: AsyncSession) -> int:
     gaufbullet = {
         "name": "Gaufbullet",
         "japanese": "ゴーフバレット",
@@ -74,13 +153,6 @@ async def find_or_create_medarot_and_return_id(session: AsyncSession) -> int:
         "motif": "Bat",
         "description": None,
     }
-
-    medarot = await session.scalar(
-        select(Medarot).where(Medarot.name == gaufbullet["name"])
-    )
-
-    if medarot is not None:
-        return medarot.id
 
     designer_id = await create_designer_and_return_id(session)
     gaufbullet["designer_id"] = designer_id
@@ -93,6 +165,15 @@ async def find_or_create_medarot_and_return_id(session: AsyncSession) -> int:
     return medarot.id
 
 
+async def cleanup_medarot(session: AsyncSession) -> None:
+    medarot = await session.scalar(select(Medarot).where(Medarot.name == "Gaufbullet"))
+    if medarot:
+        await session.delete(medarot)
+        await session.commit()
+
+    await cleanup_designer(session)
+
+
 async def create_skill_and_return_id(session: AsyncSession) -> int:
     skill = Skill(**{"name": "Strike", "japanese": "なぐる"})
 
@@ -101,3 +182,11 @@ async def create_skill_and_return_id(session: AsyncSession) -> int:
     await session.refresh(skill)
 
     return skill.id
+
+
+async def cleanup_skill(session: AsyncSession) -> None:
+    skill = await session.scalar(select(Skill).where(Skill.name == "Strike"))
+    if skill is None:
+        return
+    await session.delete(skill)
+    await session.commit()

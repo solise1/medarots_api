@@ -4,7 +4,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.schemas.designer import DesignerRead
 from app.tests.conftest import get_invalid_write_key_header, get_write_key_header
-from app.tests.factories import create_designer_and_return_id
+from app.tests.factories import cleanup_designer, create_designer_and_return_id
 
 BASE_ENDPOINT = "/api/v1/designers"
 VALID_PAYLOAD = {
@@ -54,6 +54,8 @@ async def test_get_designer_success(client: AsyncClient, session: AsyncSession):
     assert data["japanese"] == VALID_PAYLOAD["japanese"]
     assert "id" in data
 
+    await cleanup_designer(session)
+
 
 @pytest.mark.anyio
 async def test_get_designer_not_found(client: AsyncClient):
@@ -100,6 +102,8 @@ async def test_update_designer_success(client: AsyncClient, session: AsyncSessio
     assert data["japanese"] == VALID_PAYLOAD["japanese"]
     assert data["id"] == id
 
+    await cleanup_designer(session)
+
 
 @pytest.mark.anyio
 async def test_update_designer_not_found(client: AsyncClient):
@@ -125,6 +129,8 @@ async def test_update_designer_failed_invalid_api_key(
     assert response.status_code == 401
     assert response.json()["detail"] == "Missing or invalid API key"
 
+    await cleanup_designer(session)
+
 
 @pytest.mark.anyio
 async def test_delete_successful(client: AsyncClient, session: AsyncSession):
@@ -133,6 +139,8 @@ async def test_delete_successful(client: AsyncClient, session: AsyncSession):
     response = await client.delete(f"{BASE_ENDPOINT}/{id}", headers=headers)
 
     assert response.status_code == 204
+
+    await cleanup_designer(session)
 
 
 @pytest.mark.anyio
