@@ -1,4 +1,5 @@
 {
+  "ingame_name": "Berserk",
   "description": "User can't defend or dodge during cooldown.",
   "proximity": true,
   "attack": true

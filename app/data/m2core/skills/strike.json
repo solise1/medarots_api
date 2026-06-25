@@ -1,4 +1,5 @@
 {
+  "ingame_name": "Strike",
   "description": "User can dodge but can't defend during cooldown.",
   "proximity": true,
   "attack": true

@@ -1,4 +1,5 @@
 {
+  "ingame_name": "Shoot",
   "description": "User can defend and dodge during cooldown.",
   "proximity": false,
   "attack": true
