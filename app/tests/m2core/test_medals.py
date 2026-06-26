@@ -3,8 +3,12 @@ from httpx import AsyncClient
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.models.attribute import Attribute
+from app.models.m2core.attribute import M2CoreAttribute
 from app.models.m2core.medal import M2CoreMedal
+from app.models.m2core.skill import M2CoreSkill
 from app.models.medal import Medal
+from app.models.skill import Skill
 from app.tests.conftest import get_invalid_write_key_header, get_write_key_header
 from app.tests.factories import cleanup_medal, create_medal_and_return_id
 from app.tests.m2core.factories import (
@@ -24,7 +28,7 @@ VALID_PAYLOAD = {
     "ingame_name": "Squid",
     "letter": "I",
     "compatibility_bonus": 7,
-    "m2core_attribute": 1,
+    "m2core_attribute_id": 1,
     "m2core_skill_id": 1,
     "medal_id": 1,
 }
@@ -59,6 +63,11 @@ async def test_get_medals_full_page(client: AsyncClient, session: AsyncSession):
 
     await session.execute(delete(M2CoreMedal))
     await session.execute(delete(Medal))
+    await session.execute(delete(M2CoreAttribute))
+    await session.execute(delete(Attribute))
+    await session.execute(delete(M2CoreSkill))
+    await session.execute(delete(Skill))
+
     await session.commit()
 
 

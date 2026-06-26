@@ -21,7 +21,7 @@ class _M2CoreMedalBase(BaseModel):
         default=1,
         examples=[1],
     )
-    m2core_attribute: PositiveInt
+    m2core_attribute_id: PositiveInt
 
 
 class M2CoreMedalRead(_M2CoreMedalBase):
@@ -56,7 +56,7 @@ class M2CoreMedalUpdate(_M2CoreMedalBase):
     letter: str | None = None
     compatibility_bonus: int | None = None
     m2core_skill_id: PositiveInt | None = None
-    m2core_attribute: PositiveInt | None = None
+    m2core_attribute_id: PositiveInt | None = None
     medal_id: PositiveInt | None = None
 
 
