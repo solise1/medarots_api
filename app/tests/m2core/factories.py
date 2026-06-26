@@ -85,7 +85,7 @@ async def cleanup_m2core_attribute(session: AsyncSession) -> None:
 async def create_m2core_leg_type_and_return_id(session: AsyncSession) -> int:
     m2core_data = {
         "ingame_name": "Air",
-        "description": "Best when battling in Plains & Desert fields.",
+        "description": 'Best when battling in "Plains" & "Desert" fields.',
     }
 
     leg_type_id = await create_leg_type_and_return_id(session)
@@ -111,16 +111,19 @@ async def cleanup_m2core_leg_type(session: AsyncSession) -> None:
 
 
 async def create_m2core_medal_and_return_id(session: AsyncSession) -> int:
+    medal_id = await create_medal_and_return_id(session)
+    m2core_attribute_id = await create_m2core_attribute_and_return_id(session)
+    m2core_skill_id = await create_m2core_skill_and_return_id(session)
+
     m2core_data = {
         "ingame_name": "Squid",
         "compatibility_bonus": 7,
         "letter": "I",
-        "m2core_attribute": "Bind",
-        "m2core_skill": "Support",
+        "medal_id": medal_id,
+        "m2core_attribute_id": m2core_attribute_id,
+        "m2core_skill_id": m2core_skill_id,
     }
 
-    medal_id = await create_medal_and_return_id(session)
-    m2core_data["medal_id"] = medal_id
     m2core_medal = M2CoreMedal(**m2core_data)
 
     session.add(m2core_medal)
@@ -139,6 +142,8 @@ async def cleanup_m2core_medal(session: AsyncSession) -> None:
         await session.commit()
 
     await cleanup_medal(session)
+    await cleanup_m2core_attribute(session)
+    await cleanup_m2core_skill(session)
 
 
 async def create_m2core_arm_and_return_id(session: AsyncSession) -> int:

@@ -2,7 +2,6 @@ import pytest
 from httpx import AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.schemas.medal import MedalRead
 from app.tests.conftest import get_invalid_write_key_header, get_write_key_header
 from app.tests.factories import cleanup_medal, create_medal_and_return_id
 
@@ -161,14 +160,15 @@ async def test_delete_invalid_api(client: AsyncClient):
 
 
 # Helpers
-async def create_multiple(client, n) -> list[MedalRead]:
+async def create_multiple(client, n) -> list[dict[str, str | int]]:
     headers = get_write_key_header()
-    medals = []
+    medals: list[dict[str, str | int]] = []
 
     for i in range(n):
         json = VALID_PAYLOAD.copy()
         for key, value in json.items():
-            json[key] = f"{value}{i}"
+            if isinstance(value, str):
+                json[key] = f"{value}{i}"
 
         response = await client.post(BASE_ENDPOINT, json=json, headers=headers)
         medal = response.json()

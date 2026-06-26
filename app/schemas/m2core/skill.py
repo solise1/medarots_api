@@ -13,7 +13,7 @@ from app.schemas.skill import SkillRead
 class _M2CoreSkillBase(BaseModel):
     ingame_name: str = Field(title="Official English name", examples=["Strike"])
     description: str = Field(
-        examples=["User can dodge but can't defend during cooldown"]
+        examples=["User can dodge but can't defend during cooldown."]
     )
     proximity: bool
     attack: bool

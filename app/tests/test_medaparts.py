@@ -1,17 +1,18 @@
 import pytest
 from httpx import AsyncClient
-from sqlalchemy import or_, select
+from sqlalchemy import delete, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.models.designer import Designer
 from app.models.medapart import Medapart
-from app.schemas.medapart import MedapartRead
+from app.models.medarot import Medarot
 from app.tests.conftest import get_invalid_write_key_header, get_write_key_header
 from app.tests.factories import (
     cleanup_medapart,
-    cleanup_medarot,
     create_medapart_and_return_id,
     create_medarot_and_return_id,
 )
+from app.tests.test_medarots import create_multiple as create_multiple_medarots
 
 BASE_ENDPOINT = "/api/v1/medaparts"
 VALID_PAYLOAD = {
@@ -50,7 +51,10 @@ async def test_get_medaparts_full_page(client: AsyncClient, session: AsyncSessio
     assert data["limit"] == limit
     assert data["has_more"] is True
 
-    await cleanup_medarot(session)
+    await session.execute(delete(Medapart))
+    await session.execute(delete(Medarot))
+    await session.execute(delete(Designer))
+    await session.commit()
 
 
 @pytest.mark.anyio
@@ -195,19 +199,17 @@ async def test_delete_invalid_api(client: AsyncClient):
 
 
 # Helpers
-async def create_multiple(client, n, session) -> list[MedapartRead]:
+async def create_multiple(client, n, session) -> list[dict[str, str | int | bool]]:
     headers = get_write_key_header()
-    medaparts = []
-
-    medarot_id = await create_medarot_and_return_id(session)
+    medaparts: list[dict[str, str | int | bool]] = []
+    medarots = await create_multiple_medarots(client, n, session)
 
     for i in range(n):
         json = VALID_PAYLOAD.copy()
-        json["medarot_id"] = medarot_id
+        json["medarot_id"] = medarots[i]["id"]
         for key, value in json.items():
-            if value is None or isinstance(value, bool) or value == "left_arm":
-                continue
-            json[key] = f"{value}{i}"
+            if isinstance(value, str) and value != "left_arm":
+                json[key] = f"{value}{i}"
 
         response = await client.post(BASE_ENDPOINT, json=json, headers=headers)
         medapart = response.json()

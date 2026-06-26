@@ -14,6 +14,7 @@ from app.routers import (
     skills,
 )
 from app.routers.m2core import actions as m2core_actions
+from app.routers.m2core import attributes as m2core_attributes
 from app.routers.m2core import leg_types as m2core_leg_types
 from app.routers.m2core import medals as m2core_medals
 from app.routers.m2core import medapart_arms as m2core_medapart_arms
@@ -43,6 +44,7 @@ app.include_router(skills.router)
 
 # M2Core
 app.include_router(m2core_actions.router)
+app.include_router(m2core_attributes.router)
 app.include_router(m2core_leg_types.router)
 app.include_router(m2core_medals.router)
 app.include_router(m2core_medapart_arms.router)

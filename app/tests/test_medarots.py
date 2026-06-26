@@ -1,10 +1,10 @@
 import pytest
 from httpx import AsyncClient
-from sqlalchemy import or_, select
+from sqlalchemy import delete, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.models.designer import Designer
 from app.models.medarot import Medarot
-from app.schemas.medarot import MedarotRead
 from app.tests.conftest import get_invalid_write_key_header, get_write_key_header
 from app.tests.factories import (
     cleanup_medarot,
@@ -36,8 +36,8 @@ async def test_get_medarots_empty(client: AsyncClient):
 
 
 @pytest.mark.anyio
-async def test_get_medarots_full_page(client: AsyncClient):
-    medarots = await create_multiple(client, 6)
+async def test_get_medarots_full_page(client: AsyncClient, session: AsyncSession):
+    medarots = await create_multiple(client, 6, session)
 
     limit = 5
     response = await client.get(f"{BASE_ENDPOINT}?limit={limit}")
@@ -49,6 +49,10 @@ async def test_get_medarots_full_page(client: AsyncClient):
     assert data["total"] == 6
     assert data["limit"] == limit
     assert data["has_more"] is True
+
+    await session.execute(delete(Medarot))
+    await session.execute(delete(Designer))
+    await session.commit()
 
 
 @pytest.mark.anyio
@@ -193,16 +197,17 @@ async def test_delete_invalid_api(client: AsyncClient):
 
 
 # Helpers
-async def create_multiple(client, n) -> list[MedarotRead]:
+async def create_multiple(client, n, session) -> list[dict[str, str | int | bool]]:
     headers = get_write_key_header()
     medarots = []
+    designer_id = await create_designer_and_return_id(session)
 
     for i in range(n):
         json = VALID_PAYLOAD.copy()
         for key, value in json.items():
-            if value is None or isinstance(value, bool):
-                continue
-            json[key] = f"{value}{i}"
+            if isinstance(value, str):
+                json[key] = f"{value}{i}"
+        json["designer_id"] = designer_id
 
         response = await client.post(BASE_ENDPOINT, json=json, headers=headers)
         medarot = response.json()

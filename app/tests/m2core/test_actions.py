@@ -1,16 +1,17 @@
 import pytest
 from httpx import AsyncClient
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.models.action import Action
 from app.models.m2core.action import M2CoreAction
-from app.schemas.m2core.action import M2CoreActionRead
 from app.tests.conftest import get_invalid_write_key_header, get_write_key_header
 from app.tests.factories import cleanup_action, create_action_and_return_id
 from app.tests.m2core.factories import (
     cleanup_m2core_action,
     create_m2core_action_and_return_id,
 )
+from app.tests.test_actions import create_multiple as create_multiple_base_actions
 
 BASE_ENDPOINT = "/api/v1/m2core/actions"
 VALID_PAYLOAD = {
@@ -35,7 +36,7 @@ async def test_get_actions_empty(client: AsyncClient):
 
 @pytest.mark.anyio
 async def test_get_actions_full_page(client: AsyncClient, session: AsyncSession):
-    actions = await create_multiple(client, 6, session)
+    actions = await create_multiple(client, 6)
 
     limit = 5
     response = await client.get(f"{BASE_ENDPOINT}?limit={limit}")
@@ -48,8 +49,9 @@ async def test_get_actions_full_page(client: AsyncClient, session: AsyncSession)
     assert data["limit"] == limit
     assert data["has_more"] is True
 
-    await session.delete(select(M2CoreAction))
-    await cleanup_action(session)
+    await session.execute(delete(M2CoreAction))
+    await session.execute(delete(Action))
+    await session.commit()
 
 
 @pytest.mark.anyio
@@ -195,22 +197,22 @@ async def test_delete_invalid_api(client: AsyncClient):
 
 
 # Helpers
-async def create_multiple(client, n, session) -> list[M2CoreActionRead]:
+async def create_multiple(client, n) -> list[dict[str, str | int | None]]:
     headers = get_write_key_header()
-    actions = []
-
-    action_id = await create_action_and_return_id(session)
+    actions = await create_multiple_base_actions(client, n)
+    m2core_actions = []
 
     for i in range(n):
         json = VALID_PAYLOAD.copy()
-        json["action_id"] = action_id
+        json["action_id"] = actions[i]["id"]
+
         for key, value in json.items():
             if isinstance(value, str):
                 json[key] = f"{value}{i}"
 
         response = await client.post(BASE_ENDPOINT, json=json, headers=headers)
-        action = response.json()
+        m2core_action = response.json()
 
-        actions.append(action)
+        m2core_actions.append(m2core_action)
 
-    return actions
+    return m2core_actions
