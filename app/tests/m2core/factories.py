@@ -348,10 +348,10 @@ async def _cleanup_m2core_medapart_dependencies(
     session: AsyncSession, legs=False
 ) -> None:
     if legs:
-        await cleanup_leg_type(session)
+        await cleanup_m2core_leg_type(session)
     else:
-        await cleanup_action(session)
-        await cleanup_skill(session)
+        await cleanup_m2core_action(session)
+        await cleanup_m2core_skill(session)
     await cleanup_m2core_attribute(session)
     await cleanup_m2core_medarot(session)
     await cleanup_medapart(session)
