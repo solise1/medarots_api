@@ -1,3 +1,4 @@
 **/__pycache*
 app/.env
 app/tests/database.db
+app/data
