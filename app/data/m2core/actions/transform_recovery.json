@@ -2,5 +2,5 @@
   "ingame_name": "HealChange",
   "active_effect": "Transforms the part into a random recovery-themed part and performs its action.",
   "passive_effect": null,
-  "action": "Transform Recovery"
+  "action": "Transform (Recovery)"
 }

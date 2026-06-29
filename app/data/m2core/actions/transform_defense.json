@@ -2,5 +2,5 @@
   "ingame_name": "DEF Change",
   "active_effect": "Transforms the part into a random defense-themed part and performs its action.",
   "passive_effect": null,
-  "action": "Transform Defense"
+  "action": "Transform (Defense)"
 }

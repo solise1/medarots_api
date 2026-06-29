@@ -2,7 +2,7 @@
   "ingame_name": "Penguin",
   "compatibility_bonus": 5,
   "letter": "O",
-  "m2core_attribute": "Revival",
-  "m2core_skill": "Reckless",
+  "m2core_attribute": "Revive",
+  "m2core_skill": "Berserk",
   "medal": "Penguin"
 }

@@ -2,7 +2,7 @@
   "ingame_name": "Ninja",
   "compatibility_bonus": 7,
   "letter": "Y",
-  "m2core_attribute": "Counter",
+  "m2core_attribute": "Counterattack",
   "m2core_skill": "Strike",
   "medal": "Ninja"
 }

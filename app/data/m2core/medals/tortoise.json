@@ -2,7 +2,7 @@
   "ingame_name": "Tortoise",
   "compatibility_bonus": 7,
   "letter": "C",
-  "m2core_attribute": "Optical",
-  "m2core_skill": "Protect",
+  "m2core_attribute": "Optic",
+  "m2core_skill": "Defend",
   "medal": "Tortoise"
 }

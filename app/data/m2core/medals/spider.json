@@ -2,6 +2,7 @@
   "ingame_name": "Spider",
   "compatibility_bonus": 7,
   "letter": "F",
-  "m2core_attribute": "Set-Up",
-  "m2core_skill": "Disrupt"
+  "m2core_attribute": "Formation",
+  "m2core_skill": "Interrupt",
+  "medal": "Spider"
 }

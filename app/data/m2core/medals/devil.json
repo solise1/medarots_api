@@ -2,7 +2,7 @@
   "ingame_name": "Devil",
   "compatibility_bonus": 10,
   "letter": "V",
-  "m2core_attribute": "Destruction",
-  "m2core_skill": "Reckless",
+  "m2core_attribute": "Destroy",
+  "m2core_skill": "Berserk",
   "medal": "Devil"
 }
