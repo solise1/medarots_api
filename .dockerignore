@@ -2,3 +2,4 @@
 app/.env
 app/tests/database.db
 app/data
+app/db/populate_db.py
