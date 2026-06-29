@@ -1,5 +1,7 @@
+import asyncio
 import json
 import os
+from typing import TYPE_CHECKING
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -22,23 +24,24 @@ from app.models.medapart import Medapart
 from app.models.medarot import Medarot
 from app.models.skill import Skill
 
-ModelWithoutDependencies = (
-    Action | Attribute | Designer | LegType | Medal | Medapart | Skill
-)
+if TYPE_CHECKING:
+    ModelWithoutDependencies = (
+        Action | Attribute | Designer | LegType | Medal | Medapart | Skill
+    )
 
-M2CoreModels = (
-    M2CoreAction
-    | M2CoreAttribute
-    | M2CoreLegType
-    | M2CoreMedal
-    | M2CoreArm
-    | M2CoreHead
-    | M2CoreLegs
-    | M2CoreMedarot
-    | M2CoreSkill
-)
+    M2CoreModels = (
+        M2CoreAction
+        | M2CoreAttribute
+        | M2CoreLegType
+        | M2CoreMedal
+        | M2CoreArm
+        | M2CoreHead
+        | M2CoreLegs
+        | M2CoreMedarot
+        | M2CoreSkill
+    )
 
-ModelWithDependencies = Medarot | M2CoreModels
+    ModelWithDependencies = Medarot | Medapart | M2CoreModels
 
 
 async def main():
@@ -73,8 +76,9 @@ async def setup_base(
         session, f"{base_path}/medarots", Medarot, [("designer_id", designers)]
     )
 
-    # TODO: serialize medaparts and implement
-    # medaparts = await setup_without_dependencies(session, "app/data/medaparts", Medapart)
+    medaparts = await setup_with_dependencies_from_str(
+        session, f"{base_path}/medaparts", Medapart, [("medarot_id", medarots)]
+    )
 
     return {
         "actions": actions,
@@ -84,7 +88,7 @@ async def setup_base(
         "medals": medals,
         "medarots": medarots,
         "skills": skills,
-        # "medaparts": medaparts,
+        "medaparts": medaparts,
     }
 
 
@@ -122,12 +126,23 @@ async def setup_m2core(
         session, f"{base_path}/medals", M2CoreMedal, m2core_medal_deps
     )
 
-    m2core_skill_deps = [("medarot_id", base_dependencies["medarots"])]
+    m2core_medarot_deps = [("medarot_id", base_dependencies["medarots"])]
     m2core_medarots = await setup_with_dependencies_from_str(
-        session, f"{base_path}/medarots", Medarot, m2core_skill_deps
+        session, f"{base_path}/medarots", M2CoreMedarot, m2core_medarot_deps
     )
 
-    # TODO: serialize medaparts and implement
+    m2core_medapart_deps = [
+        ("medapart_id", base_dependencies["medaparts"]),
+        ("m2core_medarot_id", m2core_medarots),
+        ("m2core_skill_id", m2core_skills),
+        ("m2core_action_id", m2core_actions),
+        ("m2core_attribute_id", m2core_attributes),
+        ("m2core_leg_type_id", m2core_leg_types),
+    ]
+    m2core_medaparts = await setup_m2core_medaparts(
+        session, f"{base_path}/medaparts", m2core_medapart_deps
+    )
+
     return {
         "m2core_actions": m2core_actions,
         "m2core_attributes": m2core_attributes,
@@ -135,9 +150,9 @@ async def setup_m2core(
         "m2core_medals": m2core_medals,
         "m2core_medarots": m2core_medarots,
         "m2core_skills": m2core_skills,
-        # "m2core_arms": m2core_arms,
-        # "m2core_heads": m2core_heads,
-        # "m2core_legs": m2core_legs,
+        "m2core_arms": m2core_medaparts["arms"],
+        "m2core_heads": m2core_medaparts["heads"],
+        "m2core_legs": m2core_medaparts["legs"],
     }
 
 
@@ -158,9 +173,13 @@ async def setup_with_dependencies_from_str(
                 dependency_id, dependency_rows = dependency
                 dependency_attr = dependency_id.removesuffix("_id")
 
-                name: str = data.pop(dependency_attr).lower()
-
-                data[dependency_id] = dependency_rows[name]
+                if dependency_attr in data:
+                    attr: str | None = data.pop(dependency_attr)
+                    if attr is not None:
+                        name: str = attr.lower()
+                        data[dependency_id] = dependency_rows[name]
+                    else:
+                        data[dependency_id] = None
 
             row = cls(**data)
             session.add(row)
@@ -168,7 +187,7 @@ async def setup_with_dependencies_from_str(
             await session.refresh(row)
 
             if return_dict:
-                if isinstance(row, Medarot):
+                if isinstance(row, Medarot) or isinstance(row, Medapart):
                     rows[row.name.lower()] = row.id
                 elif hasattr(row, "ingame_name"):
                     rows[row.ingame_name.lower()] = row.id
@@ -202,18 +221,54 @@ async def setup_without_dependencies(
     return rows
 
 
-# async def setup_core2_medaparts(session: AsyncSession):
-#     path = "app/data/core2/medaparts"
-#     for filename in os.listdir(path):
-#         with open(f"{path}/{filename}") as f:
-#             data = json.load(f)
-#             head = MedapartHead(**parse_part_data(data, "head"))
-#             right_arm = MedapartArm(**parse_part_data(data, "right_arm"))
-#             left_arm = MedapartArm(**parse_part_data(data, "left_arm"))
-#             legs = MedapartLegs(**parse_part_data(data, "legs"))
+async def setup_m2core_medaparts(
+    session: AsyncSession, path: str, dependencies: list[tuple[str, dict[str, int]]]
+) -> dict[str, dict[str, int]]:
+    M2CORE_PART_TYPE_TO_CLS = {"arm": M2CoreArm, "head": M2CoreHead, "legs": M2CoreLegs}
 
-#             session.add(head)
-#             session.add(right_arm)
-#             session.add(left_arm)
-#             session.add(legs)
-#             await session.commit()
+    arms: dict[str, int] = {}
+    heads: dict[str, int] = {}
+    legs: dict[str, int] = {}
+
+    for filename in os.listdir(path):
+        with open(f"{path}/{filename}") as f:
+            if not filename.endswith(".json"):
+                continue
+
+            medapart_type = filename.removesuffix(".json").split("_")[-1]
+            cls = M2CORE_PART_TYPE_TO_CLS[medapart_type]
+
+            data = json.load(f)
+
+            for dependency in dependencies:
+                dependency_id, dependency_rows = dependency
+                dependency_attr = dependency_id.removesuffix("_id")
+
+                if dependency_attr in data:
+                    attr: str | None = data.pop(dependency_attr)
+                    if attr is not None:
+                        name: str = attr.lower()
+                        data[dependency_id] = dependency_rows[name]
+                    else:
+                        data[dependency_id] = None
+
+            row = cls(**data)
+            session.add(row)
+            await session.commit()
+            await session.refresh(row)
+
+            key = row.ingame_name.lower()
+
+            match medapart_type:
+                case "arm":
+                    arms[key] = row.id
+                case "head":
+                    heads[key] = row.id
+                case "legs":
+                    legs[key] = row.id
+
+    return {"arms": arms, "heads": heads, "legs": legs}
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
