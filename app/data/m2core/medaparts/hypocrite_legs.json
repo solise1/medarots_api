@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Kamaki",
+  "part_number": "MTS-04",
+  "armor": 15,
+  "propulsion": 28,
+  "evasion": 37,
+  "defense": 61,
+  "proximity": 22,
+  "remoteness": 9,
+  "medapart": "Mantis",
+  "m2core_attribute": "Grapple",
+  "m2core_leg_type": "Multi-Legged",
+  "m2core_medarot": "Mantaprey"
+}

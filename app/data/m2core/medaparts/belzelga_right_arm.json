@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Helmight",
+  "part_number": "DVL-12",
+  "armor": 15,
+  "power": 61,
+  "pierce": true,
+  "success": 26,
+  "charge": 16,
+  "radiation": 9,
+  "left": false,
+  "medapart": "Hellmight",
+  "m2core_attribute": "Destroy",
+  "m2core_medarot": "Belzelga",
+  "m2core_skill": "Aim Shot",
+  "m2core_action": "Sacrifice"
+}

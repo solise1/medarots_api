@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Arm Candy",
+  "part_number": "BNY-03",
+  "armor": 40,
+  "power": 25,
+  "pierce": false,
+  "success": 11,
+  "charge": 14,
+  "radiation": 14,
+  "left": true,
+  "medapart": "Arm Candy",
+  "m2core_attribute": "Time",
+  "m2core_medarot": "Hopstar",
+  "m2core_skill": "Support",
+  "m2core_action": "Boost Chrg"
+}

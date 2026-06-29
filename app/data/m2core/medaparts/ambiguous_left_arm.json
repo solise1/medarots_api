@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Gato Ring",
+  "part_number": "MWB-03",
+  "armor": 10,
+  "power": 29,
+  "pierce": false,
+  "success": 19,
+  "charge": 5,
+  "radiation": 4,
+  "left": true,
+  "medapart": "Gato Ring",
+  "m2core_attribute": "Shoot",
+  "m2core_medarot": "Ambiguous",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Chain Gun"
+}

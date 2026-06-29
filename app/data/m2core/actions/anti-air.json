@@ -1,5 +1,6 @@
 {
   "ingame_name": "Anti-Air",
   "active_effect": "Highly effective against Flying Medarots.",
-  "passive_effect": null
+  "passive_effect": null,
+  "action": "Anti-Air"
 }

@@ -2,5 +2,6 @@
   "ingame_name": "Interrupt",
   "description": "Miscelaneous parts. Most of them disrupt enemies.",
   "proximity": false,
-  "attack": false
+  "attack": false,
+  "skill": "Disrupt"
 }

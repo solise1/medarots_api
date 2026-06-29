@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Flaregather",
+  "part_number": "SLR-14",
+  "armor": 45,
+  "propulsion": 46,
+  "evasion": 26,
+  "defense": 25,
+  "proximity": 10,
+  "remoteness": 21,
+  "medapart": "Flare Gather",
+  "m2core_attribute": "Shoot",
+  "m2core_leg_type": "Two-Legged",
+  "m2core_medarot": "Brass"
+}

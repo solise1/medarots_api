@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Fishtail",
+  "part_number": "KIL-04",
+  "armor": 55,
+  "propulsion": 12,
+  "evasion": 73,
+  "defense": 79,
+  "proximity": 29,
+  "remoteness": 5,
+  "medapart": "Shachihoko",
+  "m2core_attribute": "Bind",
+  "m2core_leg_type": "Sea",
+  "m2core_medarot": "Orkamar"
+}

@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Slipper",
+  "part_number": "MNT-01",
+  "armor": 45,
+  "power": 24,
+  "pierce": false,
+  "success": 14,
+  "uses": 7,
+  "medapart": "Slipper",
+  "m2core_attribute": "Movement",
+  "m2core_medarot": "Flatstick",
+  "m2core_skill": "Strike",
+  "m2core_action": "Bug"
+}

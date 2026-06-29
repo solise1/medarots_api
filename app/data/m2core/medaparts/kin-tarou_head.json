@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Sumo Press",
+  "part_number": "KIN-01",
+  "armor": 35,
+  "power": 22,
+  "pierce": false,
+  "success": 24,
+  "uses": 8,
+  "medapart": "Body Press",
+  "m2core_attribute": "Gravity",
+  "m2core_medarot": "Kintaro",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Press"
+}

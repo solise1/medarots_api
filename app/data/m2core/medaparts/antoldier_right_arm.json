@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Shooter",
+  "part_number": "SAT-02",
+  "armor": 35,
+  "power": 26,
+  "pierce": true,
+  "success": 26,
+  "charge": 16,
+  "radiation": 6,
+  "left": false,
+  "medapart": "Shooter",
+  "m2core_attribute": "Teamwork",
+  "m2core_medarot": "Antldier",
+  "m2core_skill": "Defend",
+  "m2core_action": "TeamAttack"
+}

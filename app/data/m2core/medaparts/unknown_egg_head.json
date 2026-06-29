@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Omelette",
+  "part_number": "EGG-01",
+  "armor": 75,
+  "power": 0,
+  "pierce": false,
+  "success": 22,
+  "uses": 8,
+  "medapart": "Omelette",
+  "m2core_attribute": "Transform",
+  "m2core_medarot": "Eggy",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "Change"
+}

@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Silencer",
+  "part_number": "SLN-03",
+  "armor": 10,
+  "power": 0,
+  "pierce": false,
+  "success": 8,
+  "charge": 8,
+  "radiation": 15,
+  "left": true,
+  "medapart": "Silencer",
+  "m2core_attribute": "Release",
+  "m2core_medarot": "Draken",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "Force Bind"
+}

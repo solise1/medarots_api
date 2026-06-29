@@ -1,5 +1,6 @@
 {
   "ingame_name": "Defence",
   "active_effect": "Temporarily guards against all enemy attacks, taking damage in the place of teammates.",
-  "passive_effect": null
+  "passive_effect": null,
+  "action": "Defend"
 }

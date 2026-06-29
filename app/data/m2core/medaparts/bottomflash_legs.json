@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Luminous",
+  "part_number": "FFY-04",
+  "armor": 60,
+  "propulsion": 26,
+  "evasion": 82,
+  "defense": 61,
+  "proximity": 20,
+  "remoteness": 14,
+  "medapart": "Sparkle",
+  "m2core_attribute": "Anti-Sea",
+  "m2core_leg_type": "Sea",
+  "m2core_medarot": "Fireflash"
+}

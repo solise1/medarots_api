@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Swan Arm",
+  "part_number": "BOP-03",
+  "armor": 30,
+  "power": 30,
+  "pierce": false,
+  "success": 12,
+  "charge": 10,
+  "radiation": 10,
+  "left": true,
+  "medapart": "Swan Arm",
+  "m2core_attribute": "Regenerate",
+  "m2core_medarot": "Paradiver",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "Forcedrain"
+}

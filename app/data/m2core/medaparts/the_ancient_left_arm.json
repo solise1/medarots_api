@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Repair Spring",
+  "part_number": "SPT-13",
+  "armor": 35,
+  "power": 45,
+  "pierce": true,
+  "success": 9,
+  "charge": 19,
+  "radiation": 10,
+  "left": true,
+  "medapart": "Repair Spring",
+  "m2core_attribute": "Teamwork",
+  "m2core_medarot": "Spitfire",
+  "m2core_skill": "Defend",
+  "m2core_action": "TeamAttack"
+}

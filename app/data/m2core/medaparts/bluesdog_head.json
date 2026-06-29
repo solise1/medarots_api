@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Head Cannon",
+  "part_number": "DOG-11",
+  "armor": 45,
+  "power": 26,
+  "pierce": false,
+  "success": 35,
+  "uses": 6,
+  "medapart": "Head Cannon",
+  "m2core_attribute": "Shoot",
+  "m2core_medarot": "Krosserdog",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Rifle"
+}

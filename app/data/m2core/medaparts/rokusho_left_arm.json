@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Pipo Hammer",
+  "part_number": "KWG-13",
+  "armor": 20,
+  "power": 39,
+  "pierce": true,
+  "success": 11,
+  "charge": 4,
+  "radiation": 5,
+  "left": true,
+  "medapart": "Picopeco Hammer",
+  "m2core_attribute": "Grapple",
+  "m2core_medarot": "Rokusho",
+  "m2core_skill": "Berserk",
+  "m2core_action": "Hammer"
+}

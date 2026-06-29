@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Exit",
+  "part_number": "GHT-03",
+  "armor": 65,
+  "power": 54,
+  "pierce": false,
+  "success": 13,
+  "charge": 13,
+  "radiation": 29,
+  "left": true,
+  "medapart": "Exit",
+  "m2core_attribute": "Defense",
+  "m2core_medarot": "Mistyghost",
+  "m2core_skill": "Defend",
+  "m2core_action": "Half Block"
+}

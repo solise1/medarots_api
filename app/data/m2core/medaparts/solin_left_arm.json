@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Bee-Bee Hammer",
+  "part_number": "KWG-23",
+  "armor": 30,
+  "power": 32,
+  "pierce": true,
+  "success": 34,
+  "charge": 8,
+  "radiation": 11,
+  "left": true,
+  "medapart": "P.P. Hammer",
+  "m2core_attribute": "Grapple",
+  "m2core_medarot": "Zorin",
+  "m2core_skill": "Berserk",
+  "m2core_action": "Hammer"
+}

@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Yo-Yo",
+  "part_number": "HBY-03",
+  "armor": 35,
+  "power": 41,
+  "pierce": false,
+  "success": 6,
+  "charge": 13,
+  "radiation": 10,
+  "left": true,
+  "medapart": "Yo-Yo Yo-Yo",
+  "m2core_attribute": "Regenerate",
+  "m2core_medarot": "Toybox",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "Forcedrain"
+}

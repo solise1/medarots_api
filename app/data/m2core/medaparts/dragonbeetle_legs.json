@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Flyfly",
+  "part_number": "DRF-04",
+  "armor": 40,
+  "propulsion": 72,
+  "evasion": 53,
+  "defense": 31,
+  "proximity": 8,
+  "remoteness": 17,
+  "medapart": "Fly-Flyne",
+  "m2core_attribute": "Gravity",
+  "m2core_leg_type": "Air",
+  "m2core_medarot": "Dragonfly"
+}

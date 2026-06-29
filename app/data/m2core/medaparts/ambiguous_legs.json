@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Falldown",
+  "part_number": "MWB-04",
+  "armor": 35,
+  "propulsion": 33,
+  "evasion": 32,
+  "defense": 30,
+  "proximity": 16,
+  "remoteness": 21,
+  "medapart": "Ochitecool",
+  "m2core_attribute": "Shoot",
+  "m2core_leg_type": "Two-Legged",
+  "m2core_medarot": "Ambiguous"
+}

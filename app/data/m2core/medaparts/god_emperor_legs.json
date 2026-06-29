@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Deathcrawler",
+  "part_number": "WEA-14",
+  "armor": 70,
+  "propulsion": 18,
+  "evasion": 22,
+  "defense": 61,
+  "proximity": 19,
+  "remoteness": 18,
+  "medapart": "Death Crawler",
+  "m2core_attribute": "Gravity",
+  "m2core_leg_type": "Multi-Legged",
+  "m2core_medarot": "Mega-Emperor"
+}

@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Speartail",
+  "part_number": "MNT-04",
+  "armor": 70,
+  "propulsion": 7,
+  "evasion": 68,
+  "defense": 85,
+  "proximity": 23,
+  "remoteness": 2,
+  "medapart": "Speartail",
+  "m2core_attribute": "Movement",
+  "m2core_leg_type": "Sea",
+  "m2core_medarot": "Flatstick"
+}

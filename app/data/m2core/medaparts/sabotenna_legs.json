@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Right-A-Way",
+  "part_number": "SAB-04",
+  "armor": 55,
+  "propulsion": 53,
+  "evasion": 27,
+  "defense": 13,
+  "proximity": 10,
+  "remoteness": 22,
+  "medapart": "Swift Attack",
+  "m2core_attribute": "Shoot",
+  "m2core_leg_type": "Wheels",
+  "m2core_medarot": "Sabotina"
+}

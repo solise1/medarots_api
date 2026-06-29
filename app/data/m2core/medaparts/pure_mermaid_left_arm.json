@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Repair Arm",
+  "part_number": "MAR-03",
+  "armor": 35,
+  "power": 34,
+  "pierce": false,
+  "success": 9,
+  "charge": 13,
+  "radiation": 21,
+  "left": true,
+  "medapart": "Repair Arm",
+  "m2core_attribute": "Heal",
+  "m2core_medarot": "Oceana",
+  "m2core_skill": "Heal",
+  "m2core_action": "Recovery"
+}

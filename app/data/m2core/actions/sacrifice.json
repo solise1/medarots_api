@@ -1,5 +1,6 @@
 {
   "ingame_name": "Sacrifice",
   "active_effect": "A powerful attack that self-destructs the part.",
-  "passive_effect": null
+  "passive_effect": null,
+  "action": "Sacrifice"
 }

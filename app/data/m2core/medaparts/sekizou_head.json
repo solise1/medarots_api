@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Tank Missile",
+  "part_number": "GLM-01",
+  "armor": 65,
+  "power": 30,
+  "pierce": true,
+  "success": 15,
+  "uses": 3,
+  "medapart": "Tank Missile",
+  "m2core_attribute": "Bomb",
+  "m2core_medarot": "Gloomeg",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Missile"
+}

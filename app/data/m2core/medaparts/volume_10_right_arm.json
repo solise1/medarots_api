@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Sound Copy",
+  "part_number": "SNG-02",
+  "armor": 85,
+  "power": 18,
+  "pierce": false,
+  "success": 22,
+  "charge": 7,
+  "radiation": 16,
+  "left": false,
+  "medapart": "Sound Copy",
+  "m2core_attribute": "Defense",
+  "m2core_medarot": "Volume10",
+  "m2core_skill": "Defend",
+  "m2core_action": "Half Block"
+}

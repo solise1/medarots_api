@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Arm Shutter",
+  "part_number": "DGU-13",
+  "armor": 65,
+  "power": 0,
+  "pierce": false,
+  "success": 0,
+  "charge": 6,
+  "radiation": 15,
+  "left": true,
+  "medapart": "Arm Shutter",
+  "m2core_attribute": "Cancel",
+  "m2core_medarot": "Gorem",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "CancelBomb"
+}

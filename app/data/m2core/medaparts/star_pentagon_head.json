@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Hamster Bite",
+  "part_number": "SFH-01",
+  "armor": 35,
+  "power": 40,
+  "pierce": false,
+  "success": 23,
+  "uses": 3,
+  "medapart": "Hamster Bite",
+  "m2core_attribute": "Grapple",
+  "m2core_medarot": "Starpeda",
+  "m2core_skill": "Strike",
+  "m2core_action": "Sword"
+}

@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Deathbreak",
+  "part_number": "WEA-11",
+  "armor": 70,
+  "power": 40,
+  "pierce": true,
+  "success": 27,
+  "uses": 4,
+  "medapart": "Death Break",
+  "m2core_attribute": "Gravity",
+  "m2core_medarot": "Mega-Emperor",
+  "m2core_skill": "Aim Shot",
+  "m2core_action": "Break"
+}

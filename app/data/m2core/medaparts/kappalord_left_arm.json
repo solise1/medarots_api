@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Undersea Flo",
+  "part_number": "KAP-13",
+  "armor": 60,
+  "power": 9,
+  "pierce": true,
+  "success": 8,
+  "charge": 23,
+  "radiation": 15,
+  "left": true,
+  "medapart": "Undersea Flow",
+  "m2core_attribute": "Anti-Sea",
+  "m2core_medarot": "Kappalord",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Anti-Sea"
+}

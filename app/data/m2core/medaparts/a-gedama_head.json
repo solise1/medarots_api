@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Air Bag",
+  "part_number": "TAN-01",
+  "armor": 50,
+  "power": 0,
+  "pierce": false,
+  "success": 20,
+  "uses": 3,
+  "medapart": "Air Bag",
+  "m2core_attribute": "Defense",
+  "m2core_medarot": "Agadama",
+  "m2core_skill": "Defend",
+  "m2core_action": "Full Block"
+}

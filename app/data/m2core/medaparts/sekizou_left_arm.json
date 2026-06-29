@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Grenade",
+  "part_number": "GLM-03",
+  "armor": 60,
+  "power": 23,
+  "pierce": true,
+  "success": 10,
+  "charge": 18,
+  "radiation": 9,
+  "left": true,
+  "medapart": "Grenade",
+  "m2core_attribute": "Bomb",
+  "m2core_medarot": "Gloomeg",
+  "m2core_skill": "Aim Shot",
+  "m2core_action": "Missile"
+}

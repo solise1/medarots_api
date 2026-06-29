@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Spreader",
+  "part_number": "BER-11",
+  "armor": 40,
+  "power": 12,
+  "pierce": false,
+  "success": 53,
+  "uses": 10,
+  "medapart": "Spreader",
+  "m2core_attribute": "Gravity",
+  "m2core_medarot": "Churlybear",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Break"
+}

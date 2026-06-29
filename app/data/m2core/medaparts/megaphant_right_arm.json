@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Right Guard",
+  "part_number": "ELF-02",
+  "armor": 160,
+  "power": 6,
+  "pierce": false,
+  "success": 12,
+  "charge": 6,
+  "radiation": 17,
+  "left": false,
+  "medapart": "Right Guard",
+  "m2core_attribute": "Defense",
+  "m2core_medarot": "Megaphant",
+  "m2core_skill": "Defend",
+  "m2core_action": "Defence"
+}

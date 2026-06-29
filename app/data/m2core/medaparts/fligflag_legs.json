@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Amphibi-Leg",
+  "part_number": "FLG-04",
+  "armor": 65,
+  "propulsion": 17,
+  "evasion": 73,
+  "defense": 61,
+  "proximity": 26,
+  "remoteness": 8,
+  "medapart": "Hoppy",
+  "m2core_attribute": "Conceal",
+  "m2core_leg_type": "Sea",
+  "m2core_medarot": "Fligflag"
+}

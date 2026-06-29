@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Tatacker",
+  "part_number": "KWG-14",
+  "armor": 45,
+  "propulsion": 28,
+  "evasion": 32,
+  "defense": 36,
+  "proximity": 22,
+  "remoteness": 9,
+  "medapart": "Tatacker",
+  "m2core_attribute": "Grapple",
+  "m2core_leg_type": "Two-Legged",
+  "m2core_medarot": "Rokusho"
+}

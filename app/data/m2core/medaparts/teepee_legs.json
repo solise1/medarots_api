@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Repeatastep",
+  "part_number": "NTB-04",
+  "armor": 45,
+  "propulsion": 33,
+  "evasion": 12,
+  "defense": 48,
+  "proximity": 10,
+  "remoteness": 18,
+  "medapart": "Native Step",
+  "m2core_attribute": "Flow",
+  "m2core_leg_type": "Two-Legged",
+  "m2core_medarot": "Wigwamo"
+}

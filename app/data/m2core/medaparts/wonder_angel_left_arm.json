@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Cherub Arm",
+  "part_number": "ANG-13",
+  "armor": 25,
+  "power": 18,
+  "pierce": true,
+  "success": 5,
+  "charge": 10,
+  "radiation": 15,
+  "left": true,
+  "medapart": "Cherub Arm",
+  "m2core_attribute": "Regenerate",
+  "m2core_medarot": "Wonder-Angel",
+  "m2core_skill": "Heal",
+  "m2core_action": "Repair"
+}

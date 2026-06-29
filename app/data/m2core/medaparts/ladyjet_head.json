@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Cockpit",
+  "part_number": "PLN-01",
+  "armor": 45,
+  "power": 13,
+  "pierce": true,
+  "success": 9,
+  "uses": 4,
+  "medapart": "Cockpit",
+  "m2core_attribute": "Anti-Air",
+  "m2core_medarot": "Femjet",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Anti-Air"
+}

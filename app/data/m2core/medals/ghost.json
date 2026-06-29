@@ -3,5 +3,6 @@
   "compatibility_bonus": 10,
   "letter": "L",
   "m2core_attribute": "Negate",
-  "m2core_skill": "Shoot"
+  "m2core_skill": "Shoot",
+  "medal": "Ghost"
 }

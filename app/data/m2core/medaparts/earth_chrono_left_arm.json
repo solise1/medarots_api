@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Spare Arm",
+  "part_number": "GNM-03",
+  "armor": 65,
+  "power": 0,
+  "pierce": false,
+  "success": 24,
+  "charge": 13,
+  "radiation": 11,
+  "left": true,
+  "medapart": "Extra Arm",
+  "m2core_attribute": "Transform",
+  "m2core_medarot": "Earthkrono",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "DEF Change"
+}

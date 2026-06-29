@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Death Curl",
+  "part_number": "MED-03",
+  "armor": 40,
+  "power": 74,
+  "pierce": true,
+  "success": 5,
+  "charge": 9,
+  "radiation": 16,
+  "left": true,
+  "medapart": "Death Curl",
+  "m2core_attribute": "Destroy",
+  "m2core_medarot": "Stonemirror",
+  "m2core_skill": "Berserk",
+  "m2core_action": "Destroy"
+}

@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Straw Hammer",
+  "part_number": "STG-03",
+  "armor": 30,
+  "power": 26,
+  "pierce": false,
+  "success": 14,
+  "charge": 5,
+  "radiation": 8,
+  "left": true,
+  "medapart": "Straw Hammer",
+  "m2core_attribute": "Grapple",
+  "m2core_medarot": "Sumilidon",
+  "m2core_skill": "Strike",
+  "m2core_action": "Hammer"
+}

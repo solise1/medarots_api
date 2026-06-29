@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Dash Attack",
+  "part_number": "COW-04",
+  "armor": 30,
+  "propulsion": 18,
+  "evasion": 32,
+  "defense": 73,
+  "proximity": 13,
+  "remoteness": 6,
+  "medapart": "Dash Attack",
+  "m2core_attribute": "Grapple",
+  "m2core_leg_type": "Multi-Legged",
+  "m2core_medarot": "Redmatador"
+}

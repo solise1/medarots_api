@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Devil Leg",
+  "part_number": "DVL-04",
+  "armor": 55,
+  "propulsion": 28,
+  "evasion": 12,
+  "defense": 48,
+  "proximity": 19,
+  "remoteness": 9,
+  "medapart": "Devil Leg",
+  "m2core_attribute": "Destroy",
+  "m2core_leg_type": "Two-Legged",
+  "m2core_medarot": "Blackram"
+}

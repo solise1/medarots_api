@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Curewater",
+  "part_number": "SPT-12",
+  "armor": 35,
+  "power": 13,
+  "pierce": false,
+  "success": 50,
+  "charge": 7,
+  "radiation": 16,
+  "left": false,
+  "medapart": "Cure Water",
+  "m2core_attribute": "Teamwork",
+  "m2core_medarot": "Spitfire",
+  "m2core_skill": "Defend",
+  "m2core_action": "Team Form"
+}

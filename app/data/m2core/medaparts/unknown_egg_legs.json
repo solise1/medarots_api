@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Half-Egg",
+  "part_number": "EGG-04",
+  "armor": 100,
+  "propulsion": 12,
+  "evasion": 9,
+  "defense": 12,
+  "proximity": 8,
+  "remoteness": 26,
+  "medapart": "Half-Egg",
+  "m2core_attribute": "Transform",
+  "m2core_leg_type": "Tank",
+  "m2core_medarot": "Eggy"
+}

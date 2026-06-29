@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Wire",
+  "part_number": "CLA-02",
+  "armor": 30,
+  "power": 16,
+  "pierce": false,
+  "success": 10,
+  "charge": 10,
+  "radiation": 16,
+  "left": false,
+  "medapart": "Wire",
+  "m2core_attribute": "Bind",
+  "m2core_medarot": "Tentaclam",
+  "m2core_skill": "Strike",
+  "m2core_action": "Hold"
+}

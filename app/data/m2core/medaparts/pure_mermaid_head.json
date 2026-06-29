@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Allrepair",
+  "part_number": "MAR-01",
+  "armor": 30,
+  "power": 45,
+  "pierce": false,
+  "success": 18,
+  "uses": 5,
+  "medapart": "All Repair",
+  "m2core_attribute": "Heal",
+  "m2core_medarot": "Oceana",
+  "m2core_skill": "Heal",
+  "m2core_action": "Recovery"
+}

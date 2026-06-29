@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Charmy Arm",
+  "part_number": "SAQ-03",
+  "armor": 40,
+  "power": 10,
+  "pierce": false,
+  "success": 17,
+  "charge": 11,
+  "radiation": 11,
+  "left": true,
+  "medapart": "Charmy Clean",
+  "m2core_attribute": "Time",
+  "m2core_medarot": "Circulis",
+  "m2core_skill": "Support",
+  "m2core_action": "Drain Chrg"
+}

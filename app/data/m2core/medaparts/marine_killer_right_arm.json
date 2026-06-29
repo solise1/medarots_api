@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Clinch Wave",
+  "part_number": "KIL-02",
+  "armor": 30,
+  "power": 10,
+  "pierce": false,
+  "success": 20,
+  "charge": 10,
+  "radiation": 18,
+  "left": false,
+  "medapart": "Clinch Wave",
+  "m2core_attribute": "Bind",
+  "m2core_medarot": "Orkamar",
+  "m2core_skill": "Strike",
+  "m2core_action": "Wave"
+}

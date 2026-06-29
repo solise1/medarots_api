@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Pateri Vulcan",
+  "part_number": "SLR-12",
+  "armor": 25,
+  "power": 19,
+  "pierce": false,
+  "success": 26,
+  "charge": 4,
+  "radiation": 3,
+  "left": false,
+  "medapart": "Patter Vulcan",
+  "m2core_attribute": "Shoot",
+  "m2core_medarot": "Brass",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Chain Gun"
+}

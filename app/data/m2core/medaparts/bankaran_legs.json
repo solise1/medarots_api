@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Klip Klop",
+  "part_number": "BAN-04",
+  "armor": 55,
+  "propulsion": 23,
+  "evasion": 22,
+  "defense": 42,
+  "proximity": 16,
+  "remoteness": 15,
+  "medapart": "Clip-Clop",
+  "m2core_attribute": "Counterattack",
+  "m2core_leg_type": "Two-Legged",
+  "m2core_medarot": "Banisher"
+}

@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Purple Fins",
+  "part_number": "MAR-04",
+  "armor": 65,
+  "propulsion": 14,
+  "evasion": 76,
+  "defense": 66,
+  "proximity": 29,
+  "remoteness": 11,
+  "medapart": "Taily",
+  "m2core_attribute": "Heal",
+  "m2core_leg_type": "Sea",
+  "m2core_medarot": "Oceana"
+}

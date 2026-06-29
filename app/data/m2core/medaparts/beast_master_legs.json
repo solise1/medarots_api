@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Spaghetti",
+  "part_number": "WEA-04",
+  "armor": 70,
+  "propulsion": 13,
+  "evasion": 22,
+  "defense": 67,
+  "proximity": 13,
+  "remoteness": 18,
+  "medapart": "Spaghetti",
+  "m2core_attribute": "Shoot",
+  "m2core_leg_type": "Multi-Legged",
+  "m2core_medarot": "Robo-Emperor"
+}

@@ -1,5 +1,6 @@
 {
   "ingame_name": "Laser",
   "active_effect": "Optical (doubles part's power value).",
-  "passive_effect": null
+  "passive_effect": null,
+  "action": "Laser"
 }

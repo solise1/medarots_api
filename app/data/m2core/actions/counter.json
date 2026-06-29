@@ -1,5 +1,6 @@
 {
   "ingame_name": "CntrAttk",
   "active_effect": "Temporarily prevents attacks to the user and reflects damage back at the attacker, but only for attacks over a certain strength.",
-  "passive_effect": null
+  "passive_effect": null,
+  "action": "Counter"
 }

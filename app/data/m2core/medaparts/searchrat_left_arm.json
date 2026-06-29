@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Spotter",
+  "part_number": "RAT-03",
+  "armor": 50,
+  "power": 24,
+  "pierce": false,
+  "success": 17,
+  "charge": 16,
+  "radiation": 10,
+  "left": true,
+  "medapart": "Spotter",
+  "m2core_attribute": "Scout",
+  "m2core_medarot": "Jorat",
+  "m2core_skill": "Support",
+  "m2core_action": "Scout"
+}

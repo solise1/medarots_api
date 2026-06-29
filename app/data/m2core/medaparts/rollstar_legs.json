@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Shadow",
+  "part_number": "RAY-04",
+  "armor": 55,
+  "propulsion": 38,
+  "evasion": 42,
+  "defense": 13,
+  "proximity": 1,
+  "remoteness": 22,
+  "medapart": "Stalker",
+  "m2core_attribute": "Optic",
+  "m2core_leg_type": "Wheels",
+  "m2core_medarot": "Stingaray"
+}

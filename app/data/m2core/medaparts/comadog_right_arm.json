@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Right Beam",
+  "part_number": "COM-02",
+  "armor": 35,
+  "power": 23,
+  "pierce": false,
+  "success": 14,
+  "charge": 14,
+  "radiation": 6,
+  "left": false,
+  "medapart": "Right Beam",
+  "m2core_attribute": "Optic",
+  "m2core_medarot": "Komandog",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Beam"
+}

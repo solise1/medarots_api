@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Anti-Missile",
+  "part_number": "CAR-02",
+  "armor": 50,
+  "power": 6,
+  "pierce": true,
+  "success": 14,
+  "charge": 13,
+  "radiation": 6,
+  "left": false,
+  "medapart": "Anti-Air Missile",
+  "m2core_attribute": "Anti-Air",
+  "m2core_medarot": "Landmotor",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Anti-Air"
+}

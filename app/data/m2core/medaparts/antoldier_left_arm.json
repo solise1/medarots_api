@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Archer",
+  "part_number": "SAT-03",
+  "armor": 35,
+  "power": 39,
+  "pierce": true,
+  "success": 13,
+  "charge": 20,
+  "radiation": 8,
+  "left": true,
+  "medapart": "Archer",
+  "m2core_attribute": "Teamwork",
+  "m2core_medarot": "Antldier",
+  "m2core_skill": "Defend",
+  "m2core_action": "TeamAttack"
+}

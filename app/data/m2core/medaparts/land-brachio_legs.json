@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Land-Leg",
+  "part_number": "BRA-04",
+  "armor": 120,
+  "propulsion": 6,
+  "evasion": 0,
+  "defense": 12,
+  "proximity": 5,
+  "remoteness": 23,
+  "medapart": "Land Leg",
+  "m2core_attribute": "Anti-Air",
+  "m2core_leg_type": "Tank",
+  "m2core_medarot": "Landbrachio"
+}

@@ -1,5 +1,6 @@
 {
   "ingame_name": "Drain Chrg",
   "active_effect": "Applies the Charge Drain status to increase an enemy Medarots charge time while reducing its own.",
-  "passive_effect": null
+  "passive_effect": null,
+  "action": "Charge Drain"
 }

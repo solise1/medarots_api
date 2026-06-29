@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Timefall",
+  "part_number": "MON-13",
+  "armor": 45,
+  "power": 6,
+  "pierce": false,
+  "success": 11,
+  "charge": 9,
+  "radiation": 9,
+  "left": true,
+  "medapart": "Time Fall",
+  "m2core_attribute": "Interrupt",
+  "m2core_medarot": "Turnmonkey",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "Use Drain"
+}

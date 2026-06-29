@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Changa-Fly",
+  "part_number": "SLF-04",
+  "armor": 40,
+  "propulsion": 74,
+  "evasion": 52,
+  "defense": 41,
+  "proximity": 11,
+  "remoteness": 23,
+  "medapart": "Whimsical Fly",
+  "m2core_attribute": "Transform",
+  "m2core_leg_type": "Air",
+  "m2core_medarot": "Windsail"
+}

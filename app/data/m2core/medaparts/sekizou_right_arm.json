@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Homing",
+  "part_number": "GLM-02",
+  "armor": 60,
+  "power": 15,
+  "pierce": true,
+  "success": 20,
+  "charge": 14,
+  "radiation": 7,
+  "left": false,
+  "medapart": "Homing",
+  "m2core_attribute": "Bomb",
+  "m2core_medarot": "Gloomeg",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Missile"
+}

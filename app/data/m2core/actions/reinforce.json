@@ -1,5 +1,6 @@
 {
   "ingame_name": "Strengthen",
   "active_effect": null,
-  "passive_effect": "Increases the Power and Success of the user's other parts."
+  "passive_effect": "Increases the Power and Success of the user's other parts.",
+  "action": "Reinforce"
 }

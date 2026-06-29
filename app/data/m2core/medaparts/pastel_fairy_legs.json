@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Flower Barrier",
+  "part_number": "FLY-04",
+  "armor": 65,
+  "propulsion": 14,
+  "evasion": 28,
+  "defense": 40,
+  "proximity": 19,
+  "remoteness": 7,
+  "medapart": "Flower Fly",
+  "m2core_attribute": "Formation",
+  "m2core_leg_type": "Float",
+  "m2core_medarot": "Botafly"
+}

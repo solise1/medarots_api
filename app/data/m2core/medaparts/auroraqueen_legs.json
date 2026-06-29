@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Sled",
+  "part_number": "QUN-04",
+  "armor": 35,
+  "propulsion": 52,
+  "evasion": 26,
+  "defense": 20,
+  "proximity": 19,
+  "remoteness": 12,
+  "medapart": "Sled Ski",
+  "m2core_attribute": "Stop",
+  "m2core_leg_type": "Two-Legged",
+  "m2core_medarot": "Auroraqueen"
+}

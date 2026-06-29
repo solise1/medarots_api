@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Translate",
+  "part_number": "NAS-13",
+  "armor": 40,
+  "power": 14,
+  "pierce": false,
+  "success": 15,
+  "charge": 9,
+  "radiation": 16,
+  "left": true,
+  "medapart": "Translate",
+  "m2core_attribute": "Heal",
+  "m2core_medarot": "Neutranurse",
+  "m2core_skill": "Heal",
+  "m2core_action": "AutoRecover"
+}

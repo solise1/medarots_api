@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Scorpion Cat",
+  "part_number": "SCR-02",
+  "armor": 30,
+  "power": 15,
+  "pierce": false,
+  "success": 16,
+  "charge": 8,
+  "radiation": 14,
+  "left": false,
+  "medapart": "Scorpion Gnat",
+  "m2core_attribute": "Flow",
+  "m2core_medarot": "Poison Copy",
+  "m2core_skill": "Strike",
+  "m2core_action": "Melt"
+}

@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Hat Trick",
+  "part_number": "FBF-01",
+  "armor": 50,
+  "power": 23,
+  "pierce": false,
+  "success": 27,
+  "uses": 8,
+  "medapart": "Hat-Trick",
+  "m2core_attribute": "Formation",
+  "m2core_medarot": "Redlace",
+  "m2core_skill": "Defend",
+  "m2core_action": "Shot Trap"
+}

@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Tail End",
+  "part_number": "MED-04",
+  "armor": 40,
+  "propulsion": 28,
+  "evasion": 32,
+  "defense": 35,
+  "proximity": 16,
+  "remoteness": 15,
+  "medapart": "Tail End",
+  "m2core_attribute": "Destroy",
+  "m2core_leg_type": "Two-Legged",
+  "m2core_medarot": "Stonemirror"
+}

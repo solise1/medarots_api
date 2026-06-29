@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Bodshot",
+  "part_number": "CAR-01",
+  "armor": 40,
+  "power": 52,
+  "pierce": false,
+  "success": 18,
+  "uses": 6,
+  "medapart": "Body Shot",
+  "m2core_attribute": "Scout",
+  "m2core_medarot": "Landmotor",
+  "m2core_skill": "Support",
+  "m2core_action": "Scout"
+}

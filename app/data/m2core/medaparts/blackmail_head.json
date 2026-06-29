@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Devil Body",
+  "part_number": "DVL-01",
+  "armor": 55,
+  "power": 62,
+  "pierce": true,
+  "success": 9,
+  "uses": 2,
+  "medapart": "Devil Body",
+  "m2core_attribute": "Destroy",
+  "m2core_medarot": "Blackram",
+  "m2core_skill": "Berserk",
+  "m2core_action": "Hammer"
+}

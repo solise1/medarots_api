@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Carnival",
+  "part_number": "PIE-02",
+  "armor": 35,
+  "power": 14,
+  "pierce": true,
+  "success": 42,
+  "charge": 14,
+  "radiation": 6,
+  "left": false,
+  "medapart": "Carnival",
+  "m2core_attribute": "Bomb",
+  "m2core_medarot": "Magiclown",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Missile"
+}

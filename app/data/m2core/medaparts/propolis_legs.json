@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Insecto-Wings",
+  "part_number": "BEE-04",
+  "armor": 35,
+  "propulsion": 77,
+  "evasion": 48,
+  "defense": 25,
+  "proximity": 8,
+  "remoteness": 20,
+  "medapart": "Abdomen",
+  "m2core_attribute": "Movement",
+  "m2core_leg_type": "Air",
+  "m2core_medarot": "Propolis"
+}

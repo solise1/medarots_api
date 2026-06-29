@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Tatakick",
+  "part_number": "LHB-04",
+  "armor": 35,
+  "propulsion": 43,
+  "evasion": 17,
+  "defense": 42,
+  "proximity": 22,
+  "remoteness": 9,
+  "medapart": "Tatakkiri",
+  "m2core_attribute": "Grapple",
+  "m2core_leg_type": "Two-Legged",
+  "m2core_medarot": "Papyrak"
+}

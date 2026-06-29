@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Long Cannon",
+  "part_number": "CAR-03",
+  "armor": 50,
+  "power": 8,
+  "pierce": true,
+  "success": 7,
+  "charge": 16,
+  "radiation": 8,
+  "left": true,
+  "medapart": "Super Long Cannon",
+  "m2core_attribute": "Anti-Air",
+  "m2core_medarot": "Landmotor",
+  "m2core_skill": "Aim Shot",
+  "m2core_action": "Anti-Air"
+}

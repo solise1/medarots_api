@@ -1,5 +1,6 @@
 {
   "ingame_name": "Full Block",
   "active_effect": "Temporarily guards against all enemy attacks, preventing all damage.",
-  "passive_effect": null
+  "passive_effect": null,
+  "action": "Perfect Defense"
 }

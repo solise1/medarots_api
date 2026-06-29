@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Machinegun",
+  "part_number": "SLR-02",
+  "armor": 25,
+  "power": 24,
+  "pierce": false,
+  "success": 20,
+  "charge": 4,
+  "radiation": 3,
+  "left": false,
+  "medapart": "Machine Gun",
+  "m2core_attribute": "Shoot",
+  "m2core_medarot": "Sailormate",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Chain Gun"
+}

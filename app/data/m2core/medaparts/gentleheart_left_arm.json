@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Gold Hammer",
+  "part_number": "GGR-03",
+  "armor": 50,
+  "power": 42,
+  "pierce": true,
+  "success": 8,
+  "charge": 9,
+  "radiation": 11,
+  "left": true,
+  "medapart": "Gold Hammer",
+  "m2core_attribute": "Grapple",
+  "m2core_medarot": "Gentleheart",
+  "m2core_skill": "Berserk",
+  "m2core_action": "Hammer"
+}

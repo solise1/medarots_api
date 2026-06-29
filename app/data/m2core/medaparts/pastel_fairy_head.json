@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Field Barrier",
+  "part_number": "FLY-01",
+  "armor": 35,
+  "power": 30,
+  "pierce": false,
+  "success": 14,
+  "uses": 10,
+  "medapart": "Field Barrier",
+  "m2core_attribute": "Formation",
+  "m2core_medarot": "Botafly",
+  "m2core_skill": "Defend",
+  "m2core_action": "Shot Trap"
+}

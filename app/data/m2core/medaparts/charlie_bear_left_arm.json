@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Splasher",
+  "part_number": "BER-13",
+  "armor": 35,
+  "power": 9,
+  "pierce": false,
+  "success": 35,
+  "charge": 19,
+  "radiation": 13,
+  "left": true,
+  "medapart": "Splasher",
+  "m2core_attribute": "Gravity",
+  "m2core_medarot": "Churlybear",
+  "m2core_skill": "Aim Shot",
+  "m2core_action": "Break"
+}

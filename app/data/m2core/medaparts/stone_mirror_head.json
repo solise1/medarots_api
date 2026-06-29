@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Death Grin",
+  "part_number": "MED-01",
+  "armor": 45,
+  "power": 98,
+  "pierce": true,
+  "success": 14,
+  "uses": 2,
+  "medapart": "Death Grin",
+  "m2core_attribute": "Destroy",
+  "m2core_medarot": "Stonemirror",
+  "m2core_skill": "Berserk",
+  "m2core_action": "Destroy"
+}

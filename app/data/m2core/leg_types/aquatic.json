@@ -1,4 +1,5 @@
 {
   "ingame_name": "Sea",
-  "description": "Best when battling in Shore & Underwater fields."
+  "description": "Best when battling in Shore & Underwater fields.",
+  "leg_type": "Aquatic"
 }

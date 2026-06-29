@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Kendama",
+  "part_number": "HBY-04",
+  "armor": 55,
+  "propulsion": 48,
+  "evasion": 37,
+  "defense": 13,
+  "proximity": 10,
+  "remoteness": 10,
+  "medapart": "Kendama",
+  "m2core_attribute": "Gravity",
+  "m2core_leg_type": "Wheels",
+  "m2core_medarot": "Toybox"
+}

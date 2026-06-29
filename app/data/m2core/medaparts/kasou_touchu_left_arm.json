@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Maitake",
+  "part_number": "KNK-03",
+  "armor": 55,
+  "power": 0,
+  "pierce": false,
+  "success": 18,
+  "charge": 9,
+  "radiation": 6,
+  "left": true,
+  "medapart": "Matsutake",
+  "m2core_attribute": "Interrupt",
+  "m2core_medarot": "Cordy",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "No Defense"
+}

@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Kamakubi",
+  "part_number": "MTS-02",
+  "armor": 20,
+  "power": 19,
+  "pierce": false,
+  "success": 54,
+  "charge": 5,
+  "radiation": 8,
+  "left": false,
+  "medapart": "Mantis's Head",
+  "m2core_attribute": "Grapple",
+  "m2core_medarot": "Mantaprey",
+  "m2core_skill": "Strike",
+  "m2core_action": "Sword"
+}

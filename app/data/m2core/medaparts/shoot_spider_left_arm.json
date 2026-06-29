@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Cheaptrap",
+  "part_number": "SPI-13",
+  "armor": 45,
+  "power": 20,
+  "pierce": false,
+  "success": 14,
+  "charge": 15,
+  "radiation": 8,
+  "left": true,
+  "medapart": "Discount Trap",
+  "m2core_attribute": "Formation",
+  "m2core_medarot": "Spidar",
+  "m2core_skill": "Defend",
+  "m2core_action": "Grap Trap"
+}

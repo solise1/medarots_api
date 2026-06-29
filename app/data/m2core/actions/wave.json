@@ -1,5 +1,6 @@
 {
   "ingame_name": "Wave",
   "active_effect": "May inflict Bind.",
-  "passive_effect": null
+  "passive_effect": null,
+  "action": "Wave"
 }

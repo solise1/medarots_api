@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Red Tail",
+  "part_number": "PHX-04",
+  "armor": 30,
+  "propulsion": 77,
+  "evasion": 38,
+  "defense": 43,
+  "proximity": 17,
+  "remoteness": 17,
+  "medapart": "Red Tail",
+  "m2core_attribute": "Flow",
+  "m2core_leg_type": "Air",
+  "m2core_medarot": "Phoenix"
+}

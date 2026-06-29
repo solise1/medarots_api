@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Aim Rifle",
+  "part_number": "DOG-12",
+  "armor": 40,
+  "power": 13,
+  "pierce": false,
+  "success": 46,
+  "charge": 7,
+  "radiation": 5,
+  "left": false,
+  "medapart": "Aim Rifle",
+  "m2core_attribute": "Shoot",
+  "m2core_medarot": "Krosserdog",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Rifle"
+}

@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Downstream",
+  "part_number": "MON-11",
+  "armor": 50,
+  "power": 8,
+  "pierce": false,
+  "success": 17,
+  "uses": 12,
+  "medapart": "Downstream",
+  "m2core_attribute": "Interrupt",
+  "m2core_medarot": "Turnmonkey",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "Use Drain"
+}

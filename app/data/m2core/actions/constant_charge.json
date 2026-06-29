@@ -1,5 +1,6 @@
 {
   "ingame_name": "Accel Chrg",
   "active_effect": null,
-  "passive_effect": "Reduces the Medarot's charge time."
+  "passive_effect": "Reduces the Medarot's charge time.",
+  "action": "Constant Charge"
 }

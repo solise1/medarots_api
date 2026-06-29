@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Eagle Belt",
+  "part_number": "BOP-01",
+  "armor": 35,
+  "power": 40,
+  "pierce": false,
+  "success": 18,
+  "uses": 8,
+  "medapart": "Eagle Head",
+  "m2core_attribute": "Regenerate",
+  "m2core_medarot": "Paradiver",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "Forcedrain"
+}

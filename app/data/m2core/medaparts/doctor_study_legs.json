@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Chairly",
+  "part_number": "BOK-04",
+  "armor": 60,
+  "propulsion": 43,
+  "evasion": 22,
+  "defense": 25,
+  "proximity": 13,
+  "remoteness": 13,
+  "medapart": "Chairly",
+  "m2core_attribute": "Scout",
+  "m2core_leg_type": "Wheels",
+  "m2core_medarot": "Dr.Bokchoy"
+}

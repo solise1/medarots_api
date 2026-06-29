@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Hunter",
+  "part_number": "STG-01",
+  "armor": 50,
+  "power": 38,
+  "pierce": false,
+  "success": 11,
+  "uses": 6,
+  "medapart": "Hunter",
+  "m2core_attribute": "Formation",
+  "m2core_medarot": "Sumilidon",
+  "m2core_skill": "Defend",
+  "m2core_action": "Shot Trap"
+}

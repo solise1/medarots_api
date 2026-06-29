@@ -1,5 +1,6 @@
 {
   "ingame_name": "CancelOptic",
   "active_effect": null,
-  "passive_effect": "Prevents damage to the user from Laser or Beam attacks."
+  "passive_effect": "Prevents damage to the user from Laser or Beam attacks.",
+  "action": "Negate Optical"
 }

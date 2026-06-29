@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Hand Grenade",
+  "part_number": "KNI-03",
+  "armor": 25,
+  "power": 19,
+  "pierce": true,
+  "success": 16,
+  "charge": 0,
+  "radiation": 0,
+  "left": true,
+  "medapart": "Hand Grenade",
+  "m2core_attribute": "Bomb",
+  "m2core_medarot": "Icknite",
+  "m2core_skill": "Aim Shot",
+  "m2core_action": "Napalm"
+}

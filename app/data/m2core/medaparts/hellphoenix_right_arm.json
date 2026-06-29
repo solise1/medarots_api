@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Fire Gun",
+  "part_number": "PHX-02",
+  "armor": 30,
+  "power": 10,
+  "pierce": false,
+  "success": 28,
+  "charge": 8,
+  "radiation": 14,
+  "left": false,
+  "medapart": "Fire Gun",
+  "m2core_attribute": "Flow",
+  "m2core_medarot": "Phoenix",
+  "m2core_skill": "Strike",
+  "m2core_action": "Fire"
+}

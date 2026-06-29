@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Power Driver",
+  "part_number": "SAK-01",
+  "armor": 55,
+  "power": 16,
+  "pierce": false,
+  "success": 36,
+  "uses": 7,
+  "medapart": "Elec-Driver",
+  "m2core_attribute": "Gravity",
+  "m2core_medarot": "Sharkkan",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Break"
+}

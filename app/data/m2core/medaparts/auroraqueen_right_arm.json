@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Ice",
+  "part_number": "QUN-02",
+  "armor": 25,
+  "power": 16,
+  "pierce": false,
+  "success": 10,
+  "charge": 11,
+  "radiation": 17,
+  "left": false,
+  "medapart": "Ice",
+  "m2core_attribute": "Stop",
+  "m2core_medarot": "Auroraqueen",
+  "m2core_skill": "Strike",
+  "m2core_action": "Freeze"
+}

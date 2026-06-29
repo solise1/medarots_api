@@ -1,5 +1,6 @@
 {
   "ingame_name": "Force Bind",
   "active_effect": "Makes both teams unable to use Medaforce.",
-  "passive_effect": null
+  "passive_effect": null,
+  "action": "Force Control"
 }

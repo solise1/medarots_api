@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Sidejump",
+  "part_number": "CLB-04",
+  "armor": 25,
+  "propulsion": 33,
+  "evasion": 27,
+  "defense": 49,
+  "proximity": 25,
+  "remoteness": 12,
+  "medapart": "Sidejump",
+  "m2core_attribute": "Grapple",
+  "m2core_leg_type": "Multi-Legged",
+  "m2core_medarot": "Kuraba"
+}

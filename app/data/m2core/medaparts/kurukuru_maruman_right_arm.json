@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Arma-Hand",
+  "part_number": "ALM-02",
+  "armor": 65,
+  "power": 26,
+  "pierce": false,
+  "success": 32,
+  "charge": 10,
+  "radiation": 18,
+  "left": false,
+  "medapart": "Arma-Hand",
+  "m2core_attribute": "Defense",
+  "m2core_medarot": "Rollerman",
+  "m2core_skill": "Defend",
+  "m2core_action": "Half Block"
+}

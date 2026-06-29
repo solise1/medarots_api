@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Light Blow",
+  "part_number": "CAT-13",
+  "armor": 25,
+  "power": 18,
+  "pierce": true,
+  "success": 9,
+  "charge": 14,
+  "radiation": 21,
+  "left": true,
+  "medapart": "Light Blow",
+  "m2core_attribute": "Stop",
+  "m2core_medarot": "Peppercat",
+  "m2core_skill": "Berserk",
+  "m2core_action": "Thunder"
+}

@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Tabi",
+  "part_number": "KNI-04",
+  "armor": 30,
+  "propulsion": 40,
+  "evasion": 38,
+  "defense": 30,
+  "proximity": 22,
+  "remoteness": 9,
+  "medapart": "Thighs",
+  "m2core_attribute": "Bomb",
+  "m2core_leg_type": "Two-Legged",
+  "m2core_medarot": "Icknite"
+}

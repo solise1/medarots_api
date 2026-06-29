@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Blast Rod",
+  "part_number": "HBY-02",
+  "armor": 35,
+  "power": 14,
+  "pierce": true,
+  "success": 14,
+  "charge": 12,
+  "radiation": 16,
+  "left": false,
+  "medapart": "Blast Rod",
+  "m2core_attribute": "Bind",
+  "m2core_medarot": "Toybox",
+  "m2core_skill": "Berserk",
+  "m2core_action": "Hold"
+}

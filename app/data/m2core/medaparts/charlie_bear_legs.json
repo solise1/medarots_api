@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Anti-Grav",
+  "part_number": "BER-14",
+  "armor": 65,
+  "propulsion": 17,
+  "evasion": 23,
+  "defense": 36,
+  "proximity": 13,
+  "remoteness": 13,
+  "medapart": "Hovery",
+  "m2core_attribute": "Gravity",
+  "m2core_leg_type": "Float",
+  "m2core_medarot": "Churlybear"
+}

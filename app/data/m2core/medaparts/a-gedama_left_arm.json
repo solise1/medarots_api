@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Megaton Punch",
+  "part_number": "TAN-03",
+  "armor": 30,
+  "power": 24,
+  "pierce": true,
+  "success": 14,
+  "charge": 5,
+  "radiation": 8,
+  "left": true,
+  "medapart": "Megaton Punch",
+  "m2core_attribute": "Grapple",
+  "m2core_medarot": "Agadama",
+  "m2core_skill": "Berserk",
+  "m2core_action": "Hammer"
+}

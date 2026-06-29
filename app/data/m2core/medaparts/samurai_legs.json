@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Samurai Kick",
+  "part_number": "SAM-04",
+  "armor": 55,
+  "propulsion": 33,
+  "evasion": 22,
+  "defense": 36,
+  "proximity": 19,
+  "remoteness": 9,
+  "medapart": "Commander",
+  "m2core_attribute": "Grapple",
+  "m2core_leg_type": "Two-Legged",
+  "m2core_medarot": "Samurai"
+}

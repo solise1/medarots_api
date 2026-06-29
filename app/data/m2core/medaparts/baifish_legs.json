@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Duck Under",
+  "part_number": "WFH-04",
+  "armor": 70,
+  "propulsion": 7,
+  "evasion": 78,
+  "defense": 67,
+  "proximity": 26,
+  "remoteness": 8,
+  "medapart": "Duck Under",
+  "m2core_attribute": "Counterattack",
+  "m2core_leg_type": "Sea",
+  "m2core_medarot": "Wolfeel"
+}

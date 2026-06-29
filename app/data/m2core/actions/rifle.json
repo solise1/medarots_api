@@ -1,5 +1,6 @@
 {
   "ingame_name": "Rifle",
   "active_effect": null,
-  "passive_effect": null
+  "passive_effect": null,
+  "action": "Rifle"
 }

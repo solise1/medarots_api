@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Tatakawa",
+  "part_number": "KWG-24",
+  "armor": 50,
+  "propulsion": 33,
+  "evasion": 27,
+  "defense": 24,
+  "proximity": 22,
+  "remoteness": 15,
+  "medapart": "Tatakawer",
+  "m2core_attribute": "Grapple",
+  "m2core_leg_type": "Two-Legged",
+  "m2core_medarot": "Zorin"
+}

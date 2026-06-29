@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Freeze",
+  "part_number": "QUN-03",
+  "armor": 25,
+  "power": 25,
+  "pierce": true,
+  "success": 5,
+  "charge": 14,
+  "radiation": 21,
+  "left": true,
+  "medapart": "Freeze",
+  "m2core_attribute": "Stop",
+  "m2core_medarot": "Auroraqueen",
+  "m2core_skill": "Berserk",
+  "m2core_action": "Freeze"
+}

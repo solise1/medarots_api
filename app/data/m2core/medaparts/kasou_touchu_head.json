@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Mushroom",
+  "part_number": "KNK-01",
+  "armor": 60,
+  "power": 0,
+  "pierce": false,
+  "success": 20,
+  "uses": 8,
+  "medapart": "Mushroom",
+  "m2core_attribute": "Interrupt",
+  "m2core_medarot": "Cordy",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "Impair"
+}

@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Anti-Skyer",
+  "part_number": "BRA-01",
+  "armor": 60,
+  "power": 12,
+  "pierce": true,
+  "success": 9,
+  "uses": 10,
+  "medapart": "Anti-Skyer",
+  "m2core_attribute": "Anti-Air",
+  "m2core_medarot": "Landbrachio",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Anti-Air"
+}

@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Pro-Fence",
+  "part_number": "KNG-03",
+  "armor": 25,
+  "power": 63,
+  "pierce": true,
+  "success": 36,
+  "charge": 15,
+  "radiation": 10,
+  "left": true,
+  "medapart": "Profendi",
+  "m2core_attribute": "Destroy",
+  "m2core_medarot": "Aviking",
+  "m2core_skill": "Aim Shot",
+  "m2core_action": "Sacrifice"
+}

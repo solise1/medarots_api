@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Sun-Beam",
+  "part_number": "FLW-11",
+  "armor": 55,
+  "power": 44,
+  "pierce": false,
+  "success": 8,
+  "uses": 2,
+  "medapart": "Sun-Beam",
+  "m2core_attribute": "Optic",
+  "m2core_medarot": "Floro",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Beam"
+}

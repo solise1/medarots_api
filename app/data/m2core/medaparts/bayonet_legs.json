@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Ochitsukan",
+  "part_number": "KBT-24",
+  "armor": 50,
+  "propulsion": 38,
+  "evasion": 27,
+  "defense": 30,
+  "proximity": 10,
+  "remoteness": 18,
+  "medapart": "Ochitsukan",
+  "m2core_attribute": "Shoot",
+  "m2core_leg_type": "Two-Legged",
+  "m2core_medarot": "Bayonet"
+}

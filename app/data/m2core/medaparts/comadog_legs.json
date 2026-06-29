@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Dog Race",
+  "part_number": "COM-04",
+  "armor": 50,
+  "propulsion": 43,
+  "evasion": 27,
+  "defense": 37,
+  "proximity": 1,
+  "remoteness": 19,
+  "medapart": "Dog Race",
+  "m2core_attribute": "Optic",
+  "m2core_leg_type": "Wheels",
+  "m2core_medarot": "Komandog"
+}

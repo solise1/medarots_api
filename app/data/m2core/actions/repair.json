@@ -1,5 +1,6 @@
 {
   "ingame_name": "Recovery",
   "active_effect": "Repairs damage to one or more of an ally's unbroken parts.",
-  "passive_effect": null
+  "passive_effect": null,
+  "action": "Repair"
 }

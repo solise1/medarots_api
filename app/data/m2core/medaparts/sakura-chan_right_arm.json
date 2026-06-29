@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Leaves",
+  "part_number": "DFL-02",
+  "armor": 50,
+  "power": 8,
+  "pierce": false,
+  "success": 46,
+  "charge": 9,
+  "radiation": 10,
+  "left": false,
+  "medapart": "Hurray",
+  "m2core_attribute": "Time",
+  "m2core_medarot": "Rockflower",
+  "m2core_skill": "Support",
+  "m2core_action": "Boost Chrg"
+}

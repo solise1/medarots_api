@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Fame Mascot",
+  "part_number": "RAP-01",
+  "armor": 45,
+  "power": 30,
+  "pierce": false,
+  "success": 23,
+  "uses": 6,
+  "medapart": "Fey Mascot",
+  "m2core_attribute": "Regenerate",
+  "m2core_medarot": "Rappy",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "Forcedrain"
+}

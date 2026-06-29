@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Sacrifice Arm",
+  "part_number": "WDN-03",
+  "armor": 40,
+  "power": 0,
+  "pierce": false,
+  "success": 24,
+  "charge": 10,
+  "radiation": 13,
+  "left": true,
+  "medapart": "Alternate Arm",
+  "m2core_attribute": "Transform",
+  "m2core_medarot": "Aquacrown",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "HealChange"
+}

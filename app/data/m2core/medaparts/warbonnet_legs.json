@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Abductor",
+  "part_number": "KLN-04",
+  "armor": 45,
+  "propulsion": 33,
+  "evasion": 32,
+  "defense": 30,
+  "proximity": 13,
+  "remoteness": 18,
+  "medapart": "Abductor",
+  "m2core_attribute": "Shoot",
+  "m2core_leg_type": "Two-Legged",
+  "m2core_medarot": "Warbandit"
+}

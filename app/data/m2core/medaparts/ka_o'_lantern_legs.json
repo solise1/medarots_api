@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Squashbasher",
+  "part_number": "JOR-04",
+  "armor": 50,
+  "propulsion": 53,
+  "evasion": 27,
+  "defense": 25,
+  "proximity": 4,
+  "remoteness": 16,
+  "medapart": "Pumpkin Carriage",
+  "m2core_attribute": "Interrupt",
+  "m2core_leg_type": "Wheels",
+  "m2core_medarot": "Face Lantern"
+}

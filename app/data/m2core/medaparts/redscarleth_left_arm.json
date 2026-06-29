@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Bangle Trick",
+  "part_number": "FBF-03",
+  "armor": 45,
+  "power": 18,
+  "pierce": false,
+  "success": 18,
+  "charge": 16,
+  "radiation": 10,
+  "left": true,
+  "medapart": "Bangle-Trick",
+  "m2core_attribute": "Formation",
+  "m2core_medarot": "Redlace",
+  "m2core_skill": "Defend",
+  "m2core_action": "Shot Trap"
+}

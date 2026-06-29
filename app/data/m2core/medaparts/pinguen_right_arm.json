@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Free Arm",
+  "part_number": "PEN-02",
+  "armor": 25,
+  "power": 14,
+  "pierce": false,
+  "success": 18,
+  "charge": 8,
+  "radiation": 14,
+  "left": false,
+  "medapart": "Free Arm",
+  "m2core_attribute": "Revive",
+  "m2core_medarot": "Pingen",
+  "m2core_skill": "Heal",
+  "m2core_action": "Repair"
+}

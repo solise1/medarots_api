@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Swick",
+  "part_number": "CLA-14",
+  "armor": 25,
+  "propulsion": 28,
+  "evasion": 37,
+  "defense": 49,
+  "proximity": 19,
+  "remoteness": 15,
+  "medapart": "Swick",
+  "m2core_attribute": "Bind",
+  "m2core_leg_type": "Multi-Legged",
+  "m2core_medarot": "Octoclam"
+}

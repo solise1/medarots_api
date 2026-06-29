@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Stem",
+  "part_number": "DFL-03",
+  "armor": 50,
+  "power": 12,
+  "pierce": false,
+  "success": 23,
+  "charge": 11,
+  "radiation": 13,
+  "left": true,
+  "medapart": "Hurray-Hurray",
+  "m2core_attribute": "Time",
+  "m2core_medarot": "Rockflower",
+  "m2core_skill": "Support",
+  "m2core_action": "Boost Chrg"
+}

@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Helcaos",
+  "part_number": "DVL-14",
+  "armor": 55,
+  "propulsion": 23,
+  "evasion": 17,
+  "defense": 36,
+  "proximity": 19,
+  "remoteness": 12,
+  "medapart": "Hellchaos",
+  "m2core_attribute": "Destroy",
+  "m2core_leg_type": "Two-Legged",
+  "m2core_medarot": "Belzelga"
+}

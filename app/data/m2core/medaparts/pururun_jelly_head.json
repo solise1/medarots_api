@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Missile Base",
+  "part_number": "JEL-01",
+  "armor": 45,
+  "power": 24,
+  "pierce": true,
+  "success": 23,
+  "uses": 6,
+  "medapart": "Missile Base",
+  "m2core_attribute": "Bomb",
+  "m2core_medarot": "Giggly Jelly",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Missile"
+}

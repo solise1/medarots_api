@@ -1,5 +1,6 @@
 {
   "ingame_name": "Grap Trap",
   "active_effect": "Sets a trap that damages enemies using Strike or Berserk attacks.",
-  "passive_effect": null
+  "passive_effect": null,
+  "action": "Fight Trap"
 }

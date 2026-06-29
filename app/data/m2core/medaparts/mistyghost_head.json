@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Void",
+  "part_number": "GHT-01",
+  "armor": 70,
+  "power": 72,
+  "pierce": false,
+  "success": 20,
+  "uses": 3,
+  "medapart": "Void",
+  "m2core_attribute": "Defense",
+  "m2core_medarot": "Mistyghost",
+  "m2core_skill": "Defend",
+  "m2core_action": "Half Block"
+}

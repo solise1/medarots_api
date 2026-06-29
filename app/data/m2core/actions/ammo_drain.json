@@ -1,5 +1,6 @@
 {
   "ingame_name": "Use Drain",
   "active_effect": "Decreases an enemy Medarot's remaining head part uses while increasing its own.",
-  "passive_effect": null
+  "passive_effect": null,
+  "action": "Ammo Drain"
 }

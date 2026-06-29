@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Two Cotton",
+  "part_number": "WCH-02",
+  "armor": 30,
+  "power": 5,
+  "pierce": false,
+  "success": 22,
+  "charge": 13,
+  "radiation": 14,
+  "left": false,
+  "medapart": "Two Cotton",
+  "m2core_attribute": "Time",
+  "m2core_medarot": "Sunwitch",
+  "m2core_skill": "Support",
+  "m2core_action": "Pushover"
+}

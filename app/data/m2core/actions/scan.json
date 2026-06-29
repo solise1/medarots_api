@@ -1,5 +1,6 @@
 {
   "ingame_name": "Scout",
   "active_effect": "Improves the whole team's success rate.",
-  "passive_effect": null
+  "passive_effect": null,
+  "action": "Scan"
 }

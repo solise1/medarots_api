@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Limptank",
+  "part_number": "JEL-04",
+  "armor": 120,
+  "propulsion": 6,
+  "evasion": 6,
+  "defense": 12,
+  "proximity": 8,
+  "remoteness": 26,
+  "medapart": "Limptank",
+  "m2core_attribute": "Bomb",
+  "m2core_leg_type": "Tank",
+  "m2core_medarot": "Giggly Jelly"
+}

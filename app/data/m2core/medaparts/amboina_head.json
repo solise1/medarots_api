@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Maxima Pouch",
+  "part_number": "ANB-01",
+  "armor": 60,
+  "power": 18,
+  "pierce": false,
+  "success": 24,
+  "uses": 5,
+  "medapart": "Maxima Pouch",
+  "m2core_attribute": "Grapple",
+  "m2core_medarot": "Spiralle",
+  "m2core_skill": "Strike",
+  "m2core_action": "Sword"
+}

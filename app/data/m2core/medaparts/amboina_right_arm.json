@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Maxima Sword",
+  "part_number": "ANB-02",
+  "armor": 55,
+  "power": 9,
+  "pierce": false,
+  "success": 42,
+  "charge": 6,
+  "radiation": 6,
+  "left": false,
+  "medapart": "Maxima Sword",
+  "m2core_attribute": "Grapple",
+  "m2core_medarot": "Spiralle",
+  "m2core_skill": "Strike",
+  "m2core_action": "Sword"
+}

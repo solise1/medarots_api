@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Depth-Sole",
+  "part_number": "KNG-04",
+  "armor": 75,
+  "propulsion": 2,
+  "evasion": 73,
+  "defense": 73,
+  "proximity": 20,
+  "remoteness": 11,
+  "medapart": "Depthsole",
+  "m2core_attribute": "Destroy",
+  "m2core_leg_type": "Sea",
+  "m2core_medarot": "Aviking"
+}

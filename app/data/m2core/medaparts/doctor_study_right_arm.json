@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Point Radar",
+  "part_number": "BOK-02",
+  "armor": 65,
+  "power": 14,
+  "pierce": false,
+  "success": 24,
+  "charge": 14,
+  "radiation": 6,
+  "left": false,
+  "medapart": "Point Radar",
+  "m2core_attribute": "Scout",
+  "m2core_medarot": "Dr.Bokchoy",
+  "m2core_skill": "Support",
+  "m2core_action": "Scout"
+}

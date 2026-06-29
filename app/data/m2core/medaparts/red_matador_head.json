@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Body Attack",
+  "part_number": "COW-01",
+  "armor": 50,
+  "power": 0,
+  "pierce": false,
+  "success": 21,
+  "uses": 2,
+  "medapart": "Body Blow",
+  "m2core_attribute": "Defense",
+  "m2core_medarot": "Redmatador",
+  "m2core_skill": "Defend",
+  "m2core_action": "Full Block"
+}

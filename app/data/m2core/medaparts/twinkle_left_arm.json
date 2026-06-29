@@ -1,0 +1,16 @@
+{
+  "ingame_name": "C-Left",
+  "part_number": "CMP-03",
+  "armor": 15,
+  "power": 29,
+  "pierce": false,
+  "success": 19,
+  "charge": 9,
+  "radiation": 6,
+  "left": true,
+  "medapart": "C-Left",
+  "m2core_attribute": "Shoot",
+  "m2core_medarot": "Twinkle",
+  "m2core_skill": "Aim Shot",
+  "m2core_action": "Chain Gun"
+}

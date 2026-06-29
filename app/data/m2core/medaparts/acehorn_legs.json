@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Ace Hooves",
+  "part_number": "UNI-04",
+  "armor": 30,
+  "propulsion": 23,
+  "evasion": 42,
+  "defense": 55,
+  "proximity": 16,
+  "remoteness": 9,
+  "medapart": "Racer",
+  "m2core_attribute": "Release",
+  "m2core_leg_type": "Multi-Legged",
+  "m2core_medarot": "Acehorn"
+}

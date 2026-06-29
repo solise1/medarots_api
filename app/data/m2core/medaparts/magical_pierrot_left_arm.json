@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Festival",
+  "part_number": "PIE-03",
+  "armor": 35,
+  "power": 21,
+  "pierce": true,
+  "success": 21,
+  "charge": 18,
+  "radiation": 8,
+  "left": true,
+  "medapart": "Festival",
+  "m2core_attribute": "Bomb",
+  "m2core_medarot": "Magiclown",
+  "m2core_skill": "Aim Shot",
+  "m2core_action": "Missile"
+}

@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Hawk Hand",
+  "part_number": "BOP-02",
+  "armor": 30,
+  "power": 20,
+  "pierce": false,
+  "success": 24,
+  "charge": 8,
+  "radiation": 8,
+  "left": false,
+  "medapart": "Hawk Hand",
+  "m2core_attribute": "Regenerate",
+  "m2core_medarot": "Paradiver",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "Forcedrain"
+}

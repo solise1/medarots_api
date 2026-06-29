@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Smasher",
+  "part_number": "BER-12",
+  "armor": 35,
+  "power": 6,
+  "pierce": false,
+  "success": 70,
+  "charge": 15,
+  "radiation": 10,
+  "left": false,
+  "medapart": "Smasher",
+  "m2core_attribute": "Gravity",
+  "m2core_medarot": "Churlybear",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Break"
+}

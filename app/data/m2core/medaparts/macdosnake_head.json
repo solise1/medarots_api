@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Cobrara",
+  "part_number": "SNA-11",
+  "armor": 35,
+  "power": 30,
+  "pierce": false,
+  "success": 12,
+  "uses": 6,
+  "medapart": "???",
+  "m2core_attribute": "Movement",
+  "m2core_medarot": "Magdosnake",
+  "m2core_skill": "Strike",
+  "m2core_action": "Virus"
+}

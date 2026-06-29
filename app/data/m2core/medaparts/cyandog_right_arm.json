@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Snipe Rifle",
+  "part_number": "DOG-02",
+  "armor": 40,
+  "power": 16,
+  "pierce": false,
+  "success": 36,
+  "charge": 7,
+  "radiation": 5,
+  "left": false,
+  "medapart": "Snipe Rifle",
+  "m2core_attribute": "Shoot",
+  "m2core_medarot": "Cyandog",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Rifle"
+}

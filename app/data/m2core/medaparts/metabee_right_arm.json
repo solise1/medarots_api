@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Revolver",
+  "part_number": "KBT-12",
+  "armor": 30,
+  "power": 19,
+  "pierce": false,
+  "success": 36,
+  "charge": 4,
+  "radiation": 3,
+  "left": false,
+  "medapart": "Revolver",
+  "m2core_attribute": "Shoot",
+  "m2core_medarot": "Metabee",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Rifle"
+}

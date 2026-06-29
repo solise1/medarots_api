@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Arma-Arm",
+  "part_number": "ALM-03",
+  "armor": 65,
+  "power": 39,
+  "pierce": false,
+  "success": 24,
+  "charge": 13,
+  "radiation": 23,
+  "left": true,
+  "medapart": "Arma-Arm",
+  "m2core_attribute": "Defense",
+  "m2core_medarot": "Rollerman",
+  "m2core_skill": "Defend",
+  "m2core_action": "Half Block"
+}

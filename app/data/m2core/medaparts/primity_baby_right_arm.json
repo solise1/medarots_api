@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Past Touch",
+  "part_number": "BAY-02",
+  "armor": 70,
+  "power": 0,
+  "pierce": false,
+  "success": 12,
+  "charge": 14,
+  "radiation": 15,
+  "left": false,
+  "medapart": "Past Touch",
+  "m2core_attribute": "Release",
+  "m2core_medarot": "Babbyblu",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "Confusion"
+}

@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Sumachingun",
+  "part_number": "KBT-23",
+  "armor": 40,
+  "power": 23,
+  "pierce": false,
+  "success": 38,
+  "charge": 9,
+  "radiation": 6,
+  "left": true,
+  "medapart": "Sum-Machinegun",
+  "m2core_attribute": "Shoot",
+  "m2core_medarot": "Bayonet",
+  "m2core_skill": "Aim Shot",
+  "m2core_action": "Chain Gun"
+}

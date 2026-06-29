@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Helming",
+  "part_number": "DVL-13",
+  "armor": 15,
+  "power": 92,
+  "pierce": true,
+  "success": 13,
+  "charge": 20,
+  "radiation": 11,
+  "left": true,
+  "medapart": "Hellsing",
+  "m2core_attribute": "Destroy",
+  "m2core_medarot": "Belzelga",
+  "m2core_skill": "Aim Shot",
+  "m2core_action": "Sacrifice"
+}

@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Minus Driver",
+  "part_number": "SAK-03",
+  "armor": 50,
+  "power": 12,
+  "pierce": false,
+  "success": 24,
+  "charge": 18,
+  "radiation": 13,
+  "left": true,
+  "medapart": "Minus-Driver",
+  "m2core_attribute": "Gravity",
+  "m2core_medarot": "Sharkkan",
+  "m2core_skill": "Aim Shot",
+  "m2core_action": "Break"
+}

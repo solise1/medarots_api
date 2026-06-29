@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Mistouch",
+  "part_number": "BEE-02",
+  "armor": 30,
+  "power": 10,
+  "pierce": false,
+  "success": 34,
+  "charge": 10,
+  "radiation": 18,
+  "left": false,
+  "medapart": "Mistouch",
+  "m2core_attribute": "Movement",
+  "m2core_medarot": "Propolis",
+  "m2core_skill": "Strike",
+  "m2core_action": "Bug"
+}

@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Head Shutter",
+  "part_number": "DGU-11",
+  "armor": 70,
+  "power": 0,
+  "pierce": false,
+  "success": 0,
+  "uses": 0,
+  "medapart": "Ceramic Shutter",
+  "m2core_attribute": "Cancel",
+  "m2core_medarot": "Gorem",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "CancelBomb"
+}

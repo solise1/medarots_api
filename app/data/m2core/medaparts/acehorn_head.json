@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Guardian",
+  "part_number": "UNI-01",
+  "armor": 50,
+  "power": 0,
+  "pierce": false,
+  "success": 36,
+  "uses": 4,
+  "medapart": "Guardian",
+  "m2core_attribute": "Release",
+  "m2core_medarot": "Acehorn",
+  "m2core_skill": "Heal",
+  "m2core_action": "Stability"
+}

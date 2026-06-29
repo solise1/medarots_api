@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Mant Shield",
+  "part_number": "COW-03",
+  "armor": 60,
+  "power": 11,
+  "pierce": false,
+  "success": 14,
+  "charge": 3,
+  "radiation": 10,
+  "left": true,
+  "medapart": "Cape Shield",
+  "m2core_attribute": "Defense",
+  "m2core_medarot": "Redmatador",
+  "m2core_skill": "Defend",
+  "m2core_action": "Defence"
+}

@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Ochitsuka",
+  "part_number": "KBT-14",
+  "armor": 45,
+  "propulsion": 43,
+  "evasion": 17,
+  "defense": 42,
+  "proximity": 10,
+  "remoteness": 21,
+  "medapart": "Ochitsuker",
+  "m2core_attribute": "Shoot",
+  "m2core_leg_type": "Two-Legged",
+  "m2core_medarot": "Metabee"
+}

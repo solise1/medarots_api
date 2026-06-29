@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Spare Hand",
+  "part_number": "GNM-02",
+  "armor": 65,
+  "power": 0,
+  "pierce": false,
+  "success": 20,
+  "charge": 10,
+  "radiation": 9,
+  "left": false,
+  "medapart": "Extra Hand",
+  "m2core_attribute": "Transform",
+  "m2core_medarot": "Earthkrono",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "DEF Change"
+}

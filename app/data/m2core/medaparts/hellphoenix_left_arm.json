@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Flame Gun",
+  "part_number": "PHX-03",
+  "armor": 30,
+  "power": 15,
+  "pierce": true,
+  "success": 14,
+  "charge": 10,
+  "radiation": 18,
+  "left": true,
+  "medapart": "Flame Gun",
+  "m2core_attribute": "Flow",
+  "m2core_medarot": "Phoenix",
+  "m2core_skill": "Berserk",
+  "m2core_action": "Fire"
+}

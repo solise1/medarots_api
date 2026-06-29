@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Reflect Mirror",
+  "part_number": "VAL-01",
+  "armor": 60,
+  "power": 20,
+  "pierce": false,
+  "success": 11,
+  "uses": 2,
+  "medapart": "Reflect Mirror",
+  "m2core_attribute": "Counterattack",
+  "m2core_medarot": "Pretty Prime",
+  "m2core_skill": "Defend",
+  "m2core_action": "CntrAttk"
+}

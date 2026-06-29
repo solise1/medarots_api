@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Kataki",
+  "part_number": "MTS-01",
+  "armor": 15,
+  "power": 30,
+  "pierce": false,
+  "success": 48,
+  "uses": 4,
+  "medapart": "Shoulder Massage",
+  "m2core_attribute": "Grapple",
+  "m2core_medarot": "Mantaprey",
+  "m2core_skill": "Strike",
+  "m2core_action": "Sword"
+}

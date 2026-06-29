@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Sagittari Base",
+  "part_number": "SAT-04",
+  "armor": 45,
+  "propulsion": 43,
+  "evasion": 42,
+  "defense": 19,
+  "proximity": 1,
+  "remoteness": 22,
+  "medapart": "Sagittaribase",
+  "m2core_attribute": "Teamwork",
+  "m2core_leg_type": "Wheels",
+  "m2core_medarot": "Antldier"
+}

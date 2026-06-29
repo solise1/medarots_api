@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Kubikiri",
+  "part_number": "MTS-03",
+  "armor": 20,
+  "power": 33,
+  "pierce": true,
+  "success": 12,
+  "charge": 6,
+  "radiation": 10,
+  "left": true,
+  "medapart": "Neck Slash",
+  "m2core_attribute": "Grapple",
+  "m2core_medarot": "Mantaprey",
+  "m2core_skill": "Berserk",
+  "m2core_action": "Sword"
+}

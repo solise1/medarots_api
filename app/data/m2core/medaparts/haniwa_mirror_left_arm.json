@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Arm Flash",
+  "part_number": "HNI-13",
+  "armor": 65,
+  "power": 0,
+  "pierce": false,
+  "success": 0,
+  "charge": 6,
+  "radiation": 15,
+  "left": true,
+  "medapart": "Arm Flash",
+  "m2core_attribute": "Cancel",
+  "m2core_medarot": "Haniwa",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "CancelOptic"
+}

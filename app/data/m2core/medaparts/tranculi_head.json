@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Appealsound",
+  "part_number": "SLN-01",
+  "armor": 15,
+  "power": 0,
+  "pierce": false,
+  "success": 12,
+  "uses": 6,
+  "medapart": "Appeal Sound",
+  "m2core_attribute": "Release",
+  "m2core_medarot": "Draken",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "Force Bind"
+}

@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Slipped",
+  "part_number": "MAG-04",
+  "armor": 100,
+  "propulsion": 6,
+  "evasion": 12,
+  "defense": 6,
+  "proximity": 14,
+  "remoteness": 23,
+  "medapart": "Tripped",
+  "m2core_attribute": "Interrupt",
+  "m2core_leg_type": "Tank",
+  "m2core_medarot": "Shamen"
+}

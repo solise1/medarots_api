@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Aircon",
+  "part_number": "RBT-01",
+  "armor": 50,
+  "power": 0,
+  "pierce": false,
+  "success": 32,
+  "uses": 8,
+  "medapart": "Aircon",
+  "m2core_attribute": "Time",
+  "m2core_medarot": "Rabudo",
+  "m2core_skill": "Support",
+  "m2core_action": "Rapid Chrg"
+}

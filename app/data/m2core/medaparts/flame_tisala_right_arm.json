@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Sala-Hand",
+  "part_number": "SLD-02",
+  "armor": 30,
+  "power": 0,
+  "pierce": false,
+  "success": 22,
+  "charge": 7,
+  "radiation": 8,
+  "left": false,
+  "medapart": "Daily Hand",
+  "m2core_attribute": "Transform",
+  "m2core_medarot": "Saldron",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "AttkChange"
+}

@@ -1,0 +1,14 @@
+{
+  "ingame_name": "High Leg",
+  "part_number": "BNY-04",
+  "armor": 50,
+  "propulsion": 34,
+  "evasion": 14,
+  "defense": 40,
+  "proximity": 16,
+  "remoteness": 18,
+  "medapart": "Leg-High Heels",
+  "m2core_attribute": "Time",
+  "m2core_leg_type": "Two-Legged",
+  "m2core_medarot": "Hopstar"
+}

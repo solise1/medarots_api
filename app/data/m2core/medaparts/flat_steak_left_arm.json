@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Troubler",
+  "part_number": "MNT-03",
+  "armor": 40,
+  "power": 18,
+  "pierce": true,
+  "success": 9,
+  "charge": 10,
+  "radiation": 20,
+  "left": true,
+  "medapart": "Troubler",
+  "m2core_attribute": "Movement",
+  "m2core_medarot": "Flatstick",
+  "m2core_skill": "Berserk",
+  "m2core_action": "Bug"
+}

@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Scout",
+  "part_number": "RAT-02",
+  "armor": 50,
+  "power": 16,
+  "pierce": false,
+  "success": 34,
+  "charge": 13,
+  "radiation": 8,
+  "left": false,
+  "medapart": "Scout",
+  "m2core_attribute": "Scout",
+  "m2core_medarot": "Jorat",
+  "m2core_skill": "Support",
+  "m2core_action": "Scout"
+}

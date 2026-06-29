@@ -1,0 +1,14 @@
+{
+  "ingame_name": "White Belt",
+  "part_number": "SPC-04",
+  "armor": 70,
+  "propulsion": 22,
+  "evasion": 13,
+  "defense": 36,
+  "proximity": 19,
+  "remoteness": 4,
+  "medapart": "White Sash",
+  "m2core_attribute": "Interrupt",
+  "m2core_leg_type": "Float",
+  "m2core_medarot": "Specter"
+}

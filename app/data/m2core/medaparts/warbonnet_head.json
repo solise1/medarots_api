@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Tension Up",
+  "part_number": "KLN-01",
+  "armor": 50,
+  "power": 26,
+  "pierce": false,
+  "success": 17,
+  "uses": 6,
+  "medapart": "Tension Up",
+  "m2core_attribute": "Time",
+  "m2core_medarot": "Warbandit",
+  "m2core_skill": "Support",
+  "m2core_action": "Boost Chrg"
+}

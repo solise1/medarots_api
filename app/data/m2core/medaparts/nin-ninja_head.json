@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Cover-Up",
+  "part_number": "NIN-01",
+  "armor": 50,
+  "power": 20,
+  "pierce": false,
+  "success": 29,
+  "uses": 5,
+  "medapart": "Stealth Cloak",
+  "m2core_attribute": "Formation",
+  "m2core_medarot": "Nin-Ninja",
+  "m2core_skill": "Defend",
+  "m2core_action": "Grap Trap"
+}

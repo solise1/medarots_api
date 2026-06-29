@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Kinta Leg",
+  "part_number": "KIN-04",
+  "armor": 50,
+  "propulsion": 28,
+  "evasion": 12,
+  "defense": 48,
+  "proximity": 16,
+  "remoteness": 12,
+  "medapart": "Kinta Legs",
+  "m2core_attribute": "Grapple",
+  "m2core_leg_type": "Two-Legged",
+  "m2core_medarot": "Kintaro"
+}

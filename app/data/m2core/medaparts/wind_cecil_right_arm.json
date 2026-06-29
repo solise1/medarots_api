@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Changa-Hand",
+  "part_number": "SLF-02",
+  "armor": 40,
+  "power": 0,
+  "pierce": false,
+  "success": 26,
+  "charge": 8,
+  "radiation": 8,
+  "left": false,
+  "medapart": "Whimsical Hand",
+  "m2core_attribute": "Transform",
+  "m2core_medarot": "Windsail",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "ItrpChange"
+}

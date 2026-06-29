@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Force Barrier",
+  "part_number": "FLY-03",
+  "armor": 30,
+  "power": 23,
+  "pierce": false,
+  "success": 12,
+  "charge": 13,
+  "radiation": 9,
+  "left": true,
+  "medapart": "Force Barrier",
+  "m2core_attribute": "Formation",
+  "m2core_medarot": "Botafly",
+  "m2core_skill": "Defend",
+  "m2core_action": "Shot Trap"
+}

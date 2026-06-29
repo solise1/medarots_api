@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Turkey Leg",
+  "part_number": "BOP-04",
+  "armor": 30,
+  "propulsion": 72,
+  "evasion": 43,
+  "defense": 37,
+  "proximity": 14,
+  "remoteness": 26,
+  "medapart": "Turkey Leg",
+  "m2core_attribute": "Regenerate",
+  "m2core_leg_type": "Air",
+  "m2core_medarot": "Paradiver"
+}

@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Snakebite",
+  "part_number": "SNA-13",
+  "armor": 30,
+  "power": 23,
+  "pierce": true,
+  "success": 8,
+  "charge": 10,
+  "radiation": 18,
+  "left": true,
+  "medapart": "Fractor",
+  "m2core_attribute": "Movement",
+  "m2core_medarot": "Magdosnake",
+  "m2core_skill": "Berserk",
+  "m2core_action": "Virus"
+}

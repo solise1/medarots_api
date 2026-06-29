@@ -1,5 +1,6 @@
 {
   "ingame_name": "Anti-Sea",
   "active_effect": "Highly effective against Aquatic Medarots.",
-  "passive_effect": null
+  "passive_effect": null,
+  "action": "Anti-Sea"
 }

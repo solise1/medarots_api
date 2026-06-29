@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Handcluster",
+  "part_number": "MAI-02",
+  "armor": 65,
+  "power": 0,
+  "pierce": false,
+  "success": 0,
+  "charge": 5,
+  "radiation": 12,
+  "left": false,
+  "medapart": "Hand Cluster",
+  "m2core_attribute": "Cancel",
+  "m2core_medarot": "Moai",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "CancelGrav"
+}

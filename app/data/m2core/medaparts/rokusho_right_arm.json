@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Sword",
+  "part_number": "KWG-12",
+  "armor": 20,
+  "power": 22,
+  "pierce": false,
+  "success": 32,
+  "charge": 3,
+  "radiation": 4,
+  "left": false,
+  "medapart": "Chanbara Sword",
+  "m2core_attribute": "Grapple",
+  "m2core_medarot": "Rokusho",
+  "m2core_skill": "Strike",
+  "m2core_action": "Sword"
+}

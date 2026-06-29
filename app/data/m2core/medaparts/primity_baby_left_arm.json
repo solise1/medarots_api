@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Past Feel",
+  "part_number": "BAY-03",
+  "armor": 80,
+  "power": 15,
+  "pierce": false,
+  "success": 13,
+  "charge": 11,
+  "radiation": 13,
+  "left": true,
+  "medapart": "Past Feel",
+  "m2core_attribute": "Release",
+  "m2core_medarot": "Babbyblu",
+  "m2core_skill": "Support",
+  "m2core_action": "Boost Chrg"
+}

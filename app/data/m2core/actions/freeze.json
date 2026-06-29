@@ -1,5 +1,6 @@
 {
   "ingame_name": "Freeze",
   "active_effect": "May inflict Stop.",
-  "passive_effect": null
+  "passive_effect": null,
+  "action": "Freeze"
 }

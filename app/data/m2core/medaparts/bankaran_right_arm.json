@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Sweat Cape",
+  "part_number": "BAN-02",
+  "armor": 60,
+  "power": 70,
+  "pierce": false,
+  "success": 26,
+  "charge": 9,
+  "radiation": 9,
+  "left": false,
+  "medapart": "Sweat Cape",
+  "m2core_attribute": "Counterattack",
+  "m2core_medarot": "Banisher",
+  "m2core_skill": "Defend",
+  "m2core_action": "CntrAttk"
+}

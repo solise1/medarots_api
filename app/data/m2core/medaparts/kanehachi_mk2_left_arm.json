@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Twist",
+  "part_number": "CLA-13",
+  "armor": 30,
+  "power": 15,
+  "pierce": true,
+  "success": 11,
+  "charge": 13,
+  "radiation": 20,
+  "left": true,
+  "medapart": "Twist",
+  "m2core_attribute": "Bind",
+  "m2core_medarot": "Octoclam",
+  "m2core_skill": "Berserk",
+  "m2core_action": "Hold"
+}

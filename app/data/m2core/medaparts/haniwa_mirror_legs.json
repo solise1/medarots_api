@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Teacup",
+  "part_number": "HNI-14",
+  "armor": 75,
+  "propulsion": 12,
+  "evasion": 18,
+  "defense": 54,
+  "proximity": 19,
+  "remoteness": 1,
+  "medapart": "Teacup",
+  "m2core_attribute": "Cancel",
+  "m2core_leg_type": "Float",
+  "m2core_medarot": "Haniwa"
+}

@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Peck Strike",
+  "part_number": "CKN-01",
+  "armor": 50,
+  "power": 60,
+  "pierce": true,
+  "success": 21,
+  "uses": 3,
+  "medapart": "Drumming Comb",
+  "m2core_attribute": "Destroy",
+  "m2core_medarot": "Crimson King",
+  "m2core_skill": "Berserk",
+  "m2core_action": "Destroy"
+}

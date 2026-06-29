@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Watergun",
+  "part_number": "FFY-01",
+  "armor": 45,
+  "power": 18,
+  "pierce": true,
+  "success": 9,
+  "uses": 9,
+  "medapart": "Water Gun",
+  "m2core_attribute": "Anti-Sea",
+  "m2core_medarot": "Fireflash",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Anti-Sea"
+}

@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Bodycon",
+  "part_number": "BNY-01",
+  "armor": 45,
+  "power": 63,
+  "pierce": false,
+  "success": 11,
+  "uses": 3,
+  "medapart": "Body Conscious",
+  "m2core_attribute": "Conceal",
+  "m2core_medarot": "Hopstar",
+  "m2core_skill": "Support",
+  "m2core_action": "Conceal"
+}

@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Stinger",
+  "part_number": "BEE-03",
+  "armor": 30,
+  "power": 15,
+  "pierce": true,
+  "success": 17,
+  "charge": 13,
+  "radiation": 23,
+  "left": true,
+  "medapart": "Bugler",
+  "m2core_attribute": "Movement",
+  "m2core_medarot": "Propolis",
+  "m2core_skill": "Berserk",
+  "m2core_action": "Bug"
+}

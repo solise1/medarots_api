@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Skyleg",
+  "part_number": "PTL-04",
+  "armor": 40,
+  "propulsion": 67,
+  "evasion": 38,
+  "defense": 49,
+  "proximity": 11,
+  "remoteness": 14,
+  "medapart": "Sky Leg",
+  "m2core_attribute": "Grapple",
+  "m2core_leg_type": "Air",
+  "m2core_medarot": "Air-Ptera"
+}

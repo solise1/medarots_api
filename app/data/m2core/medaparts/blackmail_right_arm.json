@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Devil Hand",
+  "part_number": "DVL-02",
+  "armor": 30,
+  "power": 31,
+  "pierce": true,
+  "success": 12,
+  "charge": 7,
+  "radiation": 10,
+  "left": false,
+  "medapart": "Devil Hand",
+  "m2core_attribute": "Destroy",
+  "m2core_medarot": "Blackram",
+  "m2core_skill": "Berserk",
+  "m2core_action": "Hammer"
+}

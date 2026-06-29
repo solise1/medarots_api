@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Flavor",
+  "part_number": "SBL-04",
+  "armor": 125,
+  "propulsion": 7,
+  "evasion": 11,
+  "defense": 10,
+  "proximity": 14,
+  "remoteness": 23,
+  "medapart": "Flavor",
+  "m2core_attribute": "Stop",
+  "m2core_leg_type": "Tank",
+  "m2core_medarot": "Snowbro"
+}

@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Charger",
+  "part_number": "INT-02",
+  "armor": 65,
+  "power": 10,
+  "pierce": false,
+  "success": 32,
+  "charge": 10,
+  "radiation": 8,
+  "left": false,
+  "medapart": "Charge",
+  "m2core_attribute": "Time",
+  "m2core_medarot": "Snailoader",
+  "m2core_skill": "Support",
+  "m2core_action": "Boost Chrg"
+}

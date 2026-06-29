@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Fiyun Ball",
+  "part_number": "DFL-04",
+  "armor": 80,
+  "propulsion": 22,
+  "evasion": 3,
+  "defense": 48,
+  "proximity": 10,
+  "remoteness": 10,
+  "medapart": "Floating Bowl",
+  "m2core_attribute": "Time",
+  "m2core_leg_type": "Float",
+  "m2core_medarot": "Rockflower"
+}

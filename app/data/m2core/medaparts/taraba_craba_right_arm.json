@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Decoy Krab",
+  "part_number": "CLB-02",
+  "armor": 80,
+  "power": 11,
+  "pierce": false,
+  "success": 34,
+  "charge": 8,
+  "radiation": 12,
+  "left": false,
+  "medapart": "Decoy Krab",
+  "m2core_attribute": "Grapple",
+  "m2core_medarot": "Kuraba",
+  "m2core_skill": "Strike",
+  "m2core_action": "Hammer"
+}

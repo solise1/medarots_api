@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Right-Ing",
+  "part_number": "BOR-02",
+  "armor": 100,
+  "power": 12,
+  "pierce": false,
+  "success": 24,
+  "charge": 7,
+  "radiation": 21,
+  "left": false,
+  "medapart": "Right-Ing",
+  "m2core_attribute": "Defense",
+  "m2core_medarot": "Dashbutton",
+  "m2core_skill": "Defend",
+  "m2core_action": "Defence"
+}

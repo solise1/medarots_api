@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Psycho Missile",
+  "part_number": "BAT-11",
+  "armor": 35,
+  "power": 8,
+  "pierce": true,
+  "success": 21,
+  "uses": 8,
+  "medapart": "Psycho-Missile",
+  "m2core_attribute": "Anti-Air",
+  "m2core_medarot": "Noctobat",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Anti-Air"
+}

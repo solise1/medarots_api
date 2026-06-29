@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Zigzag",
+  "part_number": "SCR-04",
+  "armor": 15,
+  "propulsion": 23,
+  "evasion": 32,
+  "defense": 67,
+  "proximity": 22,
+  "remoteness": 12,
+  "medapart": "Zigzag",
+  "m2core_attribute": "Flow",
+  "m2core_leg_type": "Multi-Legged",
+  "m2core_medarot": "Poison Copy"
+}

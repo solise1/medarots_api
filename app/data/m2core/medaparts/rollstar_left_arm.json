@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Chase Laser",
+  "part_number": "RAY-03",
+  "armor": 35,
+  "power": 30,
+  "pierce": false,
+  "success": 13,
+  "charge": 13,
+  "radiation": 5,
+  "left": true,
+  "medapart": "Homing Laser",
+  "m2core_attribute": "Optic",
+  "m2core_medarot": "Stingaray",
+  "m2core_skill": "Aim Shot",
+  "m2core_action": "Laser"
+}

@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Drago Crystal",
+  "part_number": "SPT-11",
+  "armor": 40,
+  "power": 32,
+  "pierce": false,
+  "success": 23,
+  "uses": 6,
+  "medapart": "Drago-Crystal",
+  "m2core_attribute": "Heal",
+  "m2core_medarot": "Spitfire",
+  "m2core_skill": "Heal",
+  "m2core_action": "Recovery"
+}

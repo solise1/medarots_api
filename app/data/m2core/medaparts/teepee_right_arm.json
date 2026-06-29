@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Acid Bomb",
+  "part_number": "NTB-02",
+  "armor": 30,
+  "power": 12,
+  "pierce": false,
+  "success": 20,
+  "charge": 9,
+  "radiation": 15,
+  "left": false,
+  "medapart": "Acid Bomb",
+  "m2core_attribute": "Flow",
+  "m2core_medarot": "Wigwamo",
+  "m2core_skill": "Strike",
+  "m2core_action": "Melt"
+}

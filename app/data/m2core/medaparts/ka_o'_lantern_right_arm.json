@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Pun",
+  "part_number": "JOR-02",
+  "armor": 35,
+  "power": 0,
+  "pierce": false,
+  "success": 26,
+  "charge": 6,
+  "radiation": 4,
+  "left": false,
+  "medapart": "Poom",
+  "m2core_attribute": "Interrupt",
+  "m2core_medarot": "Face Lantern",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "No Defense"
+}

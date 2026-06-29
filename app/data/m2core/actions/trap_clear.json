@@ -1,5 +1,6 @@
 {
   "ingame_name": "Break Form",
   "active_effect": "Removes any traps the opponent has placed.",
-  "passive_effect": "Makes the user immune to traps."
+  "passive_effect": "Makes the user immune to traps.",
+  "action": "Trap Clear"
 }

@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Smacker",
+  "part_number": "SAK-04",
+  "armor": 65,
+  "propulsion": 17,
+  "evasion": 63,
+  "defense": 79,
+  "proximity": 17,
+  "remoteness": 14,
+  "medapart": "Flip-Flap",
+  "m2core_attribute": "Gravity",
+  "m2core_leg_type": "Sea",
+  "m2core_medarot": "Sharkkan"
+}

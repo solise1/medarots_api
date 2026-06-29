@@ -1,5 +1,6 @@
 {
   "ingame_name": "Rapid Chrg",
   "active_effect": "Decreases the charge time on an ally Medarot's next action to zero.",
-  "passive_effect": null
+  "passive_effect": null,
+  "action": "Instant Charge"
 }

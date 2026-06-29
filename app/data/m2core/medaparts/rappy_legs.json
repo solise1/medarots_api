@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Airline",
+  "part_number": "RAP-04",
+  "armor": 35,
+  "propulsion": 72,
+  "evasion": 43,
+  "defense": 37,
+  "proximity": 11,
+  "remoteness": 20,
+  "medapart": "Airline",
+  "m2core_attribute": "Regenerate",
+  "m2core_leg_type": "Air",
+  "m2core_medarot": "Rappy"
+}

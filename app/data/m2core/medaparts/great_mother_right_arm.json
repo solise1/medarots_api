@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Zeta Complete",
+  "part_number": "GDS-02",
+  "armor": 10,
+  "power": 6,
+  "pierce": false,
+  "success": 26,
+  "charge": 5,
+  "radiation": 15,
+  "left": false,
+  "medapart": "Completes",
+  "m2core_attribute": "Revive",
+  "m2core_medarot": "Greatmotha",
+  "m2core_skill": "Heal",
+  "m2core_action": "Reactivate"
+}

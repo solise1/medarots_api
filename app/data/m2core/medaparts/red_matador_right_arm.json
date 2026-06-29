@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Saber",
+  "part_number": "COW-02",
+  "armor": 40,
+  "power": 12,
+  "pierce": false,
+  "success": 34,
+  "charge": 4,
+  "radiation": 6,
+  "left": false,
+  "medapart": "Sabre",
+  "m2core_attribute": "Grapple",
+  "m2core_medarot": "Redmatador",
+  "m2core_skill": "Strike",
+  "m2core_action": "Sword"
+}

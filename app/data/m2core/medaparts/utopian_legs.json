@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Dreamer",
+  "part_number": "NMR-04",
+  "armor": 35,
+  "propulsion": 82,
+  "evasion": 43,
+  "defense": 31,
+  "proximity": 5,
+  "remoteness": 23,
+  "medapart": "Dreamer",
+  "m2core_attribute": "Interrupt",
+  "m2core_leg_type": "Air",
+  "m2core_medarot": "Utopian"
+}

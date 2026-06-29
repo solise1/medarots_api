@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Batori Stand",
+  "part_number": "WAT-01",
+  "armor": 55,
+  "power": 24,
+  "pierce": false,
+  "success": 35,
+  "uses": 6,
+  "medapart": "Batori Stand",
+  "m2core_attribute": "Teamwork",
+  "m2core_medarot": "Antacker",
+  "m2core_skill": "Defend",
+  "m2core_action": "Team Form"
+}

@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Stem-Up",
+  "part_number": "FLW-14",
+  "armor": 25,
+  "propulsion": 23,
+  "evasion": 27,
+  "defense": 61,
+  "proximity": 19,
+  "remoteness": 15,
+  "medapart": "Stem-Up",
+  "m2core_attribute": "Time",
+  "m2core_leg_type": "Multi-Legged",
+  "m2core_medarot": "Floro"
+}

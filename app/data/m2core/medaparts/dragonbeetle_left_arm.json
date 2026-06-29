@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Veryweighter",
+  "part_number": "DRF-03",
+  "armor": 30,
+  "power": 12,
+  "pierce": false,
+  "success": 32,
+  "charge": 18,
+  "radiation": 10,
+  "left": true,
+  "medapart": "Very-Weighter",
+  "m2core_attribute": "Gravity",
+  "m2core_medarot": "Dragonfly",
+  "m2core_skill": "Aim Shot",
+  "m2core_action": "Press"
+}

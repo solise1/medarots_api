@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Attach Leg",
+  "part_number": "TIR-04",
+  "armor": 40,
+  "propulsion": 23,
+  "evasion": 27,
+  "defense": 42,
+  "proximity": 16,
+  "remoteness": 18,
+  "medapart": "Attack Leg",
+  "m2core_attribute": "Grapple",
+  "m2core_leg_type": "Two-Legged",
+  "m2core_medarot": "Attack-Tyrano"
+}

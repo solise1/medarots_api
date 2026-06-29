@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Toymander",
+  "part_number": "HBY-01",
+  "armor": 40,
+  "power": 20,
+  "pierce": false,
+  "success": 38,
+  "uses": 8,
+  "medapart": "Top Commander",
+  "m2core_attribute": "Gravity",
+  "m2core_medarot": "Toybox",
+  "m2core_skill": "Aim Shot",
+  "m2core_action": "Break"
+}
