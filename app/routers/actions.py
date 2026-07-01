@@ -12,6 +12,7 @@ from app.schemas.action import (
     ActionRead,
     ActionUpdate,
 )
+from app.schemas.attribution import MedapediaAttribution, ResponseWithAttribution
 from app.services import action_service
 
 router = APIRouter(prefix="/api/v1", tags=["actions"])
@@ -19,32 +20,40 @@ SessionDep = Annotated[AsyncSession, Depends(get_session)]
 ValidateWriteKey = Annotated[bool, Depends(validate_write_key)]
 
 
-@router.get("/actions", response_model=ActionPaginatedList)
+@router.get("/actions")
 async def read_actions(
     session: SessionDep,
     offset: Annotated[int, Query(ge=0)] = 0,
     limit: Annotated[int, Query(ge=1, le=100)] = 10,
-) -> ActionPaginatedList:
+) -> ResponseWithAttribution[ActionPaginatedList]:
     total, actions = await action_service.get_actions(session, offset, limit)
     has_more = offset + len(actions) < total
 
-    return ActionPaginatedList(
+    paginated_list = ActionPaginatedList(
         actions=[ActionRead.model_validate(action) for action in actions],
         offset=offset,
         limit=limit,
         total=total,
         has_more=has_more,
     )
+    attribution = get_attribution()
+    return ResponseWithAttribution(data=paginated_list, attributions=[attribution])
 
 
-@router.get("/actions/{id}", response_model=ActionRead)
-async def read_action(id: int, session: SessionDep) -> Action:
+@router.get("/actions/{id}")
+async def read_action(
+    id: int, session: SessionDep
+) -> ResponseWithAttribution[ActionRead]:
     action = await action_service.get_action(session, id)
 
     if action is None:
         raise HTTPException(status_code=404, detail="Action not found")
 
-    return action
+    attribution = get_attribution()
+
+    return ResponseWithAttribution(
+        data=ActionRead.model_validate(action), attributions=[attribution]
+    )
 
 
 @router.post("/actions", response_model=ActionRead, status_code=201)
@@ -75,3 +84,11 @@ async def delete_action(id: int, session: SessionDep, _: ValidateWriteKey) -> No
 
     if not success:
         raise HTTPException(status_code=404, detail="Action not found")
+
+
+def get_attribution() -> MedapediaAttribution:
+    attribution = MedapediaAttribution(
+        source_url="https://medarot.meowcorp.us/wiki/Actions_in_Medarot_2_Core"
+    )
+
+    return attribution

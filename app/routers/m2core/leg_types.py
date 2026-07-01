@@ -6,6 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.auth import validate_write_key
 from app.db.session import get_session
 from app.models.m2core.leg_type import M2CoreLegType
+from app.schemas.attribution import OriginalAttribution, ResponseWithAttribution
 from app.schemas.leg_type import LegTypeRead
 from app.schemas.m2core.leg_type import (
     M2CoreLegTypeCreate,
@@ -23,43 +24,16 @@ SessionDep = Annotated[AsyncSession, Depends(get_session)]
 ValidateWriteKey = Annotated[bool, Depends(validate_write_key)]
 
 
-# Helpers
-async def read_leg_type_detail(
-    id: int, session: SessionDep
-) -> M2CoreLegTypeDetail | None:
-    leg_type = await leg_type_service.get_leg_type_with_detail(session, id)
-
-    if leg_type is None:
-        return
-
-    m2core = M2CoreLegTypeData.model_validate(leg_type)
-    general = LegTypeRead.model_validate(leg_type.leg_type)
-
-    return M2CoreLegTypeDetail(
-        m2core_leg_type_data=m2core, general_leg_type_data=general
-    )
-
-
-async def read_leg_type_lean(id: int, session: SessionDep) -> M2CoreLegTypeRead | None:
-    leg_type = await leg_type_service.get_leg_type(session, id)
-
-    if leg_type is None:
-        return
-
-    return M2CoreLegTypeRead.model_validate(leg_type)
-
-
-# Endpoints
-@router.get("/leg_types", response_model=M2CoreLegTypePaginatedList)
+@router.get("/leg_types")
 async def read_leg_types(
     session: SessionDep,
     offset: Annotated[int, Query(ge=0)] = 0,
     limit: Annotated[int, Query(ge=1, le=100)] = 10,
-) -> M2CoreLegTypePaginatedList:
+) -> ResponseWithAttribution[M2CoreLegTypePaginatedList]:
     total, leg_types = await leg_type_service.get_leg_types(session, offset, limit)
     has_more = offset + len(leg_types) < total
 
-    return M2CoreLegTypePaginatedList(
+    paginated_list = M2CoreLegTypePaginatedList(
         m2core_leg_types=[
             M2CoreLegTypeRead.model_validate(leg_type) for leg_type in leg_types
         ],
@@ -68,12 +42,14 @@ async def read_leg_types(
         total=total,
         has_more=has_more,
     )
+    attribution = get_attribution()
+    return ResponseWithAttribution(data=paginated_list, attributions=[attribution])
 
 
 @router.get("/leg_types/{id}")
 async def read_leg_type(
     id: int, session: SessionDep, detail: bool = False
-) -> M2CoreLegTypeRead | M2CoreLegTypeDetail:
+) -> ResponseWithAttribution[M2CoreLegTypeRead | M2CoreLegTypeDetail]:
     if detail:
         leg_type = await read_leg_type_detail(id, session)
     else:
@@ -82,7 +58,8 @@ async def read_leg_type(
     if leg_type is None:
         raise HTTPException(status_code=404, detail="M2CoreLegType not found")
 
-    return leg_type
+    attribution = get_attribution()
+    return ResponseWithAttribution(data=leg_type, attributions=[attribution])
 
 
 @router.post("/leg_types", response_model=M2CoreLegTypeRead, status_code=201)
@@ -118,3 +95,33 @@ async def delete_leg_type(id: int, session: SessionDep, _: ValidateWriteKey) -> 
 
     if not success:
         raise HTTPException(status_code=404, detail="M2CoreLegType not found")
+
+
+# Helpers
+def get_attribution():
+    return OriginalAttribution()
+
+
+async def read_leg_type_detail(
+    id: int, session: SessionDep
+) -> M2CoreLegTypeDetail | None:
+    leg_type = await leg_type_service.get_leg_type_with_detail(session, id)
+
+    if leg_type is None:
+        return
+
+    m2core = M2CoreLegTypeData.model_validate(leg_type)
+    general = LegTypeRead.model_validate(leg_type.leg_type)
+
+    return M2CoreLegTypeDetail(
+        m2core_leg_type_data=m2core, general_leg_type_data=general
+    )
+
+
+async def read_leg_type_lean(id: int, session: SessionDep) -> M2CoreLegTypeRead | None:
+    leg_type = await leg_type_service.get_leg_type(session, id)
+
+    if leg_type is None:
+        return
+
+    return M2CoreLegTypeRead.model_validate(leg_type)

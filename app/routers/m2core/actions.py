@@ -7,6 +7,7 @@ from app.auth import validate_write_key
 from app.db.session import get_session
 from app.models.m2core.action import M2CoreAction
 from app.schemas.action import ActionRead
+from app.schemas.attribution import MedapediaAttribution, ResponseWithAttribution
 from app.schemas.m2core.action import (
     M2CoreActionCreate,
     M2CoreActionData,
@@ -23,51 +24,33 @@ SessionDep = Annotated[AsyncSession, Depends(get_session)]
 ValidateWriteKey = Annotated[bool, Depends(validate_write_key)]
 
 
-# Helpers
-async def read_action_detail(id: int, session: SessionDep) -> M2CoreActionDetail | None:
-    action = await action_service.get_action_with_detail(session, id)
-
-    if action is None:
-        return
-
-    m2core = M2CoreActionData.model_validate(action)
-    general = ActionRead.model_validate(action.action)
-
-    return M2CoreActionDetail(m2core_action_data=m2core, general_action_data=general)
-
-
-async def read_action_lean(id: int, session: SessionDep) -> M2CoreActionRead | None:
-    action = await action_service.get_action(session, id)
-
-    if action is None:
-        return
-
-    return M2CoreActionRead.model_validate(action)
-
-
-# Endpoints
-@router.get("/actions", response_model=M2CoreActionPaginatedList)
+@router.get("/actions")
 async def read_actions(
     session: SessionDep,
     offset: Annotated[int, Query(ge=0)] = 0,
     limit: Annotated[int, Query(ge=1, le=100)] = 10,
-) -> M2CoreActionPaginatedList:
+) -> ResponseWithAttribution[M2CoreActionPaginatedList]:
     total, actions = await action_service.get_actions(session, offset, limit)
     has_more = offset + len(actions) < total
 
-    return M2CoreActionPaginatedList(
+    paginated_list = M2CoreActionPaginatedList(
         m2core_actions=[M2CoreActionRead.model_validate(action) for action in actions],
         offset=offset,
         limit=limit,
         total=total,
         has_more=has_more,
     )
+    attribution, notes = get_attribution_with_notes()
+
+    return ResponseWithAttribution(
+        data=paginated_list, attributions=[attribution], attribution_notes=notes
+    )
 
 
 @router.get("/actions/{id}")
 async def read_action(
     id: int, session: SessionDep, detail: bool = False
-) -> M2CoreActionRead | M2CoreActionDetail:
+) -> ResponseWithAttribution[M2CoreActionRead | M2CoreActionDetail]:
     if detail:
         action = await read_action_detail(id, session)
     else:
@@ -76,7 +59,11 @@ async def read_action(
     if action is None:
         raise HTTPException(status_code=404, detail="M2CoreAction not found")
 
-    return action
+    attribution, notes = get_attribution_with_notes()
+
+    return ResponseWithAttribution(
+        data=action, attributions=[attribution], attribution_notes=notes
+    )
 
 
 @router.post("/actions", response_model=M2CoreActionRead, status_code=201)
@@ -112,3 +99,35 @@ async def delete_action(id: int, session: SessionDep, _: ValidateWriteKey) -> No
 
     if not success:
         raise HTTPException(status_code=404, detail="M2CoreAction not found")
+
+
+# Helpers
+def get_attribution_with_notes() -> tuple[MedapediaAttribution, str]:
+    attribution = MedapediaAttribution(
+        source_url="https://medarot.meowcorp.us/wiki/Actions_in_Medarot_2_Core"
+    )
+
+    notes = "Data mostly unchanged,"
+
+    return (attribution, notes)
+
+
+async def read_action_detail(id: int, session: SessionDep) -> M2CoreActionDetail | None:
+    action = await action_service.get_action_with_detail(session, id)
+
+    if action is None:
+        return
+
+    m2core = M2CoreActionData.model_validate(action)
+    general = ActionRead.model_validate(action.action)
+
+    return M2CoreActionDetail(m2core_action_data=m2core, general_action_data=general)
+
+
+async def read_action_lean(id: int, session: SessionDep) -> M2CoreActionRead | None:
+    action = await action_service.get_action(session, id)
+
+    if action is None:
+        return
+
+    return M2CoreActionRead.model_validate(action)
