@@ -75,7 +75,7 @@ async def create_legs(
         )
 
 
-@router.patch("/medapart/legs/{id}", response_model=M2CoreLegsRead)
+@router.patch("/medaparts/legs/{id}", response_model=M2CoreLegsRead)
 async def update_legs(
     id: int,
     legs_update: M2CoreLegsUpdate,

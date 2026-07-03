@@ -107,7 +107,7 @@ def get_attribution_with_notes() -> tuple[MedapediaAttribution, str]:
         source_url="https://medarot.meowcorp.us/wiki/Actions_in_Medarot_2_Core"
     )
 
-    notes = "Data mostly unchanged,"
+    notes = "Replaced Burn -> Flow, reworded some effects"
 
     return (attribution, notes)
 

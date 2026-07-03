@@ -58,7 +58,7 @@ async def read_skills(
     )
 
     return ResponseWithAttribution(
-        data=paginated_list, attributions=[attribution], attribution_notes=notes
+        data=paginated_list, attributions=attributions, attribution_notes=notes
     )
 
 

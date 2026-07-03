@@ -72,7 +72,7 @@ async def create_arm(
         )
 
 
-@router.patch("/medapart/arms/{id}", response_model=M2CoreArmRead)
+@router.patch("/medaparts/arms/{id}", response_model=M2CoreArmRead)
 async def update_arm(
     id: int,
     arm_update: M2CoreArmUpdate,

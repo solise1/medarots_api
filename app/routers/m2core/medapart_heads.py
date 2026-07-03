@@ -72,7 +72,7 @@ async def create_head(
         )
 
 
-@router.patch("/medapart/heads/{id}", response_model=M2CoreHeadRead)
+@router.patch("/medaparts/heads/{id}", response_model=M2CoreHeadRead)
 async def update_head(
     id: int,
     head_update: M2CoreHeadUpdate,
