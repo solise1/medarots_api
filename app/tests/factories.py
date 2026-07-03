@@ -134,7 +134,7 @@ async def create_medapart_and_return_id(session: AsyncSession) -> int:
     return medapart.id
 
 
-async def cleanup_medapart(session: AsyncSession) -> None:
+async def cleanup_medapart(session: AsyncSession, deep_clean=True) -> None:
     medapart = await session.scalar(
         select(Medapart).where(Medapart.name == "Elect-Missile")
     )
@@ -142,7 +142,8 @@ async def cleanup_medapart(session: AsyncSession) -> None:
         await session.delete(medapart)
         await session.commit()
 
-    await cleanup_medarot(session)
+    if deep_clean:
+        await cleanup_medarot(session)
 
 
 async def create_medarot_and_return_id(session: AsyncSession) -> int:

@@ -10,6 +10,7 @@ from app.models.m2core.medapart_head import M2CoreHead
 from app.models.m2core.medapart_legs import M2CoreLegs
 from app.models.m2core.medarot import M2CoreMedarot
 from app.models.m2core.skill import M2CoreSkill
+from app.models.medapart import Medapart
 from app.tests.factories import (
     cleanup_action,
     cleanup_attribute,
@@ -160,14 +161,12 @@ async def create_m2core_arm_and_return_id(session: AsyncSession) -> int:
         "radiation": 8,
         "left": False,
         "medapart_id": deps["medapart_id"],
-        "m2core_attribute": deps["m2core_attribute"],
-        "m2core_medarot": deps["m2core_medarot"],
-        "m2core_skill": deps["m2core_skill"],
-        "m2core_action": deps["m2core_action"],
+        "m2core_attribute_id": deps["m2core_attribute_id"],
+        "m2core_medarot_id": deps["m2core_medarot_id"],
+        "m2core_skill_id": deps["m2core_skill_id"],
+        "m2core_action_id": deps["m2core_action_id"],
     }
 
-    medapart_id = await create_medapart_and_return_id(session)
-    m2core_data["medapart_id"] = medapart_id
     m2core_arm = M2CoreArm(**m2core_data)
 
     session.add(m2core_arm)
@@ -200,10 +199,10 @@ async def create_m2core_head_and_return_id(session: AsyncSession) -> int:
         "success": 21,
         "uses": 8,
         "medapart_id": deps["medapart_id"],
-        "m2core_attribute": deps["m2core_attribute"],
-        "m2core_medarot": deps["m2core_medarot"],
-        "m2core_skill": deps["m2core_skill"],
-        "m2core_action": deps["m2core_action"],
+        "m2core_attribute_id": deps["m2core_attribute_id"],
+        "m2core_medarot_id": deps["m2core_medarot_id"],
+        "m2core_skill_id": deps["m2core_skill_id"],
+        "m2core_action_id": deps["m2core_action_id"],
     }
 
     m2core_head = M2CoreHead(**m2core_data)
@@ -230,17 +229,18 @@ async def create_m2core_legs_and_return_id(session: AsyncSession) -> int:
     deps = await _setup_m2core_medapart_dependencies(session, legs=True)
 
     m2core_data = {
-        "ingame_name": "Psycho Missile",
-        "part_number": "BAT-11",
-        "armor": 35,
-        "power": 8,
-        "pierce": True,
-        "success": 21,
-        "uses": 8,
+        "ingame_name": "Grave",
+        "part_number": "BAT-14",
+        "armor": 25,
+        "propulsion": 67,
+        "evasion": 48,
+        "defense": 37,
+        "proximity": 14,
+        "remoteness": 23,
         "medapart_id": deps["medapart_id"],
-        "m2core_attribute": deps["m2core_attribute"],
-        "m2core_medarot": deps["m2core_medarot"],
-        "m2core_leg_type": deps["m2core_leg_type"],
+        "m2core_attribute_id": deps["m2core_attribute_id"],
+        "m2core_medarot_id": deps["m2core_medarot_id"],
+        "m2core_leg_type_id": deps["m2core_leg_type_id"],
     }
 
     m2core_legs = M2CoreLegs(**m2core_data)
@@ -254,7 +254,7 @@ async def create_m2core_legs_and_return_id(session: AsyncSession) -> int:
 
 async def cleanup_m2core_legs(session: AsyncSession) -> None:
     m2core_legs = await session.scalar(
-        select(M2CoreLegs).where(M2CoreLegs.ingame_name == "Psycho Missile")
+        select(M2CoreLegs).where(M2CoreLegs.ingame_name == "Grave")
     )
     if m2core_legs:
         await session.delete(m2core_legs)
@@ -263,10 +263,13 @@ async def cleanup_m2core_legs(session: AsyncSession) -> None:
     await _cleanup_m2core_medapart_dependencies(session, legs=True)
 
 
-async def create_m2core_medarot_and_return_id(session: AsyncSession) -> int:
+async def create_m2core_medarot_and_return_id(
+    session: AsyncSession, medarot_id: int | None = None
+) -> int:
     m2core_data = {"ingame_name": "Noctobat", "model_number": "BAT-1"}
 
-    medarot_id = await create_medarot_and_return_id(session)
+    if medarot_id is None:
+        medarot_id = await create_medarot_and_return_id(session)
     m2core_data["medarot_id"] = medarot_id
     m2core_medarot = M2CoreMedarot(**m2core_data)
 
@@ -322,25 +325,28 @@ async def _setup_m2core_medapart_dependencies(
     session: AsyncSession, legs=False
 ) -> dict[str, int]:
     medapart_id = await create_medapart_and_return_id(session)
-    m2core_attribute = await create_m2core_attribute_and_return_id(session)
-    m2core_medarot = await create_m2core_medarot_and_return_id(session)
+    medarot_id = (await session.get(Medapart, medapart_id)).medarot_id  #  ty:ignore
+    m2core_attribute_id = await create_m2core_attribute_and_return_id(session)
+    m2core_medarot_id = await create_m2core_medarot_and_return_id(
+        session, medarot_id=medarot_id
+    )
     if legs:
-        m2core_leg_type = await create_m2core_leg_type_and_return_id(session)
+        m2core_leg_type_id = await create_m2core_leg_type_and_return_id(session)
         return {
             "medapart_id": medapart_id,
-            "m2core_medarot": m2core_medarot,
-            "m2core_attribute": m2core_attribute,
-            "m2core_leg_type": m2core_leg_type,
+            "m2core_medarot_id": m2core_medarot_id,
+            "m2core_attribute_id": m2core_attribute_id,
+            "m2core_leg_type_id": m2core_leg_type_id,
         }
     else:
-        m2core_skill = await create_m2core_skill_and_return_id(session)
-        m2core_action = await create_m2core_action_and_return_id(session)
+        m2core_skill_id = await create_m2core_skill_and_return_id(session)
+        m2core_action_id = await create_m2core_action_and_return_id(session)
         return {
             "medapart_id": medapart_id,
-            "m2core_medarot": m2core_medarot,
-            "m2core_attribute": m2core_attribute,
-            "m2core_skill": m2core_skill,
-            "m2core_action": m2core_action,
+            "m2core_medarot_id": m2core_medarot_id,
+            "m2core_attribute_id": m2core_attribute_id,
+            "m2core_skill_id": m2core_skill_id,
+            "m2core_action_id": m2core_action_id,
         }
 
 
@@ -353,5 +359,5 @@ async def _cleanup_m2core_medapart_dependencies(
         await cleanup_m2core_action(session)
         await cleanup_m2core_skill(session)
     await cleanup_m2core_attribute(session)
+    await cleanup_medapart(session, deep_clean=False)
     await cleanup_m2core_medarot(session)
-    await cleanup_medapart(session)

@@ -1,6 +1,6 @@
 import pytest
 from httpx import AsyncClient
-from sqlalchemy import delete, select
+from sqlalchemy import delete
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.action import Action
@@ -16,6 +16,7 @@ from app.models.medarot import Medarot
 from app.models.skill import Skill
 from app.tests.conftest import get_invalid_write_key_header, get_write_key_header
 from app.tests.m2core.factories import (
+    _setup_m2core_medapart_dependencies,
     cleanup_m2core_arm,
     create_m2core_arm_and_return_id,
 )
@@ -57,7 +58,9 @@ async def test_get_m2core_arms_empty(client: AsyncClient):
 
     assert response.status_code == 200
 
-    data = response.json()
+    json = response.json()
+    assert "attributions" in json
+    data = json["data"]
     assert data["m2core_arms"] == []
     assert data["total"] == 0
     assert data["has_more"] is False
@@ -72,7 +75,9 @@ async def test_get_m2core_arms_full_page(client: AsyncClient, session: AsyncSess
 
     assert response.status_code == 200
 
-    data = response.json()
+    json = response.json()
+    assert "attributions" in json
+    data = json["data"]
     assert data["m2core_arms"] == m2core_arms[:-1]
     assert data["total"] == 6
     assert data["limit"] == limit
@@ -101,9 +106,11 @@ async def test_get_m2core_arm_success(client: AsyncClient, session: AsyncSession
 
     assert response.status_code == 200
 
-    data = response.json()
+    json = response.json()
+    assert "attributions" in json
+    data = json["data"]
     assert data["ingame_name"] == VALID_PAYLOAD["ingame_name"]
-    assert data["model_number"] == VALID_PAYLOAD["model_number"]
+    assert data["part_number"] == VALID_PAYLOAD["part_number"]
     assert "id" in data
 
     await cleanup_m2core_arm(session)
@@ -119,20 +126,16 @@ async def test_get_m2core_arm_not_found(client: AsyncClient):
 
 @pytest.mark.anyio
 async def test_create_m2core_arm_success(client: AsyncClient, session: AsyncSession):
-    m2core_arm_id = await create_m2core_arm_and_return_id(session)
+    await cleanup_m2core_arm(session)
+
+    deps = await _setup_m2core_medapart_dependencies(session)
 
     json = VALID_PAYLOAD.copy()
-    json["m2core_arm_id"] = m2core_arm_id
-
-    m2core_arm = await session.scalar(
-        select(M2CoreArm).where(
-            M2CoreArm.ingame_name == json["ingame_name"],
-        )
-    )
-
-    if m2core_arm:
-        await session.delete(m2core_arm)
-        await session.commit()
+    json["medapart_id_id"] = deps["medapart_id"]
+    json["m2core_medarot_id"] = deps["m2core_medarot_id"]
+    json["m2core_attribute_id"] = deps["m2core_attribute_id"]
+    json["m2core_skill_id"] = deps["m2core_skill_id"]
+    json["m2core_action_id"] = deps["m2core_action_id"]
 
     headers = get_write_key_header()
     response = await client.post(BASE_ENDPOINT, json=json, headers=headers)
@@ -141,10 +144,9 @@ async def test_create_m2core_arm_success(client: AsyncClient, session: AsyncSess
 
     data = response.json()
     assert data["ingame_name"] == VALID_PAYLOAD["ingame_name"]
-    assert data["model_number"] == VALID_PAYLOAD["model_number"]
+    assert data["part_number"] == VALID_PAYLOAD["part_number"]
     assert "id" in data
 
-    await cleanup_m2core_arm(session)
     await cleanup_m2core_arm(session)
 
 
@@ -162,7 +164,6 @@ async def test_update_m2core_arm_success(client: AsyncClient, session: AsyncSess
     id = await create_m2core_arm_and_return_id(session)
 
     json = VALID_PAYLOAD.copy()
-    del json["m2core_arm_id"]
 
     headers = get_write_key_header()
     response = await client.patch(f"{BASE_ENDPOINT}/{id}", json=json, headers=headers)
@@ -170,8 +171,8 @@ async def test_update_m2core_arm_success(client: AsyncClient, session: AsyncSess
     assert response.status_code == 200
 
     data = response.json()
-    assert data["ingame_name"] == VALID_PAYLOAD["ingame_name"]
-    assert data["model_number"] == VALID_PAYLOAD["model_number"]
+    assert data["ingame_name"] == json["ingame_name"]
+    assert data["part_number"] == json["part_number"]
     assert "id" in data
 
     await cleanup_m2core_arm(session)

@@ -40,7 +40,9 @@ async def test_get_medals_empty(client: AsyncClient):
 
     assert response.status_code == 200
 
-    data = response.json()
+    json = response.json()
+    assert "attributions" in json
+    data = json["data"]
     assert data["m2core_medals"] == []
     assert data["total"] == 0
     assert data["has_more"] is False
@@ -55,7 +57,9 @@ async def test_get_medals_full_page(client: AsyncClient, session: AsyncSession):
 
     assert response.status_code == 200
 
-    data = response.json()
+    json = response.json()
+    assert "attributions" in json
+    data = json["data"]
     assert data["m2core_medals"] == medals[:-1]
     assert data["total"] == 6
     assert data["limit"] == limit
@@ -78,7 +82,9 @@ async def test_get_medal_success(client: AsyncClient, session: AsyncSession):
 
     assert response.status_code == 200
 
-    data = response.json()
+    json = response.json()
+    assert "attributions" in json
+    data = json["data"]
     assert data["ingame_name"] == VALID_PAYLOAD["ingame_name"]
     assert "id" in data
 

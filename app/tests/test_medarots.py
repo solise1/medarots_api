@@ -29,7 +29,9 @@ async def test_get_medarots_empty(client: AsyncClient):
 
     assert response.status_code == 200
 
-    data = response.json()
+    json = response.json()
+    assert "attributions" in json
+    data = json["data"]
     assert data["medarots"] == []
     assert data["total"] == 0
     assert data["has_more"] is False
@@ -44,7 +46,9 @@ async def test_get_medarots_full_page(client: AsyncClient, session: AsyncSession
 
     assert response.status_code == 200
 
-    data = response.json()
+    json = response.json()
+    assert "attributions" in json
+    data = json["data"]
     assert data["medarots"] == medarots[:-1]
     assert data["total"] == 6
     assert data["limit"] == limit
@@ -62,7 +66,9 @@ async def test_get_medarot_success(client: AsyncClient, session: AsyncSession):
 
     assert response.status_code == 200
 
-    data = response.json()
+    json = response.json()
+    assert "attributions" in json
+    data = json["data"]
     assert data["name"] == VALID_PAYLOAD["name"]
     assert data["japanese"] == VALID_PAYLOAD["japanese"]
     assert "id" in data
