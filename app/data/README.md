@@ -1,1 +1,0 @@
-This folder contains all the data that is used to populate the db, but can be used anywhere else as long as you include the original license
