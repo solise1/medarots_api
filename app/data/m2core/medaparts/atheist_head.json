@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Feeler",
+  "part_number": "LHB-01",
+  "armor": 15,
+  "power": 10,
+  "pierce": false,
+  "success": 24,
+  "uses": 0,
+  "medapart": "Antanner",
+  "m2core_attribute": "Counterattack",
+  "m2core_medarot": "Papyrak",
+  "m2core_skill": "Defend",
+  "m2core_action": "Strengthen"
+}

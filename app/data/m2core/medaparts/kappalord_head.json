@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Plate Beam",
+  "part_number": "KAP-11",
+  "armor": 45,
+  "power": 60,
+  "pierce": false,
+  "success": 5,
+  "uses": 3,
+  "medapart": "Plate Beam",
+  "m2core_attribute": "Optic",
+  "m2core_medarot": "Kappalord",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Beam"
+}

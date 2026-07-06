@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Right Armor",
+  "part_number": "NIT-12",
+  "armor": 95,
+  "power": 8,
+  "pierce": false,
+  "success": 26,
+  "charge": 6,
+  "radiation": 16,
+  "left": false,
+  "medapart": "Right Armor",
+  "m2core_attribute": "Defense",
+  "m2core_medarot": "Armorparadeen",
+  "m2core_skill": "Defend",
+  "m2core_action": "Defence"
+}

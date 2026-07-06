@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Spydertrap",
+  "part_number": "SPI-11",
+  "armor": 35,
+  "power": 26,
+  "pierce": false,
+  "success": 21,
+  "uses": 8,
+  "medapart": "Low-Price Trap",
+  "m2core_attribute": "Formation",
+  "m2core_medarot": "Spidar",
+  "m2core_skill": "Defend",
+  "m2core_action": "Grap Trap"
+}

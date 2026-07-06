@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Invisi Hand",
+  "part_number": "CMO-02",
+  "armor": 45,
+  "power": 13,
+  "pierce": false,
+  "success": 40,
+  "charge": 12,
+  "radiation": 6,
+  "left": false,
+  "medapart": "Invisi Hand",
+  "m2core_attribute": "Conceal",
+  "m2core_medarot": "Multikolor",
+  "m2core_skill": "Support",
+  "m2core_action": "Conceal"
+}

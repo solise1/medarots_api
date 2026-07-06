@@ -1,0 +1,6 @@
+{
+  "ingame_name": "Stability",
+  "active_effect": "Removes all status effects from the team.",
+  "passive_effect": "Makes the user immune to all status effects.",
+  "action": "Status Clear"
+}

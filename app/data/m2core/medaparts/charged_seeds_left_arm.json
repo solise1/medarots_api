@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Rise-Up",
+  "part_number": "FLW-13",
+  "armor": 45,
+  "power": 8,
+  "pierce": false,
+  "success": 0,
+  "charge": 0,
+  "radiation": 0,
+  "left": true,
+  "medapart": "Rise-Up",
+  "m2core_attribute": "Time",
+  "m2core_medarot": "Floro",
+  "m2core_skill": "Support",
+  "m2core_action": "Accel Chrg"
+}

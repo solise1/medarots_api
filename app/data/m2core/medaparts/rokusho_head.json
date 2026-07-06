@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Antenna",
+  "part_number": "KWG-11",
+  "armor": 50,
+  "power": 42,
+  "pierce": false,
+  "success": 18,
+  "uses": 5,
+  "medapart": "Antenna",
+  "m2core_attribute": "Grapple",
+  "m2core_medarot": "Rokusho",
+  "m2core_skill": "Support",
+  "m2core_action": "Scout"
+}

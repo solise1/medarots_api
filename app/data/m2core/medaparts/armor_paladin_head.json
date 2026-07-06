@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Clear Armor",
+  "part_number": "NIT-11",
+  "armor": 100,
+  "power": 16,
+  "pierce": false,
+  "success": 20,
+  "uses": 6,
+  "medapart": "Clear Armor",
+  "m2core_attribute": "Defense",
+  "m2core_medarot": "Armorparadeen",
+  "m2core_skill": "Defend",
+  "m2core_action": "Defence"
+}

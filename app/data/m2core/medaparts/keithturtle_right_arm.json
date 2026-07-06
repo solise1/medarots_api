@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Megalaser",
+  "part_number": "TOT-12",
+  "armor": 40,
+  "power": 33,
+  "pierce": false,
+  "success": 12,
+  "charge": 18,
+  "radiation": 9,
+  "left": false,
+  "medapart": "Megatol Laser",
+  "m2core_attribute": "Optic",
+  "m2core_medarot": "Totalizer",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Laser"
+}

@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Heavyweighter",
+  "part_number": "DRF-02",
+  "armor": 30,
+  "power": 10,
+  "pierce": false,
+  "success": 44,
+  "charge": 14,
+  "radiation": 8,
+  "left": false,
+  "medapart": "Heavy-Weighter",
+  "m2core_attribute": "Gravity",
+  "m2core_medarot": "Dragonfly",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Press"
+}

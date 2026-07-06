@@ -1,0 +1,7 @@
+{
+  "ingame_name": "Heal",
+  "description": "Heals allies and removes enemy traps.",
+  "proximity": true,
+  "attack": false,
+  "skill": "Heal"
+}

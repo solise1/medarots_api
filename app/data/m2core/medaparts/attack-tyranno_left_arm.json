@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Strike-Hit",
+  "part_number": "TIR-03",
+  "armor": 30,
+  "power": 17,
+  "pierce": true,
+  "success": 16,
+  "charge": 4,
+  "radiation": 5,
+  "left": true,
+  "medapart": "Strike-Hit",
+  "m2core_attribute": "Grapple",
+  "m2core_medarot": "Attack-Tyrano",
+  "m2core_skill": "Berserk",
+  "m2core_action": "Hammer"
+}

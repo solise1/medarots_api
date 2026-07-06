@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Shoot Barrel",
+  "part_number": "KLN-02",
+  "armor": 30,
+  "power": 42,
+  "pierce": false,
+  "success": 24,
+  "charge": 10,
+  "radiation": 7,
+  "left": false,
+  "medapart": "Shoot Barrel",
+  "m2core_attribute": "Shoot",
+  "m2core_medarot": "Warbandit",
+  "m2core_skill": "Aim Shot",
+  "m2core_action": "Rifle"
+}

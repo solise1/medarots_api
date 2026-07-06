@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Acid Con",
+  "part_number": "NTB-01",
+  "armor": 35,
+  "power": 24,
+  "pierce": false,
+  "success": 15,
+  "uses": 6,
+  "medapart": "Acid Cone",
+  "m2core_attribute": "Flow",
+  "m2core_medarot": "Wigwamo",
+  "m2core_skill": "Strike",
+  "m2core_action": "Melt"
+}

@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Quick Alert",
+  "part_number": "CAT-14",
+  "armor": 40,
+  "propulsion": 34,
+  "evasion": 38,
+  "defense": 25,
+  "proximity": 22,
+  "remoteness": 9,
+  "medapart": "Quick Alert",
+  "m2core_attribute": "Stop",
+  "m2core_leg_type": "Two-Legged",
+  "m2core_medarot": "Peppercat"
+}

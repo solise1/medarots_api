@@ -1,0 +1,6 @@
+{
+  "ingame_name": "CancelBomb",
+  "active_effect": null,
+  "passive_effect": "Prevents damage to the user from Missile or Napalm attacks.",
+  "action": "Negate Explosive"
+}

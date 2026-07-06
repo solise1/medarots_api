@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Singer",
+  "part_number": "SLN-04",
+  "armor": 35,
+  "propulsion": 98,
+  "evasion": 40,
+  "defense": 36,
+  "proximity": 14,
+  "remoteness": 20,
+  "medapart": "Singer",
+  "m2core_attribute": "Release",
+  "m2core_leg_type": "Air",
+  "m2core_medarot": "Draken"
+}

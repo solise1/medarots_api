@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Mini-Scout",
+  "part_number": "SLR-04",
+  "armor": 45,
+  "propulsion": 46,
+  "evasion": 20,
+  "defense": 30,
+  "proximity": 13,
+  "remoteness": 15,
+  "medapart": "Miniskirt",
+  "m2core_attribute": "Shoot",
+  "m2core_leg_type": "Two-Legged",
+  "m2core_medarot": "Sailormate"
+}

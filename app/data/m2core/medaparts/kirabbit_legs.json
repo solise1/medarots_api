@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Hop",
+  "part_number": "RBT-04",
+  "armor": 40,
+  "propulsion": 38,
+  "evasion": 27,
+  "defense": 24,
+  "proximity": 16,
+  "remoteness": 18,
+  "medapart": "Bunny Hop",
+  "m2core_attribute": "Time",
+  "m2core_leg_type": "Two-Legged",
+  "m2core_medarot": "Rabudo"
+}

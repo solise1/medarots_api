@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Great Shield",
+  "part_number": "ELF-03",
+  "armor": 160,
+  "power": 9,
+  "pierce": false,
+  "success": 6,
+  "charge": 8,
+  "radiation": 21,
+  "left": true,
+  "medapart": "Left Guard",
+  "m2core_attribute": "Defense",
+  "m2core_medarot": "Megaphant",
+  "m2core_skill": "Defend",
+  "m2core_action": "Defence"
+}

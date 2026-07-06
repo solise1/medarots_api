@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Slipend",
+  "part_number": "MAG-03",
+  "armor": 40,
+  "power": 0,
+  "pierce": false,
+  "success": 30,
+  "charge": 8,
+  "radiation": 6,
+  "left": true,
+  "medapart": "Just Trip",
+  "m2core_attribute": "Interrupt",
+  "m2core_medarot": "Shamen",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "Impair"
+}

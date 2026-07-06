@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Sacrifice Fin",
+  "part_number": "WDN-04",
+  "armor": 70,
+  "propulsion": 8,
+  "evasion": 94,
+  "defense": 56,
+  "proximity": 23,
+  "remoteness": 8,
+  "medapart": "Alternate Fin",
+  "m2core_attribute": "Transform",
+  "m2core_leg_type": "Sea",
+  "m2core_medarot": "Aquacrown"
+}

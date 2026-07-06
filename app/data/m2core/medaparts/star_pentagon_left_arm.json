@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Blaze Shield",
+  "part_number": "SFH-03",
+  "armor": 80,
+  "power": 70,
+  "pierce": false,
+  "success": 6,
+  "charge": 10,
+  "radiation": 13,
+  "left": true,
+  "medapart": "Blaze Shield",
+  "m2core_attribute": "Counterattack",
+  "m2core_medarot": "Starpeda",
+  "m2core_skill": "Defend",
+  "m2core_action": "CntrAttk"
+}

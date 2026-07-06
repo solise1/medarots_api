@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Deathlaser",
+  "part_number": "WEA-13",
+  "armor": 60,
+  "power": 56,
+  "pierce": true,
+  "success": 6,
+  "charge": 25,
+  "radiation": 13,
+  "left": true,
+  "medapart": "Death Laser",
+  "m2core_attribute": "Optic",
+  "m2core_medarot": "Mega-Emperor",
+  "m2core_skill": "Aim Shot",
+  "m2core_action": "Laser"
+}

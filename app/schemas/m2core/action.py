@@ -1,37 +1,59 @@
-from pydantic import BaseModel, Field
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    NonNegativeInt,
+    PositiveInt,
+    model_validator,
+)
 
-from app.schemas.action import ActionBase
+from app.schemas.action import ActionRead
 
 
 class _M2CoreActionBase(BaseModel):
-    description: str = Field(examples=["Physical attack with no added effects."])
+    ingame_name: str = Field(title="Official English name", examples=["Scout"])
     active_effect: str | None
     passive_effect: str | None
 
 
 class M2CoreActionRead(_M2CoreActionBase):
-    id: int
-    action_id: int
+    model_config = ConfigDict(from_attributes=True)
+
+    id: PositiveInt
+    action_id: PositiveInt
 
 
-class M2CoreActionDetail(_M2CoreActionBase, ActionBase):
-    id: int
+class M2CoreActionData(_M2CoreActionBase):
+    id: PositiveInt
 
 
-class _M2CoreActionCreateFromActionId(_M2CoreActionBase):
-    action_id: int
+class M2CoreActionDetail(BaseModel):
+    m2core_action_data: M2CoreActionData
+    general_action_data: ActionRead
 
 
-class _M2CoreActionCreateFromName(_M2CoreActionBase):
-    name: str = Field(examples=["Sword"])
+class M2CoreActionCreate(_M2CoreActionBase):
+    action_id: PositiveInt | None = None
+    name: str | None = Field(examples=["Sword"], default=None)
 
-
-M2CoreActionCreate = _M2CoreActionCreateFromActionId | _M2CoreActionCreateFromName
+    @model_validator(mode="after")
+    def check_action_id_or_name(self):
+        if self.action_id is None and self.name is None:
+            raise ValueError("Either 'action_id' or 'name' is required")
+        return self
 
 
 class M2CoreActionUpdate(BaseModel):
-    description: str | None = None
+    ingame_name: str | None = None
     active_effect: str | None = None
     passive_effect: str | None = None
 
-    action_id: int | None = None
+    action_id: PositiveInt | None = None
+
+
+class M2CoreActionPaginatedList(BaseModel):
+    m2core_actions: list[M2CoreActionRead]
+    total: NonNegativeInt
+    offset: NonNegativeInt
+    limit: NonNegativeInt
+    has_more: bool

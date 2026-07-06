@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Fortress",
+  "part_number": "WAT-04",
+  "armor": 45,
+  "propulsion": 48,
+  "evasion": 32,
+  "defense": 25,
+  "proximity": 13,
+  "remoteness": 13,
+  "medapart": "Fortress",
+  "m2core_attribute": "Teamwork",
+  "m2core_leg_type": "Wheels",
+  "m2core_medarot": "Antacker"
+}

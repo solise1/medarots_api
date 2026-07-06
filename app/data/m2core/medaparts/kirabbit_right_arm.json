@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Stopwatch",
+  "part_number": "RBT-02",
+  "armor": 45,
+  "power": 0,
+  "pierce": false,
+  "success": 42,
+  "charge": 9,
+  "radiation": 9,
+  "left": false,
+  "medapart": "Heat Sink",
+  "m2core_attribute": "Time",
+  "m2core_medarot": "Rabudo",
+  "m2core_skill": "Support",
+  "m2core_action": "Rapid Chrg"
+}

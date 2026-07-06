@@ -1,0 +1,16 @@
+{
+  "ingame_name": "White Long Arm",
+  "part_number": "SPC-02",
+  "armor": 35,
+  "power": 0,
+  "pierce": false,
+  "success": 24,
+  "charge": 5,
+  "radiation": 6,
+  "left": false,
+  "medapart": "White Hand",
+  "m2core_attribute": "Interrupt",
+  "m2core_medarot": "Specter",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "No Escape"
+}

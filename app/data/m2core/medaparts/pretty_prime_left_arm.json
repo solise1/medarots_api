@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Shine Shield",
+  "part_number": "VAL-03",
+  "armor": 85,
+  "power": 11,
+  "pierce": false,
+  "success": 30,
+  "charge": 6,
+  "radiation": 21,
+  "left": true,
+  "medapart": "Shine Shield",
+  "m2core_attribute": "Defense",
+  "m2core_medarot": "Pretty Prime",
+  "m2core_skill": "Defend",
+  "m2core_action": "Defence"
+}

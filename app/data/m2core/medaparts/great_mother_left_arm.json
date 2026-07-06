@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Zeta Perfect",
+  "part_number": "GDS-03",
+  "armor": 10,
+  "power": 10,
+  "pierce": false,
+  "success": 13,
+  "charge": 6,
+  "radiation": 19,
+  "left": true,
+  "medapart": "Perfects",
+  "m2core_attribute": "Revive",
+  "m2core_medarot": "Greatmotha",
+  "m2core_skill": "Heal",
+  "m2core_action": "Reactivate"
+}

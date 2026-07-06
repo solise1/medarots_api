@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Sidemuffler",
+  "part_number": "SLN-02",
+  "armor": 10,
+  "power": 0,
+  "pierce": false,
+  "success": 16,
+  "charge": 6,
+  "radiation": 12,
+  "left": false,
+  "medapart": "Side Muffler",
+  "m2core_attribute": "Release",
+  "m2core_medarot": "Draken",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "Force Bind"
+}

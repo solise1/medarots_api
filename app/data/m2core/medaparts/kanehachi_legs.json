@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Octoleg",
+  "part_number": "CLA-04",
+  "armor": 25,
+  "propulsion": 13,
+  "evasion": 32,
+  "defense": 61,
+  "proximity": 25,
+  "remoteness": 12,
+  "medapart": "Octo Legs",
+  "m2core_attribute": "Bind",
+  "m2core_leg_type": "Multi-Legged",
+  "m2core_medarot": "Tentaclam"
+}

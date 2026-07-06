@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Crab-Hit",
+  "part_number": "TIR-02",
+  "armor": 30,
+  "power": 21,
+  "pierce": true,
+  "success": 32,
+  "charge": 3,
+  "radiation": 10,
+  "left": false,
+  "medapart": "Club-Hit",
+  "m2core_attribute": "Grapple",
+  "m2core_medarot": "Attack-Tyrano",
+  "m2core_skill": "Berserk",
+  "m2core_action": "Hammer"
+}

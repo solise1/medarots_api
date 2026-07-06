@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Mute Leg",
+  "part_number": "ALI-04",
+  "armor": 50,
+  "propulsion": 23,
+  "evasion": 22,
+  "defense": 36,
+  "proximity": 13,
+  "remoteness": 12,
+  "medapart": "Mute Legs",
+  "m2core_attribute": "Transform",
+  "m2core_leg_type": "Two-Legged",
+  "m2core_medarot": "Cosmo-Alien"
+}

@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Linear Cannon",
+  "part_number": "DOG-01",
+  "armor": 45,
+  "power": 32,
+  "pierce": false,
+  "success": 27,
+  "uses": 6,
+  "medapart": "Linear Cannon",
+  "m2core_attribute": "Shoot",
+  "m2core_medarot": "Cyandog",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Rifle"
+}

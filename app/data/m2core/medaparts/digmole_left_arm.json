@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Barrierbuster",
+  "part_number": "MOG-03",
+  "armor": 55,
+  "power": 0,
+  "pierce": false,
+  "success": 14,
+  "charge": 10,
+  "radiation": 16,
+  "left": true,
+  "medapart": "Barrier Buster",
+  "m2core_attribute": "Release",
+  "m2core_medarot": "Digmole",
+  "m2core_skill": "Heal",
+  "m2core_action": "Break Form"
+}

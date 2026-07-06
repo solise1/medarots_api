@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Cancellor",
+  "part_number": "UNI-02",
+  "armor": 45,
+  "power": 0,
+  "pierce": false,
+  "success": 48,
+  "charge": 4,
+  "radiation": 8,
+  "left": false,
+  "medapart": "Canceller",
+  "m2core_attribute": "Release",
+  "m2core_medarot": "Acehorn",
+  "m2core_skill": "Heal",
+  "m2core_action": "Stability"
+}

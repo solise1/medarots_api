@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Charmee",
+  "part_number": "SAQ-01",
+  "armor": 45,
+  "power": 13,
+  "pierce": false,
+  "success": 26,
+  "uses": 6,
+  "medapart": "Charmy Pretty",
+  "m2core_attribute": "Time",
+  "m2core_medarot": "Circulis",
+  "m2core_skill": "Support",
+  "m2core_action": "Drain Chrg"
+}

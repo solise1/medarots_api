@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Cannonshell",
+  "part_number": "WAT-02",
+  "armor": 50,
+  "power": 12,
+  "pierce": false,
+  "success": 46,
+  "charge": 8,
+  "radiation": 14,
+  "left": false,
+  "medapart": "Cannonshell",
+  "m2core_attribute": "Teamwork",
+  "m2core_medarot": "Antacker",
+  "m2core_skill": "Defend",
+  "m2core_action": "Team Form"
+}

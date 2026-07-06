@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Acid Rain",
+  "part_number": "NTB-03",
+  "armor": 30,
+  "power": 18,
+  "pierce": true,
+  "success": 10,
+  "charge": 11,
+  "radiation": 19,
+  "left": true,
+  "medapart": "Acid Rain",
+  "m2core_attribute": "Flow",
+  "m2core_medarot": "Wigwamo",
+  "m2core_skill": "Berserk",
+  "m2core_action": "Melt"
+}

@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Clay Flash",
+  "part_number": "HNI-11",
+  "armor": 70,
+  "power": 0,
+  "pierce": false,
+  "success": 0,
+  "uses": 0,
+  "medapart": "Clay Flash",
+  "m2core_attribute": "Cancel",
+  "m2core_medarot": "Haniwa",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "CancelOptic"
+}

@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Assault",
+  "part_number": "DOG-03",
+  "armor": 40,
+  "power": 24,
+  "pierce": false,
+  "success": 18,
+  "charge": 9,
+  "radiation": 6,
+  "left": true,
+  "medapart": "Assault Rifle",
+  "m2core_attribute": "Shoot",
+  "m2core_medarot": "Cyandog",
+  "m2core_skill": "Aim Shot",
+  "m2core_action": "Rifle"
+}

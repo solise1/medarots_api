@@ -1,25 +1,29 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field, NonNegativeInt, PositiveInt
 
 
-class MedalBase(BaseModel):
+class _MedalBase(BaseModel):
     name: str = Field(examples=["Kraken"])
     japanese: str = Field(examples=["クラーケン"])
-    english: str | None = Field(
-        title="Official English translation",
-        description="This field is optional because most games haven't been officially translated.",
-        examples=["Squid"],
-    )
 
 
-class MedalRead(MedalBase):
-    id: int
+class MedalRead(_MedalBase):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: PositiveInt
 
 
-class MedalCreate(MedalBase):
+class MedalCreate(_MedalBase):
     pass
 
 
-class MedalUpdate(MedalBase):
+class MedalUpdate(_MedalBase):
     name: str | None = None
     japanese: str | None = None
-    english: str | None = None
+
+
+class MedalPaginatedList(BaseModel):
+    medals: list[MedalRead]
+    total: NonNegativeInt
+    offset: NonNegativeInt
+    limit: NonNegativeInt
+    has_more: bool

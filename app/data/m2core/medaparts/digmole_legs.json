@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Shovel",
+  "part_number": "MOG-04",
+  "armor": 110,
+  "propulsion": 6,
+  "evasion": 12,
+  "defense": 24,
+  "proximity": 8,
+  "remoteness": 20,
+  "medapart": "Shovel",
+  "m2core_attribute": "Release",
+  "m2core_leg_type": "Tank",
+  "m2core_medarot": "Digmole"
+}

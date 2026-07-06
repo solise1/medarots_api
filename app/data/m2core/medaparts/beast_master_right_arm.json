@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Deathbomb",
+  "part_number": "WEA-02",
+  "armor": 60,
+  "power": 65,
+  "pierce": true,
+  "success": 4,
+  "charge": 18,
+  "radiation": 9,
+  "left": false,
+  "medapart": "Death Bomb",
+  "m2core_attribute": "Bomb",
+  "m2core_medarot": "Robo-Emperor",
+  "m2core_skill": "Aim Shot",
+  "m2core_action": "Napalm"
+}

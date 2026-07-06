@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Scope Hand",
+  "part_number": "MRN-12",
+  "armor": 45,
+  "power": 5,
+  "pierce": true,
+  "success": 20,
+  "charge": 14,
+  "radiation": 10,
+  "left": false,
+  "medapart": "Scope Hand",
+  "m2core_attribute": "Anti-Sea",
+  "m2core_medarot": "Aquamar",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Anti-Sea"
+}

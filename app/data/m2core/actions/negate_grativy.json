@@ -1,0 +1,6 @@
+{
+  "ingame_name": "CancelGrav",
+  "active_effect": null,
+  "passive_effect": "Prevents damage to the user from Break or Press attacks.",
+  "action": "Negate Gravity"
+}

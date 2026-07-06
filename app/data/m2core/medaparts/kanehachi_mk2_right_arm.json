@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Catch",
+  "part_number": "CLA-12",
+  "armor": 30,
+  "power": 10,
+  "pierce": false,
+  "success": 22,
+  "charge": 10,
+  "radiation": 16,
+  "left": false,
+  "medapart": "Catch",
+  "m2core_attribute": "Bind",
+  "m2core_medarot": "Octoclam",
+  "m2core_skill": "Strike",
+  "m2core_action": "Hold"
+}

@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Sombrero",
+  "part_number": "SAB-01",
+  "armor": 40,
+  "power": 40,
+  "pierce": false,
+  "success": 20,
+  "uses": 6,
+  "medapart": "Sombrero",
+  "m2core_attribute": "Shoot",
+  "m2core_medarot": "Sabotina",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Chain Gun"
+}

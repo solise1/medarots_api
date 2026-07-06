@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Hexadon",
+  "part_number": "BEE-01",
+  "armor": 35,
+  "power": 20,
+  "pierce": false,
+  "success": 26,
+  "uses": 5,
+  "medapart": "Hexadon",
+  "m2core_attribute": "Movement",
+  "m2core_medarot": "Propolis",
+  "m2core_skill": "Strike",
+  "m2core_action": "Bug"
+}

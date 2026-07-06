@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Hardweighter",
+  "part_number": "DRF-01",
+  "armor": 35,
+  "power": 16,
+  "pierce": false,
+  "success": 48,
+  "uses": 6,
+  "medapart": "Hard-Weighter",
+  "m2core_attribute": "Gravity",
+  "m2core_medarot": "Dragonfly",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Press"
+}

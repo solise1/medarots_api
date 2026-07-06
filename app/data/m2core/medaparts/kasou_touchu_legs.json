@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Fungoton",
+  "part_number": "KNK-04",
+  "armor": 60,
+  "propulsion": 38,
+  "evasion": 37,
+  "defense": 19,
+  "proximity": 10,
+  "remoteness": 13,
+  "medapart": "Insect Thallid",
+  "m2core_attribute": "Interrupt",
+  "m2core_leg_type": "Wheels",
+  "m2core_medarot": "Cordy"
+}

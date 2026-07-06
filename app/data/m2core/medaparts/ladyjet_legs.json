@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Jet Engine",
+  "part_number": "PLN-04",
+  "armor": 25,
+  "propulsion": 92,
+  "evasion": 64,
+  "defense": 26,
+  "proximity": 8,
+  "remoteness": 26,
+  "medapart": "Jet Engine",
+  "m2core_attribute": "Anti-Air",
+  "m2core_leg_type": "Air",
+  "m2core_medarot": "Femjet"
+}

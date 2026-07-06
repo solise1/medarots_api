@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Spare Tank",
+  "part_number": "GNM-04",
+  "armor": 115,
+  "propulsion": 11,
+  "evasion": 7,
+  "defense": 20,
+  "proximity": 8,
+  "remoteness": 29,
+  "medapart": "Extra Tank",
+  "m2core_attribute": "Transform",
+  "m2core_leg_type": "Tank",
+  "m2core_medarot": "Earthkrono"
+}

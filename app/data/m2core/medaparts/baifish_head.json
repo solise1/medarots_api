@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Concealing",
+  "part_number": "WFH-01",
+  "armor": 20,
+  "power": 12,
+  "pierce": false,
+  "success": 15,
+  "uses": 0,
+  "medapart": "Concealing",
+  "m2core_attribute": "Counterattack",
+  "m2core_medarot": "Wolfeel",
+  "m2core_skill": "Defend",
+  "m2core_action": "Strengthen"
+}

@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Trample",
+  "part_number": "ELF-01",
+  "armor": 55,
+  "power": 26,
+  "pierce": false,
+  "success": 15,
+  "uses": 6,
+  "medapart": "Trample",
+  "m2core_attribute": "Grapple",
+  "m2core_medarot": "Megaphant",
+  "m2core_skill": "Strike",
+  "m2core_action": "Hammer"
+}

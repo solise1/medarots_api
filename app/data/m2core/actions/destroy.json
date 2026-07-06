@@ -1,0 +1,6 @@
+{
+  "ingame_name": "Destroy",
+  "active_effect": "Does massive damage, but only if the target is in its cooldown phase.",
+  "passive_effect": null,
+  "action": "Destroy"
+}

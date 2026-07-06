@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Howzer",
+  "part_number": "DOG-14",
+  "armor": 50,
+  "propulsion": 38,
+  "evasion": 17,
+  "defense": 36,
+  "proximity": 13,
+  "remoteness": 21,
+  "medapart": "Gun Platform",
+  "m2core_attribute": "Shoot",
+  "m2core_leg_type": "Two-Legged",
+  "m2core_medarot": "Krosserdog"
+}

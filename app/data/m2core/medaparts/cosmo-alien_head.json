@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Mute Body",
+  "part_number": "ALI-01",
+  "armor": 65,
+  "power": 0,
+  "pierce": false,
+  "success": 55,
+  "uses": 6,
+  "medapart": "Mute Body",
+  "m2core_attribute": "Transform",
+  "m2core_medarot": "Cosmo-Alien",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "Change"
+}

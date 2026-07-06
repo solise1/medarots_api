@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Sacrifice Head",
+  "part_number": "WDN-01",
+  "armor": 45,
+  "power": 0,
+  "pierce": false,
+  "success": 30,
+  "uses": 7,
+  "medapart": "Alternate Head",
+  "m2core_attribute": "Transform",
+  "m2core_medarot": "Aquacrown",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "HealChange"
+}

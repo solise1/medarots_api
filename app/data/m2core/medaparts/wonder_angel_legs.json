@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Cherub Leg",
+  "part_number": "ANG-14",
+  "armor": 30,
+  "propulsion": 86,
+  "evasion": 58,
+  "defense": 31,
+  "proximity": 17,
+  "remoteness": 17,
+  "medapart": "Cherub Leg",
+  "m2core_attribute": "Regenerate",
+  "m2core_leg_type": "Air",
+  "m2core_medarot": "Wonder-Angel"
+}

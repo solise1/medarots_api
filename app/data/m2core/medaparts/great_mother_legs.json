@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Zeta Entire",
+  "part_number": "GDS-04",
+  "armor": 50,
+  "propulsion": 40,
+  "evasion": 26,
+  "defense": 20,
+  "proximity": 19,
+  "remoteness": 15,
+  "medapart": "Entire",
+  "m2core_attribute": "Revive",
+  "m2core_leg_type": "Two-Legged",
+  "m2core_medarot": "Greatmotha"
+}

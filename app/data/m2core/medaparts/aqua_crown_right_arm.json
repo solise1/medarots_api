@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Sacrifice Hand",
+  "part_number": "WDN-02",
+  "armor": 40,
+  "power": 0,
+  "pierce": false,
+  "success": 20,
+  "charge": 8,
+  "radiation": 10,
+  "left": false,
+  "medapart": "Alternate Hand",
+  "m2core_attribute": "Transform",
+  "m2core_medarot": "Aquacrown",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "HealChange"
+}

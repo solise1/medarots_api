@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Multi-Leg",
+  "part_number": "SPI-14",
+  "armor": 20,
+  "propulsion": 23,
+  "evasion": 32,
+  "defense": 73,
+  "proximity": 19,
+  "remoteness": 6,
+  "medapart": "Multi-Legs",
+  "m2core_attribute": "Formation",
+  "m2core_leg_type": "Multi-Legged",
+  "m2core_medarot": "Spidar"
+}

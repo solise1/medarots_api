@@ -1,24 +1,29 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field, NonNegativeInt, PositiveInt
 
 
-class AttributeBase(BaseModel):
+class _AttributeBase(BaseModel):
     name: str = Field(examples=["Fight"])
     japanese: str = Field(examples=["かくとう"])
-    english: str = Field(
-        title="Official English translation",
-        examples=["Grapple"],
-    )
 
 
-class AttributeRead(AttributeBase):
-    id: int
+class AttributeRead(_AttributeBase):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: PositiveInt
 
 
-class AttributeCreate(AttributeBase):
+class AttributeCreate(_AttributeBase):
     pass
 
 
-class AttributeUpdate(AttributeBase):
+class AttributeUpdate(_AttributeBase):
     name: str | None = None
     japanese: str | None = None
-    english: str | None = None
+
+
+class AttributePaginatedList(BaseModel):
+    attributes: list[AttributeRead]
+    total: NonNegativeInt
+    offset: NonNegativeInt
+    limit: NonNegativeInt
+    has_more: bool

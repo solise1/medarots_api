@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Maxima Drill",
+  "part_number": "ANB-03",
+  "armor": 55,
+  "power": 20,
+  "pierce": true,
+  "success": 16,
+  "charge": 8,
+  "radiation": 8,
+  "left": true,
+  "medapart": "Maxima Drill",
+  "m2core_attribute": "Grapple",
+  "m2core_medarot": "Spiralle",
+  "m2core_skill": "Berserk",
+  "m2core_action": "Sword"
+}

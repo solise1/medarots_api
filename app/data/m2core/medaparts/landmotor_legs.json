@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Plasma Dash",
+  "part_number": "CAR-04",
+  "armor": 50,
+  "propulsion": 43,
+  "evasion": 32,
+  "defense": 25,
+  "proximity": 4,
+  "remoteness": 19,
+  "medapart": "Plasma Dash",
+  "m2core_attribute": "Anti-Air",
+  "m2core_leg_type": "Wheels",
+  "m2core_medarot": "Landmotor"
+}

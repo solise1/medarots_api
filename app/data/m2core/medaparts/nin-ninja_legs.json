@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Tiptoe",
+  "part_number": "NIN-04",
+  "armor": 35,
+  "propulsion": 28,
+  "evasion": 32,
+  "defense": 24,
+  "proximity": 22,
+  "remoteness": 12,
+  "medapart": "Ninja Legs",
+  "m2core_attribute": "Grapple",
+  "m2core_leg_type": "Two-Legged",
+  "m2core_medarot": "Nin-Ninja"
+}

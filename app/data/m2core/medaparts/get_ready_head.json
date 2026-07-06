@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Charm Point",
+  "part_number": "KNI-01",
+  "armor": 45,
+  "power": 18,
+  "pierce": false,
+  "success": 29,
+  "uses": 9,
+  "medapart": "Charm Point",
+  "m2core_attribute": "Formation",
+  "m2core_medarot": "Icknite",
+  "m2core_skill": "Defend",
+  "m2core_action": "Shot Trap"
+}

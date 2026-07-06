@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Black Hall",
+  "part_number": "EGT-02",
+  "armor": 40,
+  "power": 18,
+  "pierce": false,
+  "success": 30,
+  "charge": 16,
+  "radiation": 9,
+  "left": false,
+  "medapart": "Black Hole",
+  "m2core_attribute": "Gravity",
+  "m2core_medarot": "Kingpharaoh",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Press"
+}

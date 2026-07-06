@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Armcluster",
+  "part_number": "MAI-03",
+  "armor": 65,
+  "power": 0,
+  "pierce": false,
+  "success": 0,
+  "charge": 6,
+  "radiation": 15,
+  "left": true,
+  "medapart": "Arm Cluster",
+  "m2core_attribute": "Cancel",
+  "m2core_medarot": "Moai",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "CancelGrav"
+}

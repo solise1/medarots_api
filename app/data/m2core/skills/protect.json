@@ -1,0 +1,7 @@
+{
+  "ingame_name": "Defend",
+  "description": "Protects allies and sets traps.",
+  "proximity": true,
+  "attack": false,
+  "skill": "Protect"
+}

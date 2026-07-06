@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Thudarm",
+  "part_number": "LHB-03",
+  "armor": 10,
+  "power": 29,
+  "pierce": true,
+  "success": 16,
+  "charge": 5,
+  "radiation": 8,
+  "left": true,
+  "medapart": "Dokkanboh",
+  "m2core_attribute": "Grapple",
+  "m2core_medarot": "Papyrak",
+  "m2core_skill": "Strike",
+  "m2core_action": "Hammer"
+}

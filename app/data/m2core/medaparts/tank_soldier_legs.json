@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Armor Car",
+  "part_number": "BMT-04",
+  "armor": 65,
+  "propulsion": 33,
+  "evasion": 37,
+  "defense": 31,
+  "proximity": 7,
+  "remoteness": 16,
+  "medapart": "Armor Car",
+  "m2core_attribute": "Shoot",
+  "m2core_leg_type": "Wheels",
+  "m2core_medarot": "Tankar"
+}

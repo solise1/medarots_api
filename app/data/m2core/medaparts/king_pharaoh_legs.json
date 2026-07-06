@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Sit Down",
+  "part_number": "EGT-04",
+  "armor": 130,
+  "propulsion": 3,
+  "evasion": 6,
+  "defense": 18,
+  "proximity": 5,
+  "remoteness": 29,
+  "medapart": "Seat",
+  "m2core_attribute": "Gravity",
+  "m2core_leg_type": "Tank",
+  "m2core_medarot": "Kingpharaoh"
+}

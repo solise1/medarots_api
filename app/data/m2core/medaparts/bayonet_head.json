@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Reaction Bomb",
+  "part_number": "KBT-21",
+  "armor": 45,
+  "power": 20,
+  "pierce": true,
+  "success": 47,
+  "uses": 4,
+  "medapart": "Reaction Missile",
+  "m2core_attribute": "Shoot",
+  "m2core_medarot": "Bayonet",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Missile"
+}

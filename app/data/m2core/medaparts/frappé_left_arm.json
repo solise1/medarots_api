@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Flop",
+  "part_number": "SBL-03",
+  "armor": 35,
+  "power": 18,
+  "pierce": true,
+  "success": 4,
+  "charge": 9,
+  "radiation": 11,
+  "left": true,
+  "medapart": "Flop",
+  "m2core_attribute": "Stop",
+  "m2core_medarot": "Snowbro",
+  "m2core_skill": "Berserk",
+  "m2core_action": "Freeze"
+}

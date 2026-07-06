@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Starfish",
+  "part_number": "SFH-04",
+  "armor": 60,
+  "propulsion": 12,
+  "evasion": 83,
+  "defense": 73,
+  "proximity": 20,
+  "remoteness": 8,
+  "medapart": "Starfish",
+  "m2core_attribute": "Grapple",
+  "m2core_leg_type": "Sea",
+  "m2core_medarot": "Starpeda"
+}

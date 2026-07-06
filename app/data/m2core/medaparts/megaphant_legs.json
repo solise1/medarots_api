@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Chauffeur",
+  "part_number": "ELF-04",
+  "armor": 140,
+  "propulsion": 0,
+  "evasion": 6,
+  "defense": 6,
+  "proximity": 11,
+  "remoteness": 17,
+  "medapart": "Crush Legs",
+  "m2core_attribute": "Defense",
+  "m2core_leg_type": "Tank",
+  "m2core_medarot": "Megaphant"
+}

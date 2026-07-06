@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Greet Con",
+  "part_number": "GDS-01",
+  "armor": 15,
+  "power": 13,
+  "pierce": false,
+  "success": 20,
+  "uses": 4,
+  "medapart": "Hallow",
+  "m2core_attribute": "Revive",
+  "m2core_medarot": "Greatmotha",
+  "m2core_skill": "Heal",
+  "m2core_action": "Reactivate"
+}

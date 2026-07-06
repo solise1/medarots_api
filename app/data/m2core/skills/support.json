@@ -1,0 +1,7 @@
+{
+  "ingame_name": "Support",
+  "description": "Helps itself, an ally or the team.",
+  "proximity": false,
+  "attack": false,
+  "skill": "Support"
+}

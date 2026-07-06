@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Wing",
+  "part_number": "PLN-03",
+  "armor": 40,
+  "power": 10,
+  "pierce": true,
+  "success": 8,
+  "charge": 18,
+  "radiation": 10,
+  "left": true,
+  "medapart": "Wing",
+  "m2core_attribute": "Anti-Air",
+  "m2core_medarot": "Femjet",
+  "m2core_skill": "Aim Shot",
+  "m2core_action": "Anti-Air"
+}

@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Konpinch",
+  "part_number": "WFH-02",
+  "armor": 20,
+  "power": 14,
+  "pierce": false,
+  "success": 12,
+  "charge": 10,
+  "radiation": 18,
+  "left": false,
+  "medapart": "Conpench",
+  "m2core_attribute": "Stop",
+  "m2core_medarot": "Wolfeel",
+  "m2core_skill": "Strike",
+  "m2core_action": "Thunder"
+}

@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Left Armor",
+  "part_number": "NIT-13",
+  "armor": 95,
+  "power": 12,
+  "pierce": false,
+  "success": 13,
+  "charge": 8,
+  "radiation": 20,
+  "left": true,
+  "medapart": "Left Armor",
+  "m2core_attribute": "Defense",
+  "m2core_medarot": "Armorparadeen",
+  "m2core_skill": "Defend",
+  "m2core_action": "Defence"
+}

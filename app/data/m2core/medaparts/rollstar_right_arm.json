@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Track Laser",
+  "part_number": "RAY-02",
+  "armor": 35,
+  "power": 20,
+  "pierce": false,
+  "success": 26,
+  "charge": 10,
+  "radiation": 4,
+  "left": false,
+  "medapart": "Tracking Laser",
+  "m2core_attribute": "Optic",
+  "m2core_medarot": "Stingaray",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Laser"
+}

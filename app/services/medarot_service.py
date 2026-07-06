@@ -1,6 +1,6 @@
 from typing import Sequence
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.medarot import Medarot
@@ -9,9 +9,13 @@ from app.schemas.medarot import MedarotCreate, MedarotUpdate
 
 async def get_medarots(
     session: AsyncSession, offset: int, limit: int
-) -> Sequence[Medarot]:
+) -> tuple[int, Sequence[Medarot]]:
+    total = (await session.scalar(select(func.count()).select_from(Medarot))) or 0
+
     statement = select(Medarot).offset(offset).limit(limit)
-    return (await session.scalars(statement)).all()
+    medarots = (await session.scalars(statement)).all()
+
+    return (total, medarots)
 
 
 async def get_medarot(session: AsyncSession, id: int) -> Medarot | None:

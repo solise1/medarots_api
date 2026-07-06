@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Hakama",
+  "part_number": "KTN-04",
+  "armor": 40,
+  "propulsion": 33,
+  "evasion": 22,
+  "defense": 36,
+  "proximity": 13,
+  "remoteness": 15,
+  "medapart": "Hakama",
+  "m2core_attribute": "Grapple",
+  "m2core_leg_type": "Two-Legged",
+  "m2core_medarot": "Foxuno"
+}

@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Great Axe",
+  "part_number": "KIN-03",
+  "armor": 30,
+  "power": 32,
+  "pierce": true,
+  "success": 11,
+  "charge": 6,
+  "radiation": 9,
+  "left": true,
+  "medapart": "Great Axe",
+  "m2core_attribute": "Grapple",
+  "m2core_medarot": "Kintaro",
+  "m2core_skill": "Berserk",
+  "m2core_action": "Hammer"
+}

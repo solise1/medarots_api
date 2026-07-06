@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Mute Hand",
+  "part_number": "ALI-02",
+  "armor": 60,
+  "power": 0,
+  "pierce": false,
+  "success": 50,
+  "charge": 11,
+  "radiation": 11,
+  "left": false,
+  "medapart": "Mute Hand",
+  "m2core_attribute": "Transform",
+  "m2core_medarot": "Cosmo-Alien",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "Change"
+}

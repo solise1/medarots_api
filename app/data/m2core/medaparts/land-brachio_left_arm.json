@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Ray-Masher",
+  "part_number": "BRA-03",
+  "armor": 50,
+  "power": 47,
+  "pierce": false,
+  "success": 3,
+  "charge": 23,
+  "radiation": 11,
+  "left": true,
+  "medapart": "Ray Masher",
+  "m2core_attribute": "Optic",
+  "m2core_medarot": "Landbrachio",
+  "m2core_skill": "Aim Shot",
+  "m2core_action": "Beam"
+}

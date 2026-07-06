@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Nibble Wave",
+  "part_number": "KIL-03",
+  "armor": 30,
+  "power": 15,
+  "pierce": true,
+  "success": 10,
+  "charge": 13,
+  "radiation": 23,
+  "left": true,
+  "medapart": "Nibble Wave",
+  "m2core_attribute": "Bind",
+  "m2core_medarot": "Orkamar",
+  "m2core_skill": "Berserk",
+  "m2core_action": "Wave"
+}

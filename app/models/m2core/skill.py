@@ -23,11 +23,12 @@ class M2CoreSkill(BaseModel):
 
     id: Mapped[int] = mapped_column(primary_key=True)
 
+    ingame_name: Mapped[str] = mapped_column(String(30), index=True, unique=True)
     description: Mapped[str] = mapped_column(String(60))
     proximity: Mapped[bool] = mapped_column(Boolean, index=True)
     attack: Mapped[bool] = mapped_column(Boolean, index=True)
 
-    skill_id: Mapped[int] = mapped_column(ForeignKey("skill.id"), nullable=False)
+    skill_id: Mapped[int] = mapped_column(ForeignKey("skill.id"), unique=True)
 
     skill: Mapped[Skill] = relationship(back_populates="m2core_skill")
 
@@ -40,6 +41,7 @@ class M2CoreSkill(BaseModel):
     def __repl__(self) -> str:
         fields = {
             "id": self.id,
+            "ingame_name": self.ingame_name,
             "description": self.description,
             "proximity": self.proximity,
             "attack": self.attack,

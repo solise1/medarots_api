@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Wanafly",
+  "part_number": "CKN-04",
+  "armor": 45,
+  "propulsion": 62,
+  "evasion": 33,
+  "defense": 43,
+  "proximity": 11,
+  "remoteness": 20,
+  "medapart": "I Can Fly",
+  "m2core_attribute": "Destroy",
+  "m2core_leg_type": "Air",
+  "m2core_medarot": "Crimson King"
+}

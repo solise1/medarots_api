@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Sweat Cloak",
+  "part_number": "BAN-03",
+  "armor": 60,
+  "power": 60,
+  "pierce": false,
+  "success": 13,
+  "charge": 11,
+  "radiation": 11,
+  "left": true,
+  "medapart": "Sweat Cloak",
+  "m2core_attribute": "Counterattack",
+  "m2core_medarot": "Banisher",
+  "m2core_skill": "Defend",
+  "m2core_action": "CntrAttk"
+}

@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Morningcall",
+  "part_number": "COM-01",
+  "armor": 40,
+  "power": 0,
+  "pierce": false,
+  "success": 51,
+  "uses": 8,
+  "medapart": "Morning Call",
+  "m2core_attribute": "Release",
+  "m2core_medarot": "Komandog",
+  "m2core_skill": "Heal",
+  "m2core_action": "Stability"
+}

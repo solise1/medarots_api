@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Blank Look",
+  "part_number": "DFL-01",
+  "armor": 55,
+  "power": 16,
+  "pierce": false,
+  "success": 35,
+  "uses": 10,
+  "medapart": "Blank Expression",
+  "m2core_attribute": "Time",
+  "m2core_medarot": "Rockflower",
+  "m2core_skill": "Support",
+  "m2core_action": "Boost Chrg"
+}

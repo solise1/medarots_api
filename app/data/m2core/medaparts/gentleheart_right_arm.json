@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Grade Hammer",
+  "part_number": "GGR-02",
+  "armor": 50,
+  "power": 28,
+  "pierce": false,
+  "success": 16,
+  "charge": 7,
+  "radiation": 9,
+  "left": false,
+  "medapart": "Grade Hammer",
+  "m2core_attribute": "Grapple",
+  "m2core_medarot": "Gentleheart",
+  "m2core_skill": "Strike",
+  "m2core_action": "Hammer"
+}

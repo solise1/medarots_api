@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Intermissile",
+  "part_number": "JEL-02",
+  "armor": 40,
+  "power": 12,
+  "pierce": true,
+  "success": 30,
+  "charge": 8,
+  "radiation": 4,
+  "left": false,
+  "medapart": "Intermissile",
+  "m2core_attribute": "Bomb",
+  "m2core_medarot": "Giggly Jelly",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Missile"
+}

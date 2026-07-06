@@ -1,15 +1,21 @@
 from typing import Sequence
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.medal import Medal
 from app.schemas.medal import MedalCreate, MedalUpdate
 
 
-async def get_medals(session: AsyncSession, offset: int, limit: int) -> Sequence[Medal]:
+async def get_medals(
+    session: AsyncSession, offset: int, limit: int
+) -> tuple[int, Sequence[Medal]]:
+    total = (await session.scalar(select(func.count()).select_from(Medal))) or 0
+
     statement = select(Medal).offset(offset).limit(limit)
-    return (await session.scalars(statement)).all()
+    medals = (await session.scalars(statement)).all()
+
+    return (total, medals)
 
 
 async def get_medal(session: AsyncSession, id: int) -> Medal | None:

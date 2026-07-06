@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Konplier",
+  "part_number": "WFH-03",
+  "armor": 20,
+  "power": 21,
+  "pierce": true,
+  "success": 6,
+  "charge": 13,
+  "radiation": 23,
+  "left": true,
+  "medapart": "Conplear",
+  "m2core_attribute": "Stop",
+  "m2core_medarot": "Wolfeel",
+  "m2core_skill": "Berserk",
+  "m2core_action": "Thunder"
+}

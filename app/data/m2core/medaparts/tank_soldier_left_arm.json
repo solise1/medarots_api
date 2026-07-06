@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Gatling Gun",
+  "part_number": "BMT-03",
+  "armor": 45,
+  "power": 44,
+  "pierce": false,
+  "success": 7,
+  "charge": 13,
+  "radiation": 6,
+  "left": true,
+  "medapart": "Gatling",
+  "m2core_attribute": "Shoot",
+  "m2core_medarot": "Tankar",
+  "m2core_skill": "Aim Shot",
+  "m2core_action": "Chain Gun"
+}

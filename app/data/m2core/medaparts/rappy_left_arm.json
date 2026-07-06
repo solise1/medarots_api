@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Balloon Blow",
+  "part_number": "RAP-03",
+  "armor": 20,
+  "power": 60,
+  "pierce": true,
+  "success": 26,
+  "charge": 15,
+  "radiation": 8,
+  "left": true,
+  "medapart": "Balloon Blow",
+  "m2core_attribute": "Regenerate",
+  "m2core_medarot": "Rappy",
+  "m2core_skill": "Aim Shot",
+  "m2core_action": "Sacrifice"
+}

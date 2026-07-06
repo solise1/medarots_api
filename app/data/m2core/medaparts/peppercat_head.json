@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Lightcircuit",
+  "part_number": "CAT-11",
+  "armor": 30,
+  "power": 23,
+  "pierce": false,
+  "success": 14,
+  "uses": 4,
+  "medapart": "Light Circuit",
+  "m2core_attribute": "Stop",
+  "m2core_medarot": "Peppercat",
+  "m2core_skill": "Strike",
+  "m2core_action": "Thunder"
+}

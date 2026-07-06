@@ -1,0 +1,6 @@
+{
+  "ingame_name": "Beam",
+  "active_effect": "Optical (doubles part's power value).",
+  "passive_effect": null,
+  "action": "Beam"
+}

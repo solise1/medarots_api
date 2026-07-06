@@ -1,24 +1,29 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field, NonNegativeInt, PositiveInt
 
 
-class ActionBase(BaseModel):
+class _ActionBase(BaseModel):
     name: str = Field(examples=["Sword"])
     japanese: str = Field(examples=["ソード"])
-    english: str = Field(
-        title="Official English translation",
-        examples=["Sword"],
-    )
 
 
-class ActionRead(ActionBase):
-    id: int
+class ActionRead(_ActionBase):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: PositiveInt
 
 
-class ActionCreate(ActionBase):
+class ActionCreate(_ActionBase):
     pass
 
 
-class ActionUpdate(ActionBase):
+class ActionUpdate(_ActionBase):
     name: str | None = None
     japanese: str | None = None
-    english: str | None = None
+
+
+class ActionPaginatedList(BaseModel):
+    actions: list[ActionRead]
+    total: NonNegativeInt
+    offset: NonNegativeInt
+    limit: NonNegativeInt
+    has_more: bool

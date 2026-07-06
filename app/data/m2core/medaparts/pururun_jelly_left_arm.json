@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Guidemissile",
+  "part_number": "JEL-03",
+  "armor": 40,
+  "power": 18,
+  "pierce": true,
+  "success": 15,
+  "charge": 10,
+  "radiation": 5,
+  "left": true,
+  "medapart": "Guidemissile",
+  "m2core_attribute": "Bomb",
+  "m2core_medarot": "Giggly Jelly",
+  "m2core_skill": "Aim Shot",
+  "m2core_action": "Missile"
+}

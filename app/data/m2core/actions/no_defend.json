@@ -1,0 +1,6 @@
+{
+  "ingame_name": "No Defense",
+  "active_effect": "Inflicts the No Defend status on an enemy Medarot, making them unable to defend against attacks.",
+  "passive_effect": null,
+  "action": "No defend"
+}

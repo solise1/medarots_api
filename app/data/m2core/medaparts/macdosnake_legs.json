@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Slither",
+  "part_number": "SNA-14",
+  "armor": 20,
+  "propulsion": 33,
+  "evasion": 32,
+  "defense": 61,
+  "proximity": 16,
+  "remoteness": 12,
+  "medapart": "???",
+  "m2core_attribute": "Movement",
+  "m2core_leg_type": "Multi-Legged",
+  "m2core_medarot": "Magdosnake"
+}

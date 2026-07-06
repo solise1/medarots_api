@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Generator",
+  "part_number": "INT-03",
+  "armor": 65,
+  "power": 15,
+  "pierce": false,
+  "success": 16,
+  "charge": 13,
+  "radiation": 10,
+  "left": true,
+  "medapart": "Generator",
+  "m2core_attribute": "Time",
+  "m2core_medarot": "Snailoader",
+  "m2core_skill": "Support",
+  "m2core_action": "Boost Chrg"
+}

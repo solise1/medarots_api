@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Plasma Laser",
+  "part_number": "RAY-01",
+  "armor": 40,
+  "power": 40,
+  "pierce": false,
+  "success": 14,
+  "uses": 3,
+  "medapart": "Plasma Laser",
+  "m2core_attribute": "Optic",
+  "m2core_medarot": "Stingaray",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Laser"
+}

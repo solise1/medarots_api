@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Foxarmor",
+  "part_number": "KTN-01",
+  "armor": 35,
+  "power": 12,
+  "pierce": false,
+  "success": 62,
+  "uses": 8,
+  "medapart": "Mikazuchi",
+  "m2core_attribute": "Gravity",
+  "m2core_medarot": "Foxuno",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Break"
+}

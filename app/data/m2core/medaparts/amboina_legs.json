@@ -1,0 +1,14 @@
+{
+  "ingame_name": "First Wave",
+  "part_number": "ANB-04",
+  "armor": 60,
+  "propulsion": 38,
+  "evasion": 32,
+  "defense": 19,
+  "proximity": 13,
+  "remoteness": 10,
+  "medapart": "Assault",
+  "m2core_attribute": "Grapple",
+  "m2core_leg_type": "Wheels",
+  "m2core_medarot": "Spiralle"
+}

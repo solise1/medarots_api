@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Spiky Gun",
+  "part_number": "SAB-02",
+  "armor": 35,
+  "power": 20,
+  "pierce": false,
+  "success": 26,
+  "charge": 8,
+  "radiation": 4,
+  "left": false,
+  "medapart": "Needle Gun",
+  "m2core_attribute": "Shoot",
+  "m2core_medarot": "Sabotina",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Chain Gun"
+}

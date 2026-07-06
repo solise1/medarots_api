@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Reza-Rector",
+  "part_number": "PEN-01",
+  "armor": 30,
+  "power": 28,
+  "pierce": false,
+  "success": 14,
+  "uses": 5,
+  "medapart": "Resurrector",
+  "m2core_attribute": "Revive",
+  "m2core_medarot": "Pingen",
+  "m2core_skill": "Heal",
+  "m2core_action": "Repair"
+}

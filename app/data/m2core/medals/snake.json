@@ -1,0 +1,8 @@
+{
+  "ingame_name": "Snake",
+  "compatibility_bonus": 7,
+  "letter": "G",
+  "m2core_attribute": "Movement",
+  "m2core_skill": "Defend",
+  "medal": "Snake"
+}

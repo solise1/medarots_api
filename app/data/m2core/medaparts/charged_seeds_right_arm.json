@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Go-Up",
+  "part_number": "FLW-12",
+  "armor": 45,
+  "power": 6,
+  "pierce": false,
+  "success": 0,
+  "charge": 0,
+  "radiation": 0,
+  "left": false,
+  "medapart": "Go-Up",
+  "m2core_attribute": "Time",
+  "m2core_medarot": "Floro",
+  "m2core_skill": "Support",
+  "m2core_action": "Accel Chrg"
+}

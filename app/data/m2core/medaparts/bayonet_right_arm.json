@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Revolven",
+  "part_number": "KBT-22",
+  "armor": 40,
+  "power": 14,
+  "pierce": false,
+  "success": 68,
+  "charge": 7,
+  "radiation": 5,
+  "left": false,
+  "medapart": "Evolver",
+  "m2core_attribute": "Shoot",
+  "m2core_medarot": "Bayonet",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Rifle"
+}

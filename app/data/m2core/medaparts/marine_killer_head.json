@@ -1,0 +1,14 @@
+{
+  "ingame_name": "New Wave",
+  "part_number": "KIL-01",
+  "armor": 35,
+  "power": 20,
+  "pierce": false,
+  "success": 15,
+  "uses": 5,
+  "medapart": "New Wave",
+  "m2core_attribute": "Bind",
+  "m2core_medarot": "Orkamar",
+  "m2core_skill": "Strike",
+  "m2core_action": "Wave"
+}

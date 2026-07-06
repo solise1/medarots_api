@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Burst Needle",
+  "part_number": "HDG-03",
+  "armor": 60,
+  "power": 32,
+  "pierce": true,
+  "success": 10,
+  "charge": 21,
+  "radiation": 11,
+  "left": true,
+  "medapart": "Burst Needle",
+  "m2core_attribute": "Bomb",
+  "m2core_medarot": "Soniktank",
+  "m2core_skill": "Aim Shot",
+  "m2core_action": "Napalm"
+}

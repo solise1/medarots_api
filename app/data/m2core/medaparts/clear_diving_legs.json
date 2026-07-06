@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Scope Leg",
+  "part_number": "MRN-14",
+  "armor": 60,
+  "propulsion": 22,
+  "evasion": 68,
+  "defense": 73,
+  "proximity": 23,
+  "remoteness": 5,
+  "medapart": "Scope Legs",
+  "m2core_attribute": "Anti-Sea",
+  "m2core_leg_type": "Sea",
+  "m2core_medarot": "Aquamar"
+}

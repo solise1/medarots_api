@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Balance-Ball",
+  "part_number": "PIE-04",
+  "armor": 45,
+  "propulsion": 48,
+  "evasion": 42,
+  "defense": 31,
+  "proximity": 4,
+  "remoteness": 16,
+  "medapart": "Ballrider",
+  "m2core_attribute": "Bomb",
+  "m2core_leg_type": "Wheels",
+  "m2core_medarot": "Magiclown"
+}

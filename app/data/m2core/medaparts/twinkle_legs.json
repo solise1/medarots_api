@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Tamofoot",
+  "part_number": "CMP-04",
+  "armor": 35,
+  "propulsion": 40,
+  "evasion": 20,
+  "defense": 35,
+  "proximity": 13,
+  "remoteness": 21,
+  "medapart": "Tamofoot",
+  "m2core_attribute": "Shoot",
+  "m2core_leg_type": "Two-Legged",
+  "m2core_medarot": "Twinkle"
+}

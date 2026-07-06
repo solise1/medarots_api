@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Flip",
+  "part_number": "SBL-01",
+  "armor": 40,
+  "power": 23,
+  "pierce": false,
+  "success": 6,
+  "uses": 6,
+  "medapart": "Flip",
+  "m2core_attribute": "Stop",
+  "m2core_medarot": "Snowbro",
+  "m2core_skill": "Strike",
+  "m2core_action": "Freeze"
+}

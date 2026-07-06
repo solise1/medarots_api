@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Devil Arm",
+  "part_number": "DVL-03",
+  "armor": 30,
+  "power": 60,
+  "pierce": true,
+  "success": 6,
+  "charge": 9,
+  "radiation": 13,
+  "left": true,
+  "medapart": "Devil Arm",
+  "m2core_attribute": "Destroy",
+  "m2core_medarot": "Blackram",
+  "m2core_skill": "Berserk",
+  "m2core_action": "Hammer"
+}

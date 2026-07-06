@@ -1,0 +1,14 @@
+{
+  "ingame_name": "White Cap",
+  "part_number": "SPC-01",
+  "armor": 40,
+  "power": 0,
+  "pierce": false,
+  "success": 30,
+  "uses": 12,
+  "medapart": "White Hood",
+  "m2core_attribute": "Interrupt",
+  "m2core_medarot": "Specter",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "No Escape"
+}

@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Changa-Head",
+  "part_number": "SLF-01",
+  "armor": 45,
+  "power": 0,
+  "pierce": false,
+  "success": 31,
+  "uses": 10,
+  "medapart": "Whimsical Head",
+  "m2core_attribute": "Transform",
+  "m2core_medarot": "Windsail",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "ItrpChange"
+}

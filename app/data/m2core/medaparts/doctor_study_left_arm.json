@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Cut Radar",
+  "part_number": "BOK-03",
+  "armor": 65,
+  "power": 21,
+  "pierce": false,
+  "success": 12,
+  "charge": 18,
+  "radiation": 8,
+  "left": true,
+  "medapart": "Cut Radar",
+  "m2core_attribute": "Scout",
+  "m2core_medarot": "Dr.Bokchoy",
+  "m2core_skill": "Support",
+  "m2core_action": "Scout"
+}

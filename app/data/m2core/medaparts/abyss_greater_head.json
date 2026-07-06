@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Enticed",
+  "part_number": "KNG-01",
+  "armor": 35,
+  "power": 28,
+  "pierce": false,
+  "success": 30,
+  "uses": 5,
+  "medapart": "Extise",
+  "m2core_attribute": "Destroy",
+  "m2core_medarot": "Aviking",
+  "m2core_skill": "Aim Shot",
+  "m2core_action": "Missile"
+}

@@ -1,6 +1,6 @@
 from typing import Sequence
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.attribute import Attribute
@@ -9,9 +9,13 @@ from app.schemas.attribute import AttributeCreate, AttributeUpdate
 
 async def get_attributes(
     session: AsyncSession, offset: int, limit: int
-) -> Sequence[Attribute]:
+) -> tuple[int, Sequence[Attribute]]:
+    total = (await session.scalar(select(func.count()).select_from(Attribute))) or 0
+
     statement = select(Attribute).offset(offset).limit(limit)
-    return (await session.scalars(statement)).all()
+    attributes = (await session.scalars(statement)).all()
+
+    return (total, attributes)
 
 
 async def get_attribute(session: AsyncSession, id: int) -> Attribute | None:

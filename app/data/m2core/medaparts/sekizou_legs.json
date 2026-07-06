@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Block Tank",
+  "part_number": "GLM-04",
+  "armor": 120,
+  "propulsion": 12,
+  "evasion": 0,
+  "defense": 12,
+  "proximity": 2,
+  "remoteness": 23,
+  "medapart": "Block Tank",
+  "m2core_attribute": "Bomb",
+  "m2core_leg_type": "Tank",
+  "m2core_medarot": "Gloomeg"
+}

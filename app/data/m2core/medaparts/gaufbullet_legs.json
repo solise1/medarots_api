@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Grave",
+  "part_number": "BAT-14",
+  "armor": 25,
+  "propulsion": 67,
+  "evasion": 48,
+  "defense": 37,
+  "proximity": 14,
+  "remoteness": 23,
+  "medapart": "Grave",
+  "m2core_attribute": "Anti-Air",
+  "m2core_leg_type": "Air",
+  "m2core_medarot": "Noctobat"
+}

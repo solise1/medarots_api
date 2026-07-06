@@ -1,0 +1,16 @@
+{
+  "ingame_name": "C-Right",
+  "part_number": "CMP-02",
+  "armor": 15,
+  "power": 9,
+  "pierce": false,
+  "success": 68,
+  "charge": 9,
+  "radiation": 6,
+  "left": false,
+  "medapart": "C-Right",
+  "m2core_attribute": "Shoot",
+  "m2core_medarot": "Twinkle",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Rifle"
+}

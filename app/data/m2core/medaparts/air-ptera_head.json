@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Hidden Brake",
+  "part_number": "PTL-01",
+  "armor": 50,
+  "power": 16,
+  "pierce": false,
+  "success": 35,
+  "uses": 6,
+  "medapart": "Hidden Brake",
+  "m2core_attribute": "Scout",
+  "m2core_medarot": "Air-Ptera",
+  "m2core_skill": "Support",
+  "m2core_action": "Scout"
+}

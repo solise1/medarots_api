@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Obstruct",
+  "part_number": "NMR-02",
+  "armor": 20,
+  "power": 0,
+  "pierce": false,
+  "success": 16,
+  "charge": 10,
+  "radiation": 10,
+  "left": false,
+  "medapart": "Jammer",
+  "m2core_attribute": "Interrupt",
+  "m2core_medarot": "Utopian",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "Confusion"
+}

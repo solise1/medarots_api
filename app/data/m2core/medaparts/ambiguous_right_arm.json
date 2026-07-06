@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Thunder Hit",
+  "part_number": "MWB-02",
+  "armor": 10,
+  "power": 34,
+  "pierce": false,
+  "success": 36,
+  "charge": 9,
+  "radiation": 6,
+  "left": false,
+  "medapart": "Kaminari Ochiru",
+  "m2core_attribute": "Shoot",
+  "m2core_medarot": "Ambiguous",
+  "m2core_skill": "Aim Shot",
+  "m2core_action": "Rifle"
+}

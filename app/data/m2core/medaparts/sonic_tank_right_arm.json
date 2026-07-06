@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Burning Pin",
+  "part_number": "HDG-02",
+  "armor": 60,
+  "power": 21,
+  "pierce": true,
+  "success": 20,
+  "charge": 17,
+  "radiation": 9,
+  "left": false,
+  "medapart": "Burning Pin",
+  "m2core_attribute": "Bomb",
+  "m2core_medarot": "Soniktank",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Napalm"
+}

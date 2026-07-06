@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Fan",
+  "part_number": "RBT-03",
+  "armor": 45,
+  "power": 0,
+  "pierce": false,
+  "success": 21,
+  "charge": 11,
+  "radiation": 11,
+  "left": true,
+  "medapart": "Fan",
+  "m2core_attribute": "Time",
+  "m2core_medarot": "Rabudo",
+  "m2core_skill": "Support",
+  "m2core_action": "Rapid Chrg"
+}

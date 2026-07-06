@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Deathblast",
+  "part_number": "WEA-01",
+  "armor": 70,
+  "power": 45,
+  "pierce": true,
+  "success": 4,
+  "uses": 4,
+  "medapart": "Death Blast",
+  "m2core_attribute": "Gravity",
+  "m2core_medarot": "Robo-Emperor",
+  "m2core_skill": "Aim Shot",
+  "m2core_action": "Press"
+}

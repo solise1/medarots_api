@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Scope Head",
+  "part_number": "MRN-11",
+  "armor": 50,
+  "power": 10,
+  "pierce": true,
+  "success": 15,
+  "uses": 9,
+  "medapart": "Scope Head",
+  "m2core_attribute": "Anti-Sea",
+  "m2core_medarot": "Aquamar",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Anti-Sea"
+}

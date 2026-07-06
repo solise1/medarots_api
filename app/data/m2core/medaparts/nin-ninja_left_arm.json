@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Ninja Sword",
+  "part_number": "NIN-03",
+  "armor": 30,
+  "power": 12,
+  "pierce": true,
+  "success": 31,
+  "charge": 0,
+  "radiation": 0,
+  "left": true,
+  "medapart": "Ninjato",
+  "m2core_attribute": "Grapple",
+  "m2core_medarot": "Nin-Ninja",
+  "m2core_skill": "Berserk",
+  "m2core_action": "Sword"
+}

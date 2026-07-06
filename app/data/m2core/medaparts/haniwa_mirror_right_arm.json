@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Hand Flash",
+  "part_number": "HNI-12",
+  "armor": 65,
+  "power": 0,
+  "pierce": false,
+  "success": 0,
+  "charge": 5,
+  "radiation": 12,
+  "left": false,
+  "medapart": "Hand Flash",
+  "m2core_attribute": "Cancel",
+  "m2core_medarot": "Haniwa",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "CancelOptic"
+}

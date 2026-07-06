@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Blastgun",
+  "part_number": "PHX-01",
+  "armor": 35,
+  "power": 20,
+  "pierce": false,
+  "success": 21,
+  "uses": 6,
+  "medapart": "Blast Gun",
+  "m2core_attribute": "Flow",
+  "m2core_medarot": "Phoenix",
+  "m2core_skill": "Strike",
+  "m2core_action": "Fire"
+}

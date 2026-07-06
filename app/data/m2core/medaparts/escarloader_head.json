@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Bat-Charge",
+  "part_number": "INT-01",
+  "armor": 70,
+  "power": 20,
+  "pierce": false,
+  "success": 24,
+  "uses": 8,
+  "medapart": "Elec-Charger",
+  "m2core_attribute": "Time",
+  "m2core_medarot": "Snailoader",
+  "m2core_skill": "Support",
+  "m2core_action": "Boost Chrg"
+}

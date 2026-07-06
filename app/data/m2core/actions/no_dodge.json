@@ -1,0 +1,6 @@
+{
+  "ingame_name": "No Escape",
+  "active_effect": "Inflicts the No Dodge status on an enemy Medarot, making them unable to evade attacks.",
+  "passive_effect": null,
+  "action": "No Dodge"
+}

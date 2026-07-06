@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Shin-Sword",
+  "part_number": "KWG-22",
+  "armor": 30,
+  "power": 15,
+  "pierce": false,
+  "success": 62,
+  "charge": 7,
+  "radiation": 9,
+  "left": false,
+  "medapart": "Shinbunshi Sword",
+  "m2core_attribute": "Grapple",
+  "m2core_medarot": "Zorin",
+  "m2core_skill": "Strike",
+  "m2core_action": "Sword"
+}

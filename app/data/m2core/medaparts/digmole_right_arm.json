@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Trapbuster",
+  "part_number": "MOG-02",
+  "armor": 55,
+  "power": 0,
+  "pierce": false,
+  "success": 28,
+  "charge": 8,
+  "radiation": 13,
+  "left": false,
+  "medapart": "Trap Buster",
+  "m2core_attribute": "Release",
+  "m2core_medarot": "Digmole",
+  "m2core_skill": "Heal",
+  "m2core_action": "Break Form"
+}

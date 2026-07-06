@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Amphibi-Arm",
+  "part_number": "FLG-03",
+  "armor": 45,
+  "power": 27,
+  "pierce": false,
+  "success": 12,
+  "charge": 15,
+  "radiation": 10,
+  "left": true,
+  "medapart": "Pick Zound",
+  "m2core_attribute": "Conceal",
+  "m2core_medarot": "Fligflag",
+  "m2core_skill": "Support",
+  "m2core_action": "Conceal"
+}

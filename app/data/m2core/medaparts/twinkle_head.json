@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Beauty Mask",
+  "part_number": "CMP-01",
+  "armor": 30,
+  "power": 43,
+  "pierce": false,
+  "success": 20,
+  "uses": 8,
+  "medapart": "Beauty Mask",
+  "m2core_attribute": "Conceal",
+  "m2core_medarot": "Twinkle",
+  "m2core_skill": "Support",
+  "m2core_action": "Conceal"
+}

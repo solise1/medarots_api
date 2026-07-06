@@ -1,14 +1,9 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field, NonNegativeInt, PositiveInt
 
 
-class MedarotBase(BaseModel):
+class _MedarotBase(BaseModel):
     name: str = Field(examples=["Gaufbullet"])
     japanese: str = Field(examples=["ゴーフバレット"])
-    english: str | None = Field(
-        title="Official English translation",
-        description="This field is optional because most games haven't been officially translated.",
-        examples=["Noctobat"],
-    )
     male: bool
     motif: str = Field(examples=["Bat"])
     description: str | None = Field(
@@ -17,22 +12,31 @@ class MedarotBase(BaseModel):
         ]
     )
 
-    designer_id: int | None = None
+    designer_id: PositiveInt | None = None
 
 
-class MedarotRead(MedarotBase):
-    id: int
+class MedarotRead(_MedarotBase):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: PositiveInt
 
 
-class MedarotCreate(MedarotBase):
+class MedarotCreate(_MedarotBase):
     pass
 
 
-class MedarotUpdate(MedarotBase):
+class MedarotUpdate(_MedarotBase):
     name: str | None = None
     japanese: str | None = None
-    english: str | None = None
     male: bool | None = None
     motif: str | None = None
     description: str | None
-    designer_id: int | None = None
+    designer_id: PositiveInt | None = None
+
+
+class MedarotPaginatedList(BaseModel):
+    medarots: list[MedarotRead]
+    total: NonNegativeInt
+    offset: NonNegativeInt
+    limit: NonNegativeInt
+    has_more: bool

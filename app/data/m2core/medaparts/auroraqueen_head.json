@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Blizzard",
+  "part_number": "QUN-01",
+  "armor": 30,
+  "power": 33,
+  "pierce": false,
+  "success": 8,
+  "uses": 4,
+  "medapart": "Blizzard",
+  "m2core_attribute": "Stop",
+  "m2core_medarot": "Auroraqueen",
+  "m2core_skill": "Strike",
+  "m2core_action": "Freeze"
+}

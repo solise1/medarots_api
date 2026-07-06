@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Broad Antenna",
+  "part_number": "KWG-21",
+  "armor": 65,
+  "power": 26,
+  "pierce": false,
+  "success": 33,
+  "uses": 5,
+  "medapart": "V.S.",
+  "m2core_attribute": "Grapple",
+  "m2core_medarot": "Zorin",
+  "m2core_skill": "Support",
+  "m2core_action": "Scout"
+}

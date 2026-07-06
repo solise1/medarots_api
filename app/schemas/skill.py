@@ -1,21 +1,29 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field, NonNegativeInt, PositiveInt
 
 
-class SkillBase(BaseModel):
+class _SkillBase(BaseModel):
     name: str = Field(title="Name", examples=["Strike"])
-    english: str = Field(title="Official English translation", examples=["Strike"])
     japanese: str = Field(examples=["なぐる"])
 
 
-class SkillRead(SkillBase):
-    id: int
+class SkillRead(_SkillBase):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: PositiveInt
 
 
-class SkillCreate(SkillBase):
+class SkillCreate(_SkillBase):
     pass
 
 
-class SkillUpdate(SkillBase):
+class SkillUpdate(_SkillBase):
     name: str | None = None
     japanese: str | None = None
-    english: str | None = None
+
+
+class SkillPaginatedList(BaseModel):
+    skills: list[SkillRead]
+    total: NonNegativeInt
+    offset: NonNegativeInt
+    limit: NonNegativeInt
+    has_more: bool

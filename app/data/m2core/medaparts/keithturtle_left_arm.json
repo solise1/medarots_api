@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Gigalaser",
+  "part_number": "TOT-13",
+  "armor": 40,
+  "power": 50,
+  "pierce": false,
+  "success": 6,
+  "charge": 23,
+  "radiation": 11,
+  "left": true,
+  "medapart": "Gigant Laser",
+  "m2core_attribute": "Optic",
+  "m2core_medarot": "Totalizer",
+  "m2core_skill": "Aim Shot",
+  "m2core_action": "Laser"
+}

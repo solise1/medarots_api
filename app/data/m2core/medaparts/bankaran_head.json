@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Sweat Mantle",
+  "part_number": "BAN-01",
+  "armor": 65,
+  "power": 40,
+  "pierce": false,
+  "success": 20,
+  "uses": 4,
+  "medapart": "Sweat Mantle",
+  "m2core_attribute": "Counterattack",
+  "m2core_medarot": "Banisher",
+  "m2core_skill": "Defend",
+  "m2core_action": "CntrAttk"
+}

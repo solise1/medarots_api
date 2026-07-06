@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Rapier",
+  "part_number": "KTN-03",
+  "armor": 30,
+  "power": 23,
+  "pierce": true,
+  "success": 21,
+  "charge": 6,
+  "radiation": 9,
+  "left": true,
+  "medapart": "Rapier",
+  "m2core_attribute": "Grapple",
+  "m2core_medarot": "Foxuno",
+  "m2core_skill": "Berserk",
+  "m2core_action": "Sword"
+}

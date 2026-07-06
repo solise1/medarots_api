@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Headband",
+  "part_number": "CLA-01",
+  "armor": 35,
+  "power": 32,
+  "pierce": false,
+  "success": 8,
+  "uses": 4,
+  "medapart": "Headband",
+  "m2core_attribute": "Bind",
+  "m2core_medarot": "Tentaclam",
+  "m2core_skill": "Strike",
+  "m2core_action": "Hold"
+}

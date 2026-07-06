@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Fight Oneshot",
+  "part_number": "SLR-01",
+  "armor": 45,
+  "power": 33,
+  "pierce": false,
+  "success": 33,
+  "uses": 3,
+  "medapart": "Fighter Hair",
+  "m2core_attribute": "Scout",
+  "m2core_medarot": "Sailormate",
+  "m2core_skill": "Support",
+  "m2core_action": "Scout"
+}

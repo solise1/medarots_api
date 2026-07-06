@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Dopa Punch",
+  "part_number": "CKN-03",
+  "armor": 45,
+  "power": 35,
+  "pierce": true,
+  "success": 14,
+  "charge": 8,
+  "radiation": 15,
+  "left": true,
+  "medapart": "Do-Do-Pa-Pa Punch",
+  "m2core_attribute": "Destroy",
+  "m2core_medarot": "Crimson King",
+  "m2core_skill": "Berserk",
+  "m2core_action": "Destroy"
+}

@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Gunner",
+  "part_number": "DOG-04",
+  "armor": 50,
+  "propulsion": 38,
+  "evasion": 22,
+  "defense": 42,
+  "proximity": 10,
+  "remoteness": 15,
+  "medapart": "Gun Mount",
+  "m2core_attribute": "Shoot",
+  "m2core_leg_type": "Two-Legged",
+  "m2core_medarot": "Cyandog"
+}

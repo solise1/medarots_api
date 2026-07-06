@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Dark Hall",
+  "part_number": "EGT-03",
+  "armor": 40,
+  "power": 27,
+  "pierce": false,
+  "success": 15,
+  "charge": 20,
+  "radiation": 11,
+  "left": true,
+  "medapart": "Dark Hole",
+  "m2core_attribute": "Gravity",
+  "m2core_medarot": "Kingpharaoh",
+  "m2core_skill": "Aim Shot",
+  "m2core_action": "Press"
+}

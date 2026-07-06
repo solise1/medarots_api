@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Vulcan",
+  "part_number": "BMT-02",
+  "armor": 45,
+  "power": 29,
+  "pierce": false,
+  "success": 14,
+  "charge": 10,
+  "radiation": 5,
+  "left": false,
+  "medapart": "Vulcan",
+  "m2core_attribute": "Shoot",
+  "m2core_medarot": "Tankar",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Chain Gun"
+}

@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Majoram",
+  "part_number": "WCH-01",
+  "armor": 35,
+  "power": 10,
+  "pierce": false,
+  "success": 17,
+  "uses": 6,
+  "medapart": "Marjoram",
+  "m2core_attribute": "Time",
+  "m2core_medarot": "Sunwitch",
+  "m2core_skill": "Support",
+  "m2core_action": "Pushover"
+}

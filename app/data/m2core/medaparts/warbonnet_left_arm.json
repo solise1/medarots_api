@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Range Shooter",
+  "part_number": "KLN-03",
+  "armor": 30,
+  "power": 23,
+  "pierce": false,
+  "success": 16,
+  "charge": 8,
+  "radiation": 5,
+  "left": true,
+  "medapart": "Range Shooter",
+  "m2core_attribute": "Shoot",
+  "m2core_medarot": "Warbandit",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Chain Gun"
+}

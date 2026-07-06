@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Helmet",
+  "part_number": "DVL-11",
+  "armor": 35,
+  "power": 26,
+  "pierce": true,
+  "success": 9,
+  "uses": 2,
+  "medapart": "Hellmet",
+  "m2core_attribute": "Destroy",
+  "m2core_medarot": "Belzelga",
+  "m2core_skill": "Heal",
+  "m2core_action": "Repair"
+}

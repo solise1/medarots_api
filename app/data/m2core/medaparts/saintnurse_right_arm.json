@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Donor",
+  "part_number": "NAS-12",
+  "armor": 40,
+  "power": 9,
+  "pierce": false,
+  "success": 30,
+  "charge": 7,
+  "radiation": 13,
+  "left": false,
+  "medapart": "Donor",
+  "m2core_attribute": "Heal",
+  "m2core_medarot": "Neutranurse",
+  "m2core_skill": "Heal",
+  "m2core_action": "AutoRecover"
+}

@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Pop-N-Eye",
+  "part_number": "FLG-01",
+  "armor": 50,
+  "power": 36,
+  "pierce": false,
+  "success": 18,
+  "uses": 7,
+  "medapart": "Poppin Eye",
+  "m2core_attribute": "Conceal",
+  "m2core_medarot": "Fligflag",
+  "m2core_skill": "Support",
+  "m2core_action": "Conceal"
+}

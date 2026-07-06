@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Variablehair",
+  "part_number": "SLR-11",
+  "armor": 45,
+  "power": 53,
+  "pierce": false,
+  "success": 18,
+  "uses": 3,
+  "medapart": "Variable Hair",
+  "m2core_attribute": "Scout",
+  "m2core_medarot": "Brass",
+  "m2core_skill": "Support",
+  "m2core_action": "Scout"
+}

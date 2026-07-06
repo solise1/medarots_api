@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Battle Rifle",
+  "part_number": "DOG-13",
+  "armor": 40,
+  "power": 20,
+  "pierce": false,
+  "success": 23,
+  "charge": 9,
+  "radiation": 6,
+  "left": true,
+  "medapart": "Battle Rifle",
+  "m2core_attribute": "Shoot",
+  "m2core_medarot": "Krosserdog",
+  "m2core_skill": "Aim Shot",
+  "m2core_action": "Rifle"
+}

@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Spin Knuckle",
+  "part_number": "TAN-02",
+  "armor": 30,
+  "power": 16,
+  "pierce": false,
+  "success": 18,
+  "charge": 3,
+  "radiation": 4,
+  "left": false,
+  "medapart": "Spin Knuckle",
+  "m2core_attribute": "Grapple",
+  "m2core_medarot": "Agadama",
+  "m2core_skill": "Strike",
+  "m2core_action": "Hammer"
+}

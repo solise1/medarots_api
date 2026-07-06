@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Twirl",
+  "part_number": "CMO-04",
+  "armor": 25,
+  "propulsion": 23,
+  "evasion": 32,
+  "defense": 61,
+  "proximity": 19,
+  "remoteness": 12,
+  "medapart": "Twirl",
+  "m2core_attribute": "Conceal",
+  "m2core_leg_type": "Multi-Legged",
+  "m2core_medarot": "Multikolor"
+}

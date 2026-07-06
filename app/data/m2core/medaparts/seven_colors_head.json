@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Invisi Body",
+  "part_number": "CMO-01",
+  "armor": 50,
+  "power": 26,
+  "pierce": false,
+  "success": 30,
+  "uses": 6,
+  "medapart": "Invisi Body",
+  "m2core_attribute": "Conceal",
+  "m2core_medarot": "Multikolor",
+  "m2core_skill": "Support",
+  "m2core_action": "Conceal"
+}

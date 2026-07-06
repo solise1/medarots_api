@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Flexsorsword",
+  "part_number": "STG-02",
+  "armor": 30,
+  "power": 46,
+  "pierce": true,
+  "success": 22,
+  "charge": 7,
+  "radiation": 10,
+  "left": false,
+  "medapart": "Flexor Sword",
+  "m2core_attribute": "Grapple",
+  "m2core_medarot": "Sumilidon",
+  "m2core_skill": "Berserk",
+  "m2core_action": "Sword"
+}

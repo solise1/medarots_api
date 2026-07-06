@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Ninja Dagger",
+  "part_number": "NIN-02",
+  "armor": 30,
+  "power": 12,
+  "pierce": false,
+  "success": 62,
+  "charge": 0,
+  "radiation": 0,
+  "left": false,
+  "medapart": "Kunai",
+  "m2core_attribute": "Grapple",
+  "m2core_medarot": "Nin-Ninja",
+  "m2core_skill": "Strike",
+  "m2core_action": "Sword"
+}

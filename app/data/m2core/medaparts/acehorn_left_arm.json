@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Recovery",
+  "part_number": "UNI-03",
+  "armor": 45,
+  "power": 0,
+  "pierce": false,
+  "success": 24,
+  "charge": 5,
+  "radiation": 10,
+  "left": true,
+  "medapart": "Recovery",
+  "m2core_attribute": "Release",
+  "m2core_medarot": "Acehorn",
+  "m2core_skill": "Heal",
+  "m2core_action": "Stability"
+}

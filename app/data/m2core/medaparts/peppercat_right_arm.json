@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Lightjump",
+  "part_number": "CAT-12",
+  "armor": 25,
+  "power": 11,
+  "pierce": false,
+  "success": 18,
+  "charge": 11,
+  "radiation": 17,
+  "left": false,
+  "medapart": "Light Jab",
+  "m2core_attribute": "Stop",
+  "m2core_medarot": "Peppercat",
+  "m2core_skill": "Strike",
+  "m2core_action": "Thunder"
+}

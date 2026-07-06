@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Hand Whip",
+  "part_number": "BNY-02",
+  "armor": 40,
+  "power": 0,
+  "pierce": false,
+  "success": 22,
+  "charge": 11,
+  "radiation": 11,
+  "left": false,
+  "medapart": "Hand Whip",
+  "m2core_attribute": "Time",
+  "m2core_medarot": "Hopstar",
+  "m2core_skill": "Support",
+  "m2core_action": "Rapid Chrg"
+}

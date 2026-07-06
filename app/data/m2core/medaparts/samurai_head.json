@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Samurai Blast",
+  "part_number": "SAM-01",
+  "armor": 25,
+  "power": 44,
+  "pierce": true,
+  "success": 17,
+  "uses": 2,
+  "medapart": "Samurai Blast",
+  "m2core_attribute": "Grapple",
+  "m2core_medarot": "Samurai",
+  "m2core_skill": "Strike",
+  "m2core_action": "Sword"
+}

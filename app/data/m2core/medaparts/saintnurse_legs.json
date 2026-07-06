@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Petticoat",
+  "part_number": "NAS-14",
+  "armor": 40,
+  "propulsion": 52,
+  "evasion": 14,
+  "defense": 30,
+  "proximity": 16,
+  "remoteness": 12,
+  "medapart": "Petticoat",
+  "m2core_attribute": "Heal",
+  "m2core_leg_type": "Two-Legged",
+  "m2core_medarot": "Neutranurse"
+}

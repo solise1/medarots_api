@@ -1,12 +1,12 @@
 from typing import TYPE_CHECKING
 
-from sqlalchemy import ForeignKey
+from sqlalchemy import ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base_model import BaseModel
 
 if TYPE_CHECKING:
-    from app.models.attribute import Attribute
+    from app.models.m2core.attribute import M2CoreAttribute
     from app.models.m2core.skill import M2CoreSkill
     from app.models.medal import Medal
 
@@ -28,15 +28,21 @@ class M2CoreMedal(BaseModel):
 
     id: Mapped[int] = mapped_column(primary_key=True)
 
+    ingame_name: Mapped[str] = mapped_column(String(30), index=True, unique=True)
     compatibility_bonus: Mapped[int]
+    letter: Mapped[str | None] = mapped_column(
+        String(1), index=True, unique=True, nullable=True
+    )
 
-    attribute_id: Mapped[int | None] = mapped_column(
-        ForeignKey("attribute.id"), nullable=True
+    m2core_attribute_id: Mapped[int | None] = mapped_column(
+        ForeignKey("m2core_attribute.id"), nullable=True
     )
     m2core_skill_id: Mapped[int] = mapped_column(ForeignKey("m2core_skill.id"))
-    medal_id: Mapped[int] = mapped_column(ForeignKey("medal.id"))
+    medal_id: Mapped[int] = mapped_column(ForeignKey("medal.id"), unique=True)
 
-    attribute: Mapped[Attribute] = relationship(back_populates="m2core_medal")
+    m2core_attribute: Mapped[M2CoreAttribute] = relationship(
+        back_populates="m2core_medal"
+    )
     m2core_skill: Mapped[M2CoreSkill] = relationship(back_populates="m2core_medals")
 
     medal: Mapped[Medal] = relationship(back_populates="m2core_medal")
@@ -44,8 +50,9 @@ class M2CoreMedal(BaseModel):
     def __repl__(self) -> str:
         fields = {
             "id": self.id,
+            "ingame_name": self.ingame_name,
             "compatibility_bonus": self.compatibility_bonus,
-            "attribute_id": self.attribute_id,
+            "m2core_attribute_id": self.m2core_attribute_id,
             "m2core_skill_id": self.m2core_skill_id,
             "medal_id": self.medal_id,
         }

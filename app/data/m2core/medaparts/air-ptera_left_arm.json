@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Microsword",
+  "part_number": "PTL-03",
+  "armor": 40,
+  "power": 11,
+  "pierce": true,
+  "success": 27,
+  "charge": 5,
+  "radiation": 8,
+  "left": true,
+  "medapart": "Micro Sword",
+  "m2core_attribute": "Grapple",
+  "m2core_medarot": "Air-Ptera",
+  "m2core_skill": "Berserk",
+  "m2core_action": "Sword"
+}

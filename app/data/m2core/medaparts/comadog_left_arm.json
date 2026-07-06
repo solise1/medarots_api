@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Left Beam",
+  "part_number": "COM-03",
+  "armor": 35,
+  "power": 35,
+  "pierce": false,
+  "success": 7,
+  "charge": 18,
+  "radiation": 8,
+  "left": true,
+  "medapart": "Left Beam",
+  "m2core_attribute": "Optic",
+  "m2core_medarot": "Komandog",
+  "m2core_skill": "Aim Shot",
+  "m2core_action": "Beam"
+}

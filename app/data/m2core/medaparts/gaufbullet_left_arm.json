@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Sonic Missile",
+  "part_number": "BAT-13",
+  "armor": 30,
+  "power": 5,
+  "pierce": true,
+  "success": 14,
+  "charge": 18,
+  "radiation": 10,
+  "left": true,
+  "medapart": "Magne-Missile",
+  "m2core_attribute": "Anti-Air",
+  "m2core_medarot": "Noctobat",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Anti-Air"
+}

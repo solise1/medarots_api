@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Boomerang",
+  "part_number": "WCH-03",
+  "armor": 30,
+  "power": 8,
+  "pierce": false,
+  "success": 11,
+  "charge": 16,
+  "radiation": 18,
+  "left": true,
+  "medapart": "Boomerang",
+  "m2core_attribute": "Time",
+  "m2core_medarot": "Sunwitch",
+  "m2core_skill": "Support",
+  "m2core_action": "Pushover"
+}

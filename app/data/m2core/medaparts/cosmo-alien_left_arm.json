@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Mute Arm",
+  "part_number": "ALI-03",
+  "armor": 60,
+  "power": 0,
+  "pierce": false,
+  "success": 52,
+  "charge": 14,
+  "radiation": 14,
+  "left": true,
+  "medapart": "Mute Arm",
+  "m2core_attribute": "Transform",
+  "m2core_medarot": "Cosmo-Alien",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "Change"
+}

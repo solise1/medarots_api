@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Flap",
+  "part_number": "SBL-02",
+  "armor": 35,
+  "power": 11,
+  "pierce": false,
+  "success": 8,
+  "charge": 7,
+  "radiation": 9,
+  "left": false,
+  "medapart": "Flap",
+  "m2core_attribute": "Stop",
+  "m2core_medarot": "Snowbro",
+  "m2core_skill": "Strike",
+  "m2core_action": "Freeze"
+}

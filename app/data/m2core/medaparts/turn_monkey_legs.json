@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Pita Pata",
+  "part_number": "MON-14",
+  "armor": 35,
+  "propulsion": 33,
+  "evasion": 12,
+  "defense": 48,
+  "proximity": 16,
+  "remoteness": 15,
+  "medapart": "Pitter-Patter",
+  "m2core_attribute": "Interrupt",
+  "m2core_leg_type": "Two-Legged",
+  "m2core_medarot": "Turnmonkey"
+}

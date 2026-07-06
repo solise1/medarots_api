@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Avoid",
+  "part_number": "GHT-02",
+  "armor": 65,
+  "power": 36,
+  "pierce": false,
+  "success": 26,
+  "charge": 10,
+  "radiation": 23,
+  "left": false,
+  "medapart": "Avoid",
+  "m2core_attribute": "Defense",
+  "m2core_medarot": "Mistyghost",
+  "m2core_skill": "Defend",
+  "m2core_action": "Half Block"
+}

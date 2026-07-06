@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Rocking Horse",
+  "part_number": "NIT-14",
+  "armor": 65,
+  "propulsion": 33,
+  "evasion": 32,
+  "defense": 37,
+  "proximity": 7,
+  "remoteness": 10,
+  "medapart": "Rocking Horse",
+  "m2core_attribute": "Defense",
+  "m2core_leg_type": "Wheels",
+  "m2core_medarot": "Armorparadeen"
+}

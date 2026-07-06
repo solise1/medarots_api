@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Arma-Head",
+  "part_number": "ALM-01",
+  "armor": 70,
+  "power": 52,
+  "pierce": false,
+  "success": 24,
+  "uses": 5,
+  "medapart": "Arma-Head",
+  "m2core_attribute": "Defense",
+  "m2core_medarot": "Rollerman",
+  "m2core_skill": "Defend",
+  "m2core_action": "Half Block"
+}

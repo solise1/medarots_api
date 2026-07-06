@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Tyranolaser",
+  "part_number": "TOT-11",
+  "armor": 55,
+  "power": 54,
+  "pierce": false,
+  "success": 9,
+  "uses": 2,
+  "medapart": "Tyranos Laser",
+  "m2core_attribute": "Optic",
+  "m2core_medarot": "Totalizer",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Laser"
+}

@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Dragonattack",
+  "part_number": "KMR-02",
+  "armor": 30,
+  "power": 19,
+  "pierce": false,
+  "success": 16,
+  "charge": 13,
+  "radiation": 16,
+  "left": false,
+  "medapart": "Garsan",
+  "m2core_attribute": "Bind",
+  "m2core_medarot": "Chimerator",
+  "m2core_skill": "Strike",
+  "m2core_action": "Hold"
+}

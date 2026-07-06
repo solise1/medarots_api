@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Stabilizer",
+  "part_number": "PLN-02",
+  "armor": 40,
+  "power": 6,
+  "pierce": true,
+  "success": 16,
+  "charge": 14,
+  "radiation": 8,
+  "left": false,
+  "medapart": "Stabilizer",
+  "m2core_attribute": "Anti-Air",
+  "m2core_medarot": "Femjet",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Anti-Air"
+}

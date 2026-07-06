@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Energy Barrier",
+  "part_number": "FLY-02",
+  "armor": 30,
+  "power": 15,
+  "pierce": false,
+  "success": 24,
+  "charge": 10,
+  "radiation": 7,
+  "left": false,
+  "medapart": "Energy Barrier",
+  "m2core_attribute": "Formation",
+  "m2core_medarot": "Botafly",
+  "m2core_skill": "Defend",
+  "m2core_action": "Shot Trap"
+}

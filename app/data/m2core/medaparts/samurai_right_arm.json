@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Beam Saber",
+  "part_number": "SAM-02",
+  "armor": 20,
+  "power": 26,
+  "pierce": true,
+  "success": 32,
+  "charge": 6,
+  "radiation": 9,
+  "left": false,
+  "medapart": "Beam Saber",
+  "m2core_attribute": "Grapple",
+  "m2core_medarot": "Samurai",
+  "m2core_skill": "Strike",
+  "m2core_action": "Sword"
+}

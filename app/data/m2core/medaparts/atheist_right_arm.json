@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Metakiller",
+  "part_number": "LHB-02",
+  "armor": 10,
+  "power": 50,
+  "pierce": false,
+  "success": 32,
+  "charge": 6,
+  "radiation": 9,
+  "left": false,
+  "medapart": "Mettakiller",
+  "m2core_attribute": "Grapple",
+  "m2core_medarot": "Papyrak",
+  "m2core_skill": "Berserk",
+  "m2core_action": "Sword"
+}

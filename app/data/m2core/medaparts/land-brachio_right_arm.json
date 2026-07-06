@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Rave-Luster",
+  "part_number": "BRA-02",
+  "armor": 60,
+  "power": 31,
+  "pierce": false,
+  "success": 6,
+  "charge": 18,
+  "radiation": 9,
+  "left": false,
+  "medapart": "Ray Blaster",
+  "m2core_attribute": "Optic",
+  "m2core_medarot": "Landbrachio",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Beam"
+}

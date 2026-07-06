@@ -1,29 +1,43 @@
-from pydantic import BaseModel, Field
+from enum import Enum
+
+from pydantic import BaseModel, ConfigDict, Field, NonNegativeInt, PositiveInt
 
 
-class MedapartBase(BaseModel):
+class TypeEnum(str, Enum):
+    head = "head"
+    left_arm = "left_arm"
+    right_arm = "right_arm"
+    legs = "legs"
+
+
+class _MedapartBase(BaseModel):
     name: str = Field(examples=["Elect-Missile"])
     japanese: str = Field(examples=["エレクトミサイル"])
-    english: str | None = Field(
-        title="Official English translation",
-        description="This field is optional because most games haven't been officially translated.",
-        examples=["Electo Missile"],
-    )
     male: bool
-    medarot_id: int
+    medarot_id: PositiveInt
+    type: TypeEnum
 
 
-class MedapartRead(MedapartBase):
-    id: int
+class MedapartRead(_MedapartBase):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: PositiveInt
 
 
-class MedapartCreate(MedapartBase):
+class MedapartCreate(_MedapartBase):
     pass
 
 
-class MedapartUpdate(MedapartBase):
+class MedapartUpdate(_MedapartBase):
     name: str | None = None
     japanese: str | None = None
-    english: str | None = None
     male: bool | None = None
-    medarot_id: int | None = None
+    medarot_id: PositiveInt | None = None
+
+
+class MedapartPaginatedList(BaseModel):
+    medaparts: list[MedapartRead]
+    total: NonNegativeInt
+    offset: NonNegativeInt
+    limit: NonNegativeInt
+    has_more: bool

@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Real Krab",
+  "part_number": "CLB-03",
+  "armor": 10,
+  "power": 47,
+  "pierce": true,
+  "success": 12,
+  "charge": 1,
+  "radiation": 2,
+  "left": true,
+  "medapart": "Real Krab",
+  "m2core_attribute": "Grapple",
+  "m2core_medarot": "Kuraba",
+  "m2core_skill": "Berserk",
+  "m2core_action": "Hammer"
+}

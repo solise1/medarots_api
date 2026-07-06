@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Breathfire",
+  "part_number": "TIR-01",
+  "armor": 35,
+  "power": 18,
+  "pierce": false,
+  "success": 20,
+  "uses": 6,
+  "medapart": "Breath Fire",
+  "m2core_attribute": "Flow",
+  "m2core_medarot": "Attack-Tyrano",
+  "m2core_skill": "Strike",
+  "m2core_action": "Fire"
+}

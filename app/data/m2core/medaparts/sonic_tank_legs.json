@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Block Tread",
+  "part_number": "HDG-04",
+  "armor": 110,
+  "propulsion": 9,
+  "evasion": 6,
+  "defense": 0,
+  "proximity": 14,
+  "remoteness": 23,
+  "medapart": "Block Broom",
+  "m2core_attribute": "Bomb",
+  "m2core_leg_type": "Tank",
+  "m2core_medarot": "Soniktank"
+}

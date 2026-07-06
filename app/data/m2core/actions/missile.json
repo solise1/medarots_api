@@ -1,0 +1,6 @@
+{
+  "ingame_name": "Missile",
+  "active_effect": "Explosive (always hits target).",
+  "passive_effect": null,
+  "action": "Missile"
+}

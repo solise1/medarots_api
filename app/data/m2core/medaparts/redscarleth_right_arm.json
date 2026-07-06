@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Globe Trick",
+  "part_number": "FBF-02",
+  "armor": 45,
+  "power": 11,
+  "pierce": false,
+  "success": 36,
+  "charge": 13,
+  "radiation": 8,
+  "left": false,
+  "medapart": "Glove-Trick",
+  "m2core_attribute": "Formation",
+  "m2core_medarot": "Redlace",
+  "m2core_skill": "Defend",
+  "m2core_action": "Shot Trap"
+}

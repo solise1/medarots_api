@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Changa-Arm",
+  "part_number": "SLF-03",
+  "armor": 40,
+  "power": 0,
+  "pierce": false,
+  "success": 28,
+  "charge": 10,
+  "radiation": 10,
+  "left": true,
+  "medapart": "Whimsical Arm",
+  "m2core_attribute": "Transform",
+  "m2core_medarot": "Windsail",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "ItrpChange"
+}

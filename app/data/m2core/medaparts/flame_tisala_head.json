@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Sala-Head",
+  "part_number": "SLD-01",
+  "armor": 35,
+  "power": 0,
+  "pierce": false,
+  "success": 28,
+  "uses": 10,
+  "medapart": "Daily Head",
+  "m2core_attribute": "Transform",
+  "m2core_medarot": "Saldron",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "AttkChange"
+}

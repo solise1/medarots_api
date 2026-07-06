@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Holy Helm",
+  "part_number": "NAS-11",
+  "armor": 45,
+  "power": 0,
+  "pierce": false,
+  "success": 14,
+  "uses": 4,
+  "medapart": "Holy Wall",
+  "m2core_attribute": "Defense",
+  "m2core_medarot": "Neutranurse",
+  "m2core_skill": "Defend",
+  "m2core_action": "Full Block"
+}

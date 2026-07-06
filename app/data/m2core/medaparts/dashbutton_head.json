@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Switching",
+  "part_number": "BOR-01",
+  "armor": 90,
+  "power": 0,
+  "pierce": false,
+  "success": 12,
+  "uses": 1,
+  "medapart": "Switching",
+  "m2core_attribute": "Defense",
+  "m2core_medarot": "Dashbutton",
+  "m2core_skill": "Defend",
+  "m2core_action": "Full Block"
+}

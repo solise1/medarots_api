@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Coverup",
+  "part_number": "MOG-01",
+  "armor": 75,
+  "power": 30,
+  "pierce": false,
+  "success": 14,
+  "uses": 5,
+  "medapart": "Cover Up",
+  "m2core_attribute": "Conceal",
+  "m2core_medarot": "Digmole",
+  "m2core_skill": "Support",
+  "m2core_action": "Conceal"
+}

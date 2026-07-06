@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Sala-Arm",
+  "part_number": "SLD-03",
+  "armor": 30,
+  "power": 0,
+  "pierce": false,
+  "success": 24,
+  "charge": 9,
+  "radiation": 10,
+  "left": true,
+  "medapart": "Daily Arm",
+  "m2core_attribute": "Transform",
+  "m2core_medarot": "Saldron",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "AttkChange"
+}

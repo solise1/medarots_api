@@ -20,7 +20,6 @@ class Action(BaseModel):
 
     name: Mapped[str] = mapped_column(String(30), index=True)
     japanese: Mapped[str] = mapped_column(String(30), index=True)
-    english: Mapped[str] = mapped_column(String(30), index=True)
 
     m2core_action: Mapped[M2CoreAction] = relationship(back_populates="action")
 
@@ -29,6 +28,5 @@ class Action(BaseModel):
             "id": self.id,
             "name": self.name,
             "japanese": self.japanese,
-            "english": self.english,
         }
         return self._repr(**fields)

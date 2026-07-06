@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Submachinegun",
+  "part_number": "KBT-13",
+  "armor": 30,
+  "power": 36,
+  "pierce": false,
+  "success": 10,
+  "charge": 5,
+  "radiation": 4,
+  "left": true,
+  "medapart": "Submachinegun",
+  "m2core_attribute": "Shoot",
+  "m2core_medarot": "Metabee",
+  "m2core_skill": "Aim Shot",
+  "m2core_action": "Chain Gun"
+}

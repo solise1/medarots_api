@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Pocket Sword",
+  "part_number": "PTL-02",
+  "armor": 40,
+  "power": 7,
+  "pierce": false,
+  "success": 44,
+  "charge": 4,
+  "radiation": 6,
+  "left": false,
+  "medapart": "Pocket Sword",
+  "m2core_attribute": "Grapple",
+  "m2core_medarot": "Air-Ptera",
+  "m2core_skill": "Strike",
+  "m2core_action": "Sword"
+}

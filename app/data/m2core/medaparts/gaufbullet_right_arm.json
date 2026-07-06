@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Electo Missile",
+  "part_number": "BAT-12",
+  "armor": 30,
+  "power": 3,
+  "pierce": true,
+  "success": 28,
+  "charge": 14,
+  "radiation": 8,
+  "left": false,
+  "medapart": "Elect-Missile",
+  "m2core_attribute": "Anti-Air",
+  "m2core_medarot": "Noctobat",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Anti-Air"
+}

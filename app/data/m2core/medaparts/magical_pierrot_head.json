@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Finale",
+  "part_number": "PIE-01",
+  "armor": 55,
+  "power": 0,
+  "pierce": false,
+  "success": 35,
+  "uses": 10,
+  "medapart": "Finale",
+  "m2core_attribute": "Release",
+  "m2core_medarot": "Magiclown",
+  "m2core_skill": "Heal",
+  "m2core_action": "Stability"
+}

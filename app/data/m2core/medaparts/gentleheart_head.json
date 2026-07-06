@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Shotclear",
+  "part_number": "GGR-01",
+  "armor": 30,
+  "power": 0,
+  "pierce": false,
+  "success": 15,
+  "uses": 4,
+  "medapart": "Shot Clear",
+  "m2core_attribute": "Formation",
+  "m2core_medarot": "Gentleheart",
+  "m2core_skill": "Defend",
+  "m2core_action": "Attack Clr"
+}

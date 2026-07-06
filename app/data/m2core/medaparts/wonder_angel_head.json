@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Cherub Body",
+  "part_number": "ANG-11",
+  "armor": 30,
+  "power": 75,
+  "pierce": false,
+  "success": 11,
+  "uses": 4,
+  "medapart": "Cherub Body",
+  "m2core_attribute": "Regenerate",
+  "m2core_medarot": "Wonder-Angel",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "Forcedrain"
+}

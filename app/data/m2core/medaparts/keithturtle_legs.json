@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Rollertank",
+  "part_number": "TOT-14",
+  "armor": 120,
+  "propulsion": 9,
+  "evasion": 3,
+  "defense": 18,
+  "proximity": 2,
+  "remoteness": 29,
+  "medapart": "Roller Tank",
+  "m2core_attribute": "Optic",
+  "m2core_leg_type": "Tank",
+  "m2core_medarot": "Totalizer"
+}

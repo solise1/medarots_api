@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Big Boots",
+  "part_number": "GGR-04",
+  "armor": 130,
+  "propulsion": 3,
+  "evasion": 3,
+  "defense": 24,
+  "proximity": 8,
+  "remoteness": 17,
+  "medapart": "Big Boots",
+  "m2core_attribute": "Formation",
+  "m2core_leg_type": "Tank",
+  "m2core_medarot": "Gentleheart"
+}

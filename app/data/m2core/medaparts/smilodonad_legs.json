@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Sharpedge",
+  "part_number": "STG-04",
+  "armor": 45,
+  "propulsion": 43,
+  "evasion": 22,
+  "defense": 36,
+  "proximity": 19,
+  "remoteness": 12,
+  "medapart": "Sharp Edge",
+  "m2core_attribute": "Grapple",
+  "m2core_leg_type": "Two-Legged",
+  "m2core_medarot": "Sumilidon"
+}

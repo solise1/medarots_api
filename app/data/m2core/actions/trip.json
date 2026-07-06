@@ -1,0 +1,6 @@
+{
+  "ingame_name": "Pushover",
+  "active_effect": "Causes an enemy Medarot to forget their next action.",
+  "passive_effect": null,
+  "action": "Trip"
+}

@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Triple Thread",
+  "part_number": "KMR-04",
+  "armor": 35,
+  "propulsion": 23,
+  "evasion": 42,
+  "defense": 55,
+  "proximity": 19,
+  "remoteness": 12,
+  "medapart": "Conporta",
+  "m2core_attribute": "Flow",
+  "m2core_leg_type": "Multi-Legged",
+  "m2core_medarot": "Chimerator"
+}

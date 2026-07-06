@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Fracture",
+  "part_number": "BAY-01",
+  "armor": 60,
+  "power": 0,
+  "pierce": false,
+  "success": 9,
+  "uses": 8,
+  "medapart": "Fracture",
+  "m2core_attribute": "Release",
+  "m2core_medarot": "Babbyblu",
+  "m2core_skill": "Interrupt",
+  "m2core_action": "Force Bind"
+}

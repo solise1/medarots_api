@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Short Shot",
+  "part_number": "SLR-13",
+  "armor": 25,
+  "power": 19,
+  "pierce": false,
+  "success": 23,
+  "charge": 5,
+  "radiation": 4,
+  "left": true,
+  "medapart": "Short Shot",
+  "m2core_attribute": "Shoot",
+  "m2core_medarot": "Brass",
+  "m2core_skill": "Aim Shot",
+  "m2core_action": "Rifle"
+}

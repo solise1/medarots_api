@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Plus Driver",
+  "part_number": "SAK-02",
+  "armor": 50,
+  "power": 8,
+  "pierce": false,
+  "success": 48,
+  "charge": 14,
+  "radiation": 10,
+  "left": false,
+  "medapart": "Plus-Driver",
+  "m2core_attribute": "Gravity",
+  "m2core_medarot": "Sharkkan",
+  "m2core_skill": "Shoot",
+  "m2core_action": "Break"
+}

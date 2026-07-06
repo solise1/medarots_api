@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Net",
+  "part_number": "CLA-03",
+  "armor": 30,
+  "power": 24,
+  "pierce": true,
+  "success": 5,
+  "charge": 13,
+  "radiation": 20,
+  "left": true,
+  "medapart": "Net",
+  "m2core_attribute": "Bind",
+  "m2core_medarot": "Tentaclam",
+  "m2core_skill": "Berserk",
+  "m2core_action": "Hold"
+}

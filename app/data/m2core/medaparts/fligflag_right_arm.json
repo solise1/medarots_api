@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Amphibi-Hand",
+  "part_number": "FLG-02",
+  "armor": 45,
+  "power": 18,
+  "pierce": false,
+  "success": 24,
+  "charge": 12,
+  "radiation": 8,
+  "left": false,
+  "medapart": "Sack Zound",
+  "m2core_attribute": "Conceal",
+  "m2core_medarot": "Fligflag",
+  "m2core_skill": "Support",
+  "m2core_action": "Conceal"
+}

@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Victory Armor",
+  "part_number": "BMT-01",
+  "armor": 85,
+  "power": 0,
+  "pierce": false,
+  "success": 27,
+  "uses": 8,
+  "medapart": "Victory Armor",
+  "m2core_attribute": "Release",
+  "m2core_medarot": "Tankar",
+  "m2core_skill": "Heal",
+  "m2core_action": "Stability"
+}

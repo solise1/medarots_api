@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Anti-Stand",
+  "part_number": "KAP-14",
+  "armor": 65,
+  "propulsion": 12,
+  "evasion": 78,
+  "defense": 67,
+  "proximity": 23,
+  "remoteness": 11,
+  "medapart": "I-Can't-Stand",
+  "m2core_attribute": "Optic",
+  "m2core_leg_type": "Sea",
+  "m2core_medarot": "Kappalord"
+}

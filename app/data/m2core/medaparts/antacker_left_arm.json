@@ -1,0 +1,16 @@
+{
+  "ingame_name": "Cannonball",
+  "part_number": "WAT-03",
+  "armor": 50,
+  "power": 18,
+  "pierce": false,
+  "success": 23,
+  "charge": 10,
+  "radiation": 18,
+  "left": true,
+  "medapart": "Cannonball",
+  "m2core_attribute": "Teamwork",
+  "m2core_medarot": "Antacker",
+  "m2core_skill": "Defend",
+  "m2core_action": "Team Form"
+}

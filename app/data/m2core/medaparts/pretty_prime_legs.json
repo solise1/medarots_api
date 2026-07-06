@@ -1,0 +1,14 @@
+{
+  "ingame_name": "Temple Master",
+  "part_number": "VAL-04",
+  "armor": 40,
+  "propulsion": 28,
+  "evasion": 26,
+  "defense": 40,
+  "proximity": 16,
+  "remoteness": 15,
+  "medapart": "Temple Master",
+  "m2core_attribute": "Counterattack",
+  "m2core_leg_type": "Two-Legged",
+  "m2core_medarot": "Pretty Prime"
+}
